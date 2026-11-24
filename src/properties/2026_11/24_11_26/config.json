@@ -1,0 +1,26 @@
+{
+  "coordinates": [45.8476604, 9.9957824],
+  "mapZoom": 12,
+  "soldPrice": 210000,
+  "propertyUrl": "https://www.idealista.it/en/immobile/37386484/",
+  "prop_pictures": {
+    "1": 1,
+    "2": 7,
+    "3": 12,
+    "4": 14,
+    "5": 16,
+    "6": 22
+  },
+  "titleIcon": "italy_icon.png",
+  "titleIconUrl": "https://youtu.be/zWaymcVmJ-A",
+  "shareFlag": "🇮🇹",
+  "facts": [
+    "Located in Cerete",
+    "100 m² of living space",
+    "Private Garden",
+    "6 rooms 2 baths",
+    "50m to Bergamo by Car",
+    "2 floors"
+  ],
+  "priceVerdict": true
+}
