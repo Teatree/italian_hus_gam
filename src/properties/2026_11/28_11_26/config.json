@@ -1,0 +1,26 @@
+{
+  "coordinates": [45.80172, 8.53735],
+  "mapZoom": 12,
+  "soldPrice": 845000,
+  "propertyUrl": "https://www.idealista.it/en/immobile/35846679/",
+  "prop_pictures": {
+    "1": 11,
+    "2": 7,
+    "3": 9,
+    "4": 17,
+    "5": 15,
+    "6": 3
+  },
+  "titleIcon": "italy_icon.png",
+  "titleIconUrl": "https://youtu.be/zWaymcVmJ-A",
+  "shareFlag": "🇮🇹",
+  "facts": [
+    "Located in Meina",
+    "Private Garden",
+    "35m to Verbania by Car",
+    "301 m² of living space",
+    "Built in 1985",
+    "3 floors"
+  ],
+  "priceVerdict": true
+}

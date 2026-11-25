@@ -1,0 +1,26 @@
+{
+  "coordinates": [45.0343556, 9.6891737],
+  "mapZoom": 12,
+  "soldPrice": 169000,
+  "propertyUrl": "https://www.idealista.it/en/immobile/37576642/",
+  "prop_pictures": {
+    "1": 1,
+    "2": 3,
+    "3": 4,
+    "4": 8,
+    "5": 15,
+    "6": 12
+  },
+  "titleIcon": "italy_icon.png",
+  "titleIconUrl": "https://youtu.be/zWaymcVmJ-A",
+  "shareFlag": "🇮🇹",
+  "facts": [
+    "Located in Stadio, Piacenza",
+    "Built in 1970",
+    "2 rooms 1 baths",
+    "70 m² of living space",
+    "It's an apartment",
+    "No yard :("
+  ],
+  "priceVerdict": true
+}

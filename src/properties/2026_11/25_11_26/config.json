@@ -1,0 +1,26 @@
+{
+  "coordinates": [45.6888608, 8.6150741],
+  "mapZoom": 12,
+  "soldPrice": 1650000,
+  "propertyUrl": "https://www.idealista.it/en/immobile/32242500/",
+  "prop_pictures": {
+    "1": 11,
+    "2": 2,
+    "3": 12,
+    "4": 23,
+    "5": 24,
+    "6": 27
+  },
+  "titleIcon": "italy_icon.png",
+  "titleIconUrl": "https://youtu.be/zWaymcVmJ-A",
+  "shareFlag": "🇮🇹",
+  "facts": [
+    "Located in Borgo Ticino",
+    "Private Garden",
+    "14 rooms 6 baths",
+    "554 m² of living space",
+    "Built in 2024",
+    "35m to Novara by Car"
+  ],
+  "priceVerdict": true
+}

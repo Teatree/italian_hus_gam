@@ -1,0 +1,26 @@
+{
+  "coordinates": [45.7957825, 8.3828063],
+  "mapZoom": 12,
+  "soldPrice": 325000,
+  "propertyUrl": "https://www.idealista.it/en/immobile/34471265/",
+  "prop_pictures": {
+    "1": 1,
+    "2": 5,
+    "3": 7,
+    "4": 9,
+    "5": 22,
+    "6": 11
+  },
+  "titleIcon": "italy_icon.png",
+  "titleIconUrl": "https://youtu.be/zWaymcVmJ-A",
+  "shareFlag": "🇮🇹",
+  "facts": [
+    "Located in Pella",
+    "Land plot of 350 m²",
+    "2 floors",
+    "40m to Verbania by Car",
+    "77 m² of living space",
+    "Built in 2022"
+  ],
+  "priceVerdict": true
+}
