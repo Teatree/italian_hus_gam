@@ -13,3 +13,9 @@ scripts/.pw-chrome-profile
 # Preview screenshots written by scripts/preview-shot.mjs (authoring aid, never shipped)
 src/properties/**/preview.webp
 src/properties/**/preview-mobile.webp
+
+# Casa Bot: its secrets, memory and dry-run output stay on the server
+bot/.env
+bot/state.json
+bot/out/
+bot/node_modules/

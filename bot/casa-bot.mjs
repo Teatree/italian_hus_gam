@@ -1,0 +1,361 @@
+#!/usr/bin/env node
+// Casa Bot: plays today's Guess My Casa house and posts its result to Bluesky.
+//
+//   node bot/casa-bot.mjs check                 sign-in, AI server and site checks, posts nothing
+//   node bot/casa-bot.mjs post --dry-run        build today's post into bot/out/ without posting
+//   node bot/casa-bot.mjs post                  post today's house (once per day, see below)
+//   node bot/casa-bot.mjs post --day 01_12_26   a given day instead of today (add --force to repost)
+//   node bot/casa-bot.mjs dashboard             the stats page, on http://<server>:8790/
+//
+// Settings live in bot/.env (copy bot/.env.example). The systemd timer from bot/install.sh
+// runs `post` every day at 10:05 Kyiv time, right after the game's reset.
+//
+// What `post` does, in order:
+//  1. works out today's house (the game's 10:00 Kyiv day) and stops if it already posted it,
+//     if there is no house today, or if less than 2 hours of the day are left;
+//  2. checks the live site really has that house (so an unpushed house is never advertised);
+//  3. plays a few believable games on it (it knows the price) and asks the model on the AI
+//     server to pick one and write a line above it. The model never sees the price, and its
+//     line is checked for anything money-like before use;
+//  4. posts that line, the usual share text (red and green squares, no price) and the day's
+//     link, with photo 1, then remembers the post in bot/state.json.
+
+import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
+import { createServer } from 'node:http';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import sharp from 'sharp';
+import { countryOf, english, isLive, loadHouse, puzzleDay } from './lib/house.mjs';
+import { candidateRuns, describeRun, shareLines } from './lib/run.mjs';
+import { chooseAndCaption, stockCaption } from './lib/caption.mjs';
+import { createPost, postStats, postWebUrl, profile, signIn, uploadImage } from './lib/bluesky.mjs';
+
+const BOT = dirname(fileURLToPath(import.meta.url));
+const REPO = join(BOT, '..');
+const STATE = join(BOT, 'state.json');
+const OUT = join(BOT, 'out');
+
+// ── Settings ──────────────────────────────────────────────────────────────────────────────
+async function loadEnv() {
+  const file = join(BOT, '.env');
+  if (existsSync(file)) {
+    for (const line of (await readFile(file, 'utf8')).split(/\r?\n/)) {
+      const m = /^\s*([A-Z_]+)\s*=\s*(.*?)\s*$/.exec(line);
+      if (m && !line.trim().startsWith('#') && process.env[m[1]] === undefined) {
+        process.env[m[1]] = m[2].replace(/^["']|["']$/g, '');
+      }
+    }
+  }
+  const e = process.env;
+  return {
+    handle: e.BSKY_HANDLE || '',
+    password: e.BSKY_APP_PASSWORD || '',
+    service: e.BSKY_SERVICE || 'https://bsky.social',
+    site: e.SITE_URL || 'https://guessmy.casa/',
+    ollama: e.OLLAMA_URL || 'http://127.0.0.1:11434',
+    model: e.OLLAMA_MODEL || 'hf.co/JonathanColetti/Qwen3.8-27B-Uncensored-GGUF:Q4_K_M',
+    analytics:
+      e.ANALYTICS_URL ||
+      'https://script.google.com/macros/s/AKfycbxUdBfTKaNfAJD2tgT51Mr9UMc4eKzvWEvOIcQEyL1lcuaTmx6C1TRh2wyhg_HmdkfL/exec',
+    ref: e.REF || 'casabot',
+    port: Number(e.DASHBOARD_PORT || 8790),
+    tags: (e.HASHTAGS ?? 'GuessMyCasa').split(/[\s,]+/).filter(Boolean),
+  };
+}
+
+async function loadState() {
+  try {
+    return JSON.parse(await readFile(STATE, 'utf8'));
+  } catch {
+    return { posts: [], skips: [] };
+  }
+}
+const saveState = (s) => writeFile(STATE, JSON.stringify(s, null, 2) + '\n');
+
+const graphemes = (s) => [...new Intl.Segmenter('en', { granularity: 'grapheme' }).segment(s)].length;
+
+// ── Building a post ───────────────────────────────────────────────────────────────────────
+async function buildPost(cfg, house, { log }) {
+  const country = countryOf(house.cfg);
+  const clue = english(house.cfg.facts?.[0]);
+  const runs = candidateRuns(house.cfg.soldPrice, house.slug).map((r) => ({ ...r, description: describeRun(r) }));
+  const choice = await chooseAndCaption({
+    ollamaUrl: cfg.ollama,
+    model: cfg.model,
+    clue,
+    country: country.name,
+    runs,
+    seedText: house.slug,
+  });
+  if (choice.note) log(`  note: ${choice.note}`);
+  const run = runs[choice.pick];
+
+  const shownLink = `${cfg.site.replace(/\/?$/, '/')}?day=${house.slug}`;
+  const trackedLink = `${shownLink}&ref=${encodeURIComponent(cfg.ref)}`;
+  const tagLine = cfg.tags.map((t) => `#${t}`).join(' ');
+  const compose = (caption, withTags) =>
+    [caption, '', ...shareLines(run, country.flag), shownLink, ...(withTags && tagLine ? ['', tagLine] : [])].join('\n');
+  let text = compose(choice.caption, true);
+  if (graphemes(text) > 300) text = compose(choice.caption, false);
+  if (graphemes(text) > 300) text = compose(stockCaption(house.slug), false);
+
+  return {
+    text,
+    links: [{ shown: shownLink, uri: trackedLink }],
+    tags: cfg.tags,
+    caption: choice.caption,
+    captionSource: choice.source,
+    worthPosting: choice.post,
+    run: { won: run.won, tries: run.tries, closestPercentOff: run.closestPercentOff, description: run.description },
+    alt: `House for sale in ${country.name}. Photo 1 of 6. First clue: ${clue}`,
+  };
+}
+
+// Photo 1 as a JPEG under Bluesky's 1 MB image limit (an animated photo gives its first frame).
+async function photoJpeg(path) {
+  for (const [width, quality] of [[1600, 82], [1400, 74], [1200, 66]]) {
+    const { data, info } = await sharp(path, { pages: 1 })
+      .rotate()
+      .resize({ width, withoutEnlargement: true })
+      .jpeg({ quality, mozjpeg: true })
+      .toBuffer({ resolveWithObject: true });
+    if (data.length < 950_000) return { bytes: data, width: info.width, height: info.height };
+  }
+  throw new Error('photo 1 would not fit under 1 MB');
+}
+
+// ── post ──────────────────────────────────────────────────────────────────────────────────
+async function cmdPost(args) {
+  const cfg = await loadEnv();
+  const dryRun = args.includes('--dry-run');
+  const force = args.includes('--force');
+  const dayArg = args.includes('--day') ? args[args.indexOf('--day') + 1] : null;
+  const log = (s) => console.log(s);
+
+  const { slug: today, hoursLeft } = puzzleDay();
+  const slug = dayArg ?? today;
+  log(`Casa Bot · ${slug}${dryRun ? ' · dry run' : ''}`);
+
+  const state = await loadState();
+  if (!force && state.posts.some((p) => p.slug === slug)) return log('  already posted this house. Nothing to do.');
+  if (!dayArg && !force && hoursLeft < 2) return log(`  only ${hoursLeft}h of this puzzle day left. Skipping.`);
+
+  const house = await loadHouse(REPO, slug);
+  if (!house) return log('  no house in the repo for this day. Nothing to post.');
+  if (!house.photo) return log('  this house has no photo-1. Nothing to post.');
+
+  if (!args.includes('--skip-live-check')) {
+    const live = await isLive(cfg.site, slug).catch((e) => {
+      log(`  could not check the site: ${e.message}`);
+      return false;
+    });
+    if (!live) return log(`  ${slug} is not on ${cfg.site} yet (not pushed?). Not posting.`);
+  }
+
+  const post = await buildPost(cfg, house, { log });
+  const lastSkipped = state.skips.at(-1)?.slug;
+  if (!post.worthPosting && !force && lastSkipped !== puzzleDay(new Date(Date.now() - 86_400_000)).slug) {
+    log('  the model thinks today is not worth a post. Skipping (it never skips two days running).');
+    if (!dryRun) {
+      state.skips.push({ slug, at: new Date().toISOString(), reason: 'model said no' });
+      await saveState(state);
+    }
+    return;
+  }
+
+  const img = await photoJpeg(house.photo);
+  log(`\n----- post (${graphemes(post.text)}/300 characters, caption by ${post.captionSource}) -----\n${post.text}\n-----`);
+  log(`  run: ${post.run.description}`);
+  log(`  image: photo 1, ${img.width}x${img.height}, ${Math.round(img.bytes.length / 1024)} KB · alt: ${post.alt}`);
+
+  if (dryRun) {
+    await mkdir(OUT, { recursive: true });
+    await writeFile(join(OUT, `${slug}.txt`), post.text + '\n');
+    await writeFile(join(OUT, `${slug}.jpg`), img.bytes);
+    return log(`\n  dry run: wrote bot/out/${slug}.txt and .jpg. Nothing was posted.`);
+  }
+
+  if (!cfg.handle || !cfg.password) throw new Error('BSKY_HANDLE and BSKY_APP_PASSWORD must be set in bot/.env');
+  const session = await signIn(cfg.service, cfg.handle, cfg.password);
+  const blob = await uploadImage(session, img.bytes);
+  const res = await createPost(session, {
+    text: post.text,
+    links: post.links,
+    tags: post.tags,
+    image: { blob, alt: post.alt, aspectRatio: { width: img.width, height: img.height } },
+  });
+  state.posts.push({
+    slug,
+    uri: res.uri,
+    url: postWebUrl(session.handle, res.uri),
+    postedAt: new Date().toISOString(),
+    text: post.text,
+    caption: post.caption,
+    captionSource: post.captionSource,
+    run: post.run,
+  });
+  await saveState(state);
+  log(`\n  posted: ${postWebUrl(session.handle, res.uri)}`);
+}
+
+// ── check ─────────────────────────────────────────────────────────────────────────────────
+async function cmdCheck() {
+  const cfg = await loadEnv();
+  const line = (ok, what, more = '') => console.log(`${ok ? '  ok  ' : '  !!  '}${what}${more ? `  (${more})` : ''}`);
+  const { slug, hoursLeft } = puzzleDay();
+  line(true, `today's puzzle day is ${slug}`, `${hoursLeft}h left`);
+  const house = await loadHouse(REPO, slug);
+  line(!!house, house ? `house found: ${english(house.cfg.facts?.[0])}` : 'no house in the repo for today');
+  try {
+    line(await isLive(cfg.site, slug), `${slug} on the live site`, cfg.site);
+  } catch (e) {
+    line(false, 'live site check', e.message);
+  }
+  try {
+    const r = await fetch(`${cfg.ollama}/api/tags`, { signal: AbortSignal.timeout(8000) });
+    const tags = await r.json();
+    const has = (tags.models ?? []).some((m) => m.name === cfg.model);
+    line(has, `AI server at ${cfg.ollama}`, has ? `model ${cfg.model}` : `model ${cfg.model} NOT installed`);
+  } catch (e) {
+    line(false, `AI server at ${cfg.ollama}`, e.message);
+  }
+  if (!cfg.handle || !cfg.password) return line(false, 'Bluesky sign-in', 'set BSKY_HANDLE and BSKY_APP_PASSWORD in bot/.env');
+  try {
+    const s = await signIn(cfg.service, cfg.handle, cfg.password);
+    line(true, `Bluesky sign-in as @${s.handle}`);
+  } catch (e) {
+    line(false, 'Bluesky sign-in', e.message);
+  }
+}
+
+// ── dashboard ─────────────────────────────────────────────────────────────────────────────
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+
+let cache = { at: 0, html: '' };
+
+async function dashboardHtml(cfg) {
+  if (Date.now() - cache.at < 5 * 60_000 && cache.html) return cache.html;
+  const state = await loadState();
+  const posts = [...state.posts].reverse();
+  let stats = {};
+  let prof = null;
+  let clicks = null;
+  const notes = [];
+  try {
+    stats = await postStats(posts.map((p) => p.uri));
+  } catch (e) {
+    notes.push(`Post counts unavailable: ${e.message}`);
+  }
+  if (cfg.handle) {
+    try {
+      prof = await profile(cfg.handle);
+    } catch (e) {
+      notes.push(`Profile unavailable: ${e.message}`);
+    }
+  }
+  try {
+    const r = await fetch(`${cfg.analytics}?action=clicks&ref=${encodeURIComponent(cfg.ref)}`, { signal: AbortSignal.timeout(15000) });
+    const j = await r.json();
+    if (j.ok) clicks = j;
+    else notes.push('Clicks unavailable: the analytics web app has not been updated yet (scripts/apps-script/Code.gs).');
+  } catch {
+    notes.push('Clicks unavailable: the analytics web app has not been updated yet (scripts/apps-script/Code.gs).');
+  }
+
+  const sum = (k) => posts.reduce((n, p) => n + (stats[p.uri]?.[k] ?? 0), 0);
+  const tiles = [
+    ['Followers', prof?.followers ?? '–'],
+    ['Posts', posts.length],
+    ['Likes', sum('likes')],
+    ['Reposts', sum('reposts')],
+    ['Replies', sum('replies')],
+    ['Clicks to the game', clicks?.total ?? '–'],
+  ];
+  const rows = posts
+    .map((p) => {
+      const s = stats[p.uri] ?? {};
+      const c = clicks?.byDay?.[p.slug];
+      return `<article class="post">
+  <img src="/img/${esc(p.slug)}" alt="" loading="lazy">
+  <div class="body">
+    <div class="top"><b>${esc(p.slug.replace(/_/g, '.'))}</b><span>${esc(new Date(p.postedAt).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' }))}</span></div>
+    <p>${esc(p.caption)}</p>
+    <p class="run">${esc(p.run?.description ?? '')}</p>
+    <div class="nums"><span>♥ ${s.likes ?? 0}</span><span>⟲ ${s.reposts ?? 0}</span><span>💬 ${s.replies ?? 0}</span><span>❝ ${s.quotes ?? 0}</span><span>↗ ${c ?? '–'} clicks</span></div>
+    <a href="${esc(p.url)}" target="_blank" rel="noopener">Open on Bluesky</a>
+  </div>
+</article>`;
+    })
+    .join('\n');
+  const skips = state.skips.length
+    ? `<p class="note">Skipped days: ${state.skips.map((s) => esc(s.slug)).join(', ')}</p>`
+    : '';
+
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Casa Bot</title><meta http-equiv="refresh" content="600">
+<style>
+:root{--bg:#121A26;--surface:#1B2433;--raised:#232E40;--line:#2E3A50;--text:#F1E9DC;--muted:#A9B1BE;--accent:#E8875A}
+@media (prefers-color-scheme: light){:root{--bg:#FAF3E6;--surface:#FFFDF8;--raised:#F0E4CF;--line:#E3D3B9;--text:#2B2118;--muted:#6E5A49;--accent:#B44E28}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 16px 60px}h1{margin:0 0 4px;font-size:26px}.sub{color:var(--muted);margin:0 0 20px}
+.sub a{color:var(--accent)}.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-bottom:24px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px}.tile b{display:block;font-size:24px}.tile span{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+.post{display:flex;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:12px}
+.post img{width:120px;height:90px;object-fit:cover;border-radius:10px;flex:none;background:var(--raised)}.body{min-width:0;flex:1}
+.top{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:13px}.top b{color:var(--text)}
+.post p{margin:6px 0}.run{color:var(--muted);font-size:13px}.nums{display:flex;flex-wrap:wrap;gap:12px;font-size:14px;margin:6px 0}
+.post a{color:var(--accent);font-weight:700;text-decoration:none;font-size:14px}.note{color:var(--muted);font-size:13px}
+@media (max-width:520px){.post{flex-direction:column}.post img{width:100%;height:auto;aspect-ratio:4/3}}
+</style></head><body><main>
+<h1>Casa Bot</h1>
+<p class="sub">${cfg.handle ? `<a href="https://bsky.app/profile/${esc(cfg.handle)}" target="_blank" rel="noopener">@${esc(cfg.handle)}</a> · ` : ''}updated ${esc(new Date().toLocaleString('en-GB', { timeStyle: 'short', dateStyle: 'medium' }))}, refreshes every 10 minutes</p>
+<section class="tiles">${tiles.map(([k, v]) => `<div class="tile"><b>${esc(v)}</b><span>${esc(k)}</span></div>`).join('')}</section>
+${notes.map((n) => `<p class="note">${esc(n)}</p>`).join('')}
+${rows || '<p class="note">No posts yet. The first one goes out at 10:05 Kyiv time.</p>'}
+${skips}
+</main></body></html>`;
+  cache = { at: Date.now(), html };
+  return html;
+}
+
+async function cmdDashboard(args) {
+  const cfg = await loadEnv();
+  const port = args.includes('--port') ? Number(args[args.indexOf('--port') + 1]) : cfg.port;
+  createServer(async (req, res) => {
+    try {
+      const url = new URL(req.url, 'http://x');
+      const img = /^\/img\/(\d\d_\d\d_\d\d)$/.exec(url.pathname);
+      if (img) {
+        const house = await loadHouse(REPO, img[1]);
+        if (!house?.photo) {
+          res.writeHead(404).end();
+          return;
+        }
+        const buf = await sharp(house.photo, { pages: 1 }).resize({ width: 360 }).jpeg({ quality: 70 }).toBuffer();
+        res.writeHead(200, { 'Content-Type': 'image/jpeg', 'Cache-Control': 'max-age=86400' }).end(buf);
+        return;
+      }
+      if (url.pathname !== '/') {
+        res.writeHead(404).end('not found');
+        return;
+      }
+      if (url.searchParams.has('refresh')) cache.at = 0;
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' }).end(await dashboardHtml(cfg));
+    } catch (e) {
+      res.writeHead(500, { 'Content-Type': 'text/plain' }).end(String(e?.stack || e));
+    }
+  }).listen(port, '0.0.0.0', () => console.log(`Casa Bot dashboard on http://0.0.0.0:${port}/`));
+}
+
+// ── main ──────────────────────────────────────────────────────────────────────────────────
+const [cmd, ...args] = process.argv.slice(2);
+const commands = { post: cmdPost, check: cmdCheck, dashboard: cmdDashboard };
+if (!commands[cmd]) {
+  console.log('Usage: node bot/casa-bot.mjs check | post [--dry-run] [--day DD_MM_YY] [--force] | dashboard [--port N]');
+  process.exit(cmd ? 1 : 0);
+}
+commands[cmd](args).catch((e) => {
+  console.error(`Casa Bot failed: ${e.message}`);
+  process.exit(1);
+});

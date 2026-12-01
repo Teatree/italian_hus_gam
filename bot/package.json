@@ -1,0 +1,17 @@
+{
+  "name": "casa-bot",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Posts Casa Bot's daily Guess My Casa result to Bluesky",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "check": "node casa-bot.mjs check",
+    "dry-run": "node casa-bot.mjs post --dry-run",
+    "post": "node casa-bot.mjs post",
+    "dashboard": "node casa-bot.mjs dashboard"
+  },
+  "dependencies": {
+    "sharp": "^0.34.5"
+  }
+}
