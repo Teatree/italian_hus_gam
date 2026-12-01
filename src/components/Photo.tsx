@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type RefObject } from 'react';
 import { prefersReducedMotion } from '../lib/motion';
 import { photoAlt, type CountryCode } from '../theme/country';
 import { useSeason } from '../theme/season';
+import { useI18n } from '../i18n';
 import { CluePill } from './CluePill';
 import { ExpandIcon, HouseIcon } from './Icons';
 
@@ -65,6 +66,7 @@ export function Photo({
   const layerB = useRef<HTMLImageElement>(null);
   const frontIsA = useRef(true);
   const request = useRef(0);
+  const { t } = useI18n();
   const [first] = useState(() => ({ src: images[index], alt: photoAlt(country, index, total) }));
   // The photo on screen failed to load: show the house outline instead.
   const [failed, setFailed] = useState(false);
@@ -125,7 +127,7 @@ export function Photo({
       () => swap(true),
       () => swap(false),
     );
-  }, [images, country, index, total, isOver, season]);
+  }, [images, country, index, total, isOver, season, t]);
 
   // The photo the page opens on is the first thing a player looks at, so it is fetched ahead
   // of everything else (fetchpriority below) and the page is told when it is in.
@@ -221,7 +223,7 @@ export function Photo({
           className="photo-btn photo__zoom"
           type="button"
           onClick={onZoom}
-          aria-label="Enlarge photo"
+          aria-label={t.enlargePhoto}
           aria-haspopup="dialog"
         >
           <ExpandIcon size={14} />

@@ -1,0 +1,29 @@
+{
+  "source": "idealista",
+  "listingId": "35405548",
+  "listingUrl": "https://www.idealista.it/en/immobile/35405548/",
+  "advertiser": "Meta Immobiliare",
+  "advertiserType": "professional",
+  "listingOnline": true,
+  "checked": "2026-12-01",
+  "photos": {
+    "1": {
+      "foto": 12
+    },
+    "2": {
+      "foto": 10
+    },
+    "3": {
+      "foto": 11
+    },
+    "4": {
+      "foto": 46
+    },
+    "5": {
+      "foto": 8
+    },
+    "6": {
+      "foto": 16
+    }
+  }
+}

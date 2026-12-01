@@ -15,12 +15,12 @@
   "titleIconUrl": "https://youtu.be/zWaymcVmJ-A",
   "shareFlag": "🇮🇹",
   "facts": [
-    "Located in Borgo Ticino",
-    "Private Garden",
-    "14 rooms 6 baths",
-    "554 m² of living space",
-    "Built in 2024",
-    "35m to Novara by Car"
+    { "en": "Located in Borgo Ticino", "it": "Si trova a Borgo Ticino", "es": "Se encuentra en Borgo Ticino" },
+    { "en": "Private Garden", "it": "Giardino privato", "es": "Jardín privado" },
+    { "en": "14 rooms 6 baths", "it": "14 locali, 6 bagni", "es": "14 habitaciones, 6 baños" },
+    { "en": "554 m² of living space", "it": "554 m² commerciali", "es": "554 m² construidos" },
+    { "en": "Built in 2024", "it": "Costruito nel 2024", "es": "Construido en 2024" },
+    { "en": "35m to Novara by Car", "it": "A 35 min da Novara in auto", "es": "A 35 min de Novara en coche" }
   ],
   "priceVerdict": true
 }

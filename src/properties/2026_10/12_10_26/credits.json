@@ -1,0 +1,29 @@
+{
+  "source": "idealista",
+  "listingId": "37073589",
+  "listingUrl": "https://www.idealista.it/en/immobile/37073589/",
+  "advertiser": "Agenzia Gabetti",
+  "advertiserType": "professional",
+  "listingOnline": true,
+  "checked": "2026-12-01",
+  "photos": {
+    "1": {
+      "foto": 23
+    },
+    "2": {
+      "foto": 4
+    },
+    "3": {
+      "foto": 2
+    },
+    "4": {
+      "foto": 5
+    },
+    "5": {
+      "foto": 8
+    },
+    "6": {
+      "foto": 10
+    }
+  }
+}

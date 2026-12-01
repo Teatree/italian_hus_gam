@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from 're
 import { createPortal } from 'react-dom';
 import { currentOpener, prefersReducedMotion, retrigger, trapTab, useScrollLock } from '../lib/motion';
 import { photoAlt, type CountryCode } from '../theme/country';
+import { useI18n } from '../i18n';
 import { CluePill } from './CluePill';
 import { ChevronIcon, CloseIcon, HouseIcon, LockIcon } from './Icons';
 
@@ -38,6 +39,7 @@ const UNCLIPPED = 'inset(0px 0px 0px 0px round 0px)';
 // photo jiggles and a "locked" note flashes. Once every photo is unlocked (the game is over, or
 // five wrong guesses in) it is a plain carousel that wraps round, and nothing is ever refused.
 export function Zoom({ open, onClose, images, country, index, clue, revealed, onStep, originRef }: ZoomProps) {
+  const { t } = useI18n();
   const total = images.length;
   const [phase, setPhase] = useState<Phase>('closed');
   const [failed, setFailed] = useState(false);
@@ -292,10 +294,10 @@ export function Zoom({ open, onClose, images, country, index, clue, revealed, on
       className={`zoom${shown ? ' is-shown' : ''}`}
       role="dialog"
       aria-modal="true"
-      aria-label={`Photo ${index + 1} of ${total}`}
+      aria-label={t.photoOf(index + 1, total)}
     >
       <div className="zoom__bg" onClick={onClose} />
-      <button ref={closeRef} className="zoom__close" type="button" onClick={onClose} aria-label="Close photo">
+      <button ref={closeRef} className="zoom__close" type="button" onClick={onClose} aria-label={t.closePhoto}>
         <CloseIcon />
       </button>
       <div
@@ -339,7 +341,7 @@ export function Zoom({ open, onClose, images, country, index, clue, revealed, on
               className={`photo-btn photo__nav photo__nav--prev${lockedAt(-1) ? ' is-end' : ''}`}
               type="button"
               onClick={() => step(-1)}
-              aria-label={lockedAt(-1) ? 'Previous photo (this is the first one)' : 'Previous photo'}
+              aria-label={lockedAt(-1) ? t.prevPhotoFirst : t.prevPhoto}
             >
               <ChevronIcon dir="left" size={26} />
             </button>
@@ -347,7 +349,7 @@ export function Zoom({ open, onClose, images, country, index, clue, revealed, on
               className={`photo-btn photo__nav photo__nav--next${lockedAt(1) ? ' is-locked' : ''}`}
               type="button"
               onClick={() => step(1)}
-              aria-label={lockedAt(1) ? 'Next photo (locked)' : 'Next photo'}
+              aria-label={lockedAt(1) ? t.nextPhotoLocked : t.nextPhoto}
             >
               {lockedAt(1) ? <LockIcon size={20} /> : <ChevronIcon dir="right" size={26} />}
             </button>
@@ -358,10 +360,10 @@ export function Zoom({ open, onClose, images, country, index, clue, revealed, on
             {refused.delta > 0 ? (
               <>
                 <LockIcon size={16} />
-                Locked — a wrong guess unlocks it
+                {t.lockedNote}
               </>
             ) : (
-              'This is the first photo'
+              t.firstPhotoNote
             )}
           </p>
         )}
@@ -376,8 +378,8 @@ export function Zoom({ open, onClose, images, country, index, clue, revealed, on
           ))}
         </div>
         <p className="zoom__cap">
-          Photo {index + 1} of {total}
-          {allUnlocked ? ' · swipe or use the arrows' : ' · more unlock with each miss'}
+          {t.photoOf(index + 1, total)}
+          {allUnlocked ? t.zoomAllUnlocked : t.zoomMoreUnlock}
         </p>
       </div>
     </div>,

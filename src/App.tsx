@@ -15,6 +15,9 @@ import { Awning, Header } from './components/Header';
 import { NoCasa } from './components/NoCasa';
 import { PastDayBanner } from './components/PastDayBanner';
 import { HelpSheet } from './components/Sheets';
+import { useI18n } from './i18n';
+import { useStaticRows } from './i18n/staticRows';
+import { visitRef } from './game/ref';
 
 // The page shell: works out which house is active today, dresses the page for it (theme,
 // country, season), and frames either the game or the "no casa today" card. It also reloads
@@ -24,6 +27,11 @@ export default function App() {
   const [{ dateKey, nextResetMs }] = useState(() => getScheduleInfo());
   // A shared link may pin an earlier day (?day=DD_MM_YY); null = today's puzzle.
   const [pastDay] = useState(() => resolvePastDay(dateKey, (s) => s in properties));
+  // Where the visit came from, when the link says (?ref=casabot on Casa Bot's posts).
+  const ref = visitRef;
+  const { t, lang } = useI18n();
+  // The two plain-HTML rows under the game follow the page language too.
+  useStaticRows(lang);
 
   const slug = OVERRIDE_SLUG ?? pastDay ?? dateKey;
   // The past-day banner shows whenever the house on screen isn't today's scheduled one.
@@ -80,6 +88,9 @@ export default function App() {
         device: isMobile() ? 'mobile' : 'desktop',
         language: navigator.language,
         screenW: window.innerWidth,
+        // The language the page is shown in (en / it / es), and the ?ref= of the link, if any.
+        uiLang: lang,
+        ref,
       });
     });
     // Only once per mount (one page load = one session).
@@ -113,7 +124,7 @@ export default function App() {
                 formatDateKeyShort(property.slug)
               ) : (
                 <>
-                  <span className="meta__label">New casa in </span>
+                  <span className="meta__label">{t.newCasaIn}</span>
                   <Countdown targetMs={nextResetMs} />
                 </>
               )

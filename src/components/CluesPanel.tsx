@@ -1,5 +1,6 @@
 import { useEffect, useId, useState } from 'react';
 import { prefersReducedMotion } from '../lib/motion';
+import { useI18n } from '../i18n';
 import { ChevronIcon, ClueIcon, LockIcon } from './Icons';
 
 interface CluesPanelProps {
@@ -38,6 +39,7 @@ export function CluesPanel({
   onToggle,
   onSelect,
 }: CluesPanelProps) {
+  const { t } = useI18n();
   const panelId = useId();
   // How many tiles are open right now. It follows `revealed` in the same render — except at
   // the end of a live game, where the first remaining tile opens at once and the rest follow
@@ -69,10 +71,8 @@ export function CluesPanel({
         onClick={onToggle}
       >
         <ClueIcon size={22} />
-        <span className="clues__title">Clues</span>
-        <span className="clues__count">
-          {revealed} of {clues.length}
-        </span>
+        <span className="clues__title">{t.clues}</span>
+        <span className="clues__count">{t.cluesCount(revealed, clues.length)}</span>
         <span className="clues__dots" aria-hidden="true">
           {clues.map((_, i) => (
             <span
@@ -106,7 +106,7 @@ export function CluesPanel({
                   key={i}
                   className={cls}
                   role={isOpen ? undefined : 'img'}
-                  aria-label={isOpen ? undefined : `Clue ${i + 1}, locked`}
+                  aria-label={isOpen ? undefined : t.clueLocked(i + 1)}
                 >
                   <button
                     className="tile__content"
@@ -120,8 +120,8 @@ export function CluesPanel({
                   >
                     <span className="tile__num">
                       <ClueIcon size={14} />
-                      <span className="tile__label">CLUE {i + 1}</span>
-                      <span className="tile__new">NEW</span>
+                      <span className="tile__label">{t.clueTile(i + 1)}</span>
+                      <span className="tile__new">{t.clueNew}</span>
                     </span>
                     {/* A locked clue's text is not rendered at all. */}
                     <span className="tile__text">{isOpen ? clue : ''}</span>
@@ -131,7 +131,7 @@ export function CluesPanel({
                     <span className="shutter__leaf shutter__leaf--r" />
                     <span className="shutter__lock">
                       <LockIcon />
-                      Clue {i + 1}
+                      {t.clueShutter(i + 1)}
                     </span>
                   </div>
                 </div>

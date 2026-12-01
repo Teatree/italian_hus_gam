@@ -1,0 +1,29 @@
+{
+  "source": "idealista",
+  "listingId": "111712729",
+  "listingUrl": "https://www.idealista.com/inmueble/111712729/",
+  "advertiser": "Judith Braun",
+  "advertiserType": "professional",
+  "listingOnline": true,
+  "checked": "2026-12-01",
+  "photos": {
+    "1": {
+      "foto": 22
+    },
+    "2": {
+      "foto": 11
+    },
+    "3": {
+      "foto": 3
+    },
+    "4": {
+      "foto": 19
+    },
+    "5": {
+      "foto": 13
+    },
+    "6": {
+      "foto": 21
+    }
+  }
+}

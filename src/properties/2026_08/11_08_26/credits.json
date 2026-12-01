@@ -1,0 +1,29 @@
+{
+  "source": "idealista",
+  "listingId": "33502012",
+  "listingUrl": "https://www.idealista.it/en/immobile/33502012/",
+  "advertiser": "Immobiliare Maratea di Rosa Maratea",
+  "advertiserType": "professional",
+  "listingOnline": true,
+  "checked": "2026-12-01",
+  "photos": {
+    "1": {
+      "foto": 1
+    },
+    "2": {
+      "foto": 41
+    },
+    "3": {
+      "foto": 47
+    },
+    "4": {
+      "foto": 52
+    },
+    "5": {
+      "foto": 58
+    },
+    "6": {
+      "foto": 61
+    }
+  }
+}

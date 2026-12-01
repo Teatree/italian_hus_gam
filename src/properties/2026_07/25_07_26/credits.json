@@ -1,0 +1,29 @@
+{
+  "source": "idealista",
+  "listingId": "36233655",
+  "listingUrl": "https://www.idealista.it/en/immobile/36233655/",
+  "advertiser": null,
+  "advertiserType": null,
+  "listingOnline": false,
+  "checked": "2026-12-01",
+  "photos": {
+    "1": {
+      "foto": 27
+    },
+    "2": {
+      "foto": 5
+    },
+    "3": {
+      "foto": 12
+    },
+    "4": {
+      "foto": 20
+    },
+    "5": {
+      "foto": 23
+    },
+    "6": {
+      "foto": 24
+    }
+  }
+}

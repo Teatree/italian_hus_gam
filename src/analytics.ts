@@ -12,7 +12,13 @@ const ANALYTICS_URL =
   (import.meta.env.VITE_ANALYTICS_URL as string | undefined) ??
   'https://script.google.com/macros/s/AKfycbxUdBfTKaNfAJD2tgT51Mr9UMc4eKzvWEvOIcQEyL1lcuaTmx6C1TRh2wyhg_HmdkfL/exec';
 
-type SheetName = 'Sessions' | 'Guesses' | 'Results';
+// The same web app also answers one read: how a house's verdict votes split (src/game/verdicts.ts).
+export function analyticsUrl(): string {
+  return ANALYTICS_URL;
+}
+
+// Verdicts: one row per change of a player's price verdict (see src/game/verdicts.ts).
+type SheetName = 'Sessions' | 'Guesses' | 'Results' | 'Verdicts';
 
 // 'dev' when the game runs on localhost (npm run dev / npm run preview), 'prod' otherwise.
 // Attached to every event so test rows can be filtered out in the sheet instead of polluting

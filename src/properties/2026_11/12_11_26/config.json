@@ -15,12 +15,12 @@
   "titleIconUrl": "https://youtu.be/zWaymcVmJ-A",
   "shareFlag": "🇮🇹",
   "facts": [
-    "Located in Triangolo Lariano, Como",
-    "3 rooms 2 baths",
-    "Private Garden",
-    "135 m² of living space",
-    "In da mountains",
-    "Technically 2 floors"
+    { "en": "Located in Triangolo Lariano, Como", "it": "Si trova a Triangolo Lariano, Como", "es": "Se encuentra en Triangolo Lariano, Como" },
+    { "en": "3 rooms 2 baths", "it": "3 locali, 2 bagni", "es": "3 habitaciones, 2 baños" },
+    { "en": "Private Garden", "it": "Giardino privato", "es": "Jardín privado" },
+    { "en": "135 m² of living space", "it": "135 m² commerciali", "es": "135 m² construidos" },
+    { "en": "In da mountains", "it": "In montagna, fra'", "es": "En la montaña, tío" },
+    { "en": "Technically 2 floors", "it": "Tecnicamente 2 piani", "es": "Técnicamente 2 plantas" }
   ],
   "priceVerdict": true
 }

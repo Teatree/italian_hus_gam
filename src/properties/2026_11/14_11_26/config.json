@@ -15,12 +15,12 @@
   "titleIconUrl": "https://youtu.be/zWaymcVmJ-A",
   "shareFlag": "🇮🇹",
   "facts": [
-    "Located in Formigine",
-    "4 rooms 1 baths",
-    "Built in 1970",
-    "141 m² of living space",
-    "3rd floor without a life",
-    "No photos of the kitchen... suspicious"
+    { "en": "Located in Formigine", "it": "Si trova a Formigine", "es": "Se encuentra en Formigine" },
+    { "en": "4 rooms 1 baths", "it": "4 locali, 1 bagno", "es": "4 habitaciones, 1 baño" },
+    { "en": "Built in 1970", "it": "Costruito nel 1970", "es": "Construido en 1970" },
+    { "en": "141 m² of living space", "it": "141 m² commerciali", "es": "141 m² construidos" },
+    { "en": "3rd floor without a life", "it": "Terzo piano senza ascensore (e senza vita)", "es": "Tercer piso sin ascensor (ni vida)" },
+    { "en": "No photos of the kitchen... suspicious", "it": "Nessuna foto della cucina... sospetto", "es": "Sin fotos de la cocina... sospechoso" }
   ],
   "priceVerdict": true
 }

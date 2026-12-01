@@ -1,0 +1,29 @@
+{
+  "source": "idealista",
+  "listingId": "35102231",
+  "listingUrl": "https://www.idealista.it/en/immobile/35102231/",
+  "advertiser": null,
+  "advertiserType": null,
+  "listingOnline": false,
+  "checked": "2026-12-01",
+  "photos": {
+    "1": {
+      "foto": 1
+    },
+    "2": {
+      "foto": 22
+    },
+    "3": {
+      "foto": 25
+    },
+    "4": {
+      "foto": 33
+    },
+    "5": {
+      "foto": 32
+    },
+    "6": {
+      "foto": 8
+    }
+  }
+}

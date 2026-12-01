@@ -15,12 +15,12 @@
   "titleIconUrl": "https://youtu.be/zWaymcVmJ-A",
   "shareFlag": "🇮🇹",
   "facts": [
-    "Located in Camaldoli, Naples",
-    "Built in 1980",
-    "210 m² of living space",
-    "3 floors",
-    "5 rooms 3 baths",
-    "It's high up on a hill"
+    { "en": "Located in Camaldoli, Naples", "it": "Si trova a Camaldoli, Napoli", "es": "Se encuentra en Camaldoli, Nápoles" },
+    { "en": "Built in 1980", "it": "Costruito nel 1980", "es": "Construido en 1980" },
+    { "en": "210 m² of living space", "it": "210 m² commerciali", "es": "210 m² construidos" },
+    { "en": "3 floors", "it": "3 piani", "es": "3 plantas" },
+    { "en": "5 rooms 3 baths", "it": "5 locali, 3 bagni", "es": "5 habitaciones, 3 baños" },
+    { "en": "It's high up on a hill", "it": "È in cima a una collina", "es": "Está en lo alto de una colina" }
   ],
   "priceVerdict": true
 }

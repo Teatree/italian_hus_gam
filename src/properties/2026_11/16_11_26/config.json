@@ -15,12 +15,12 @@
   "titleIconUrl": "https://youtu.be/zWaymcVmJ-A",
   "shareFlag": "🇮🇹",
   "facts": [
-    "Located in Finale Emilia",
-    "Private Garden",
-    "5 rooms 3 baths",
-    "1h 5m to Bologna by Car",
-    "176 m² of living space",
-    "Land plot of 200 m²"
+    { "en": "Located in Finale Emilia", "it": "Si trova a Finale Emilia", "es": "Se encuentra en Finale Emilia" },
+    { "en": "Private Garden", "it": "Giardino privato", "es": "Jardín privado" },
+    { "en": "5 rooms 3 baths", "it": "5 locali, 3 bagni", "es": "5 habitaciones, 3 baños" },
+    { "en": "1h 5m to Bologna by Car", "it": "A 1 h 5 min da Bologna in auto", "es": "A 1 h 5 min de Bologna en coche" },
+    { "en": "176 m² of living space", "it": "176 m² commerciali", "es": "176 m² construidos" },
+    { "en": "Land plot of 200 m²", "it": "Terreno di 200 m²", "es": "Parcela de 200 m²" }
   ],
   "priceVerdict": true
 }

@@ -15,12 +15,12 @@
   "titleIconUrl": "https://youtu.be/zWaymcVmJ-A",
   "shareFlag": "🇮🇹",
   "facts": [
-    "Located in Cavallino-Treporti",
-    "Private Garden",
-    "78 m² of living space",
-    "1h 10m to Venice by Car",
-    "2 floors",
-    "Built in 2007"
+    { "en": "Located in Cavallino-Treporti", "it": "Si trova a Cavallino-Treporti", "es": "Se encuentra en Cavallino-Treporti" },
+    { "en": "Private Garden", "it": "Giardino privato", "es": "Jardín privado" },
+    { "en": "78 m² of living space", "it": "78 m² commerciali", "es": "78 m² construidos" },
+    { "en": "1h 10m to Venice by Car", "it": "A 1 h 10 min da Venezia in auto", "es": "A 1 h 10 min de Venecia en coche" },
+    { "en": "2 floors", "it": "2 piani", "es": "2 plantas" },
+    { "en": "Built in 2007", "it": "Costruito nel 2007", "es": "Construido en 2007" }
   ],
   "priceVerdict": true
 }

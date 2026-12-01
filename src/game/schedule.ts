@@ -1,4 +1,5 @@
 import { RESET_HOUR, RESET_TIME_ZONE } from '../admin';
+import { LOCALE, currentLang, type Lang } from '../i18n';
 
 // Computes which puzzle day we're in and when the next daily reset happens.
 // A "puzzle day" runs from RESET_HOUR (wall-clock, DST-aware) on its date until the same
@@ -95,17 +96,18 @@ export function dateKeyOrder(key: string): number | null {
   return yy * 10_000 + month * 100 + day;
 }
 
-// A DD_MM_YY key as a short human date, e.g. "Sat 31 Oct" (the past-day banner and meta row).
-export function formatDateKeyShort(key: string): string {
+// A DD_MM_YY key as a short human date in the page language, e.g. "Sat 31 Oct", "sab 31 ott",
+// "sáb 31 oct" (the past-day banner and meta row).
+export function formatDateKeyShort(key: string, lang: Lang = currentLang()): string {
   const [day, month, yy] = key.split('_').map(Number);
-  const parts = new Intl.DateTimeFormat('en-GB', {
+  const parts = new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : LOCALE[lang], {
     timeZone: 'UTC',
     weekday: 'short',
     day: 'numeric',
     month: 'short',
   }).formatToParts(new Date(Date.UTC(2000 + yy, month - 1, day)));
   const get = (type: string) => parts.find((p) => p.type === type)?.value ?? '';
-  return `${get('weekday')} ${get('day')} ${get('month')}`;
+  return `${get('weekday')} ${get('day')} ${get('month')}`.replace(/\./g, '');
 }
 
 // The DD_MM_YY key of the calendar day before `key`, or null if `key` isn't a date.

@@ -1,0 +1,29 @@
+{
+  "source": "idealista",
+  "listingId": "37274736",
+  "listingUrl": "https://www.idealista.it/en/immobile/37274736/",
+  "advertiser": "Casaconvista",
+  "advertiserType": "professional",
+  "listingOnline": true,
+  "checked": "2026-12-01",
+  "photos": {
+    "1": {
+      "foto": 32
+    },
+    "2": {
+      "foto": 3
+    },
+    "3": {
+      "foto": 15
+    },
+    "4": {
+      "foto": 20
+    },
+    "5": {
+      "foto": 24
+    },
+    "6": {
+      "foto": 29
+    }
+  }
+}

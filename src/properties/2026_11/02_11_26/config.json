@@ -15,12 +15,12 @@
   "titleIconUrl": "https://youtu.be/zWaymcVmJ-A",
   "shareFlag": "🇮🇹",
   "facts": [
-    "Located in Monticchio - Scaloria - Villaggio Artigianale, Manfredonia",
-    "40m to Foggia by Car",
-    "272 m² of living space",
-    "Private Garden",
-    "5 rooms 2 baths",
-    "Land plot of 1,147 m²"
+    { "en": "Located in Monticchio - Scaloria - Villaggio Artigianale, Manfredonia", "it": "Si trova a Monticchio - Scaloria - Villaggio Artigianale, Manfredonia", "es": "Se encuentra en Monticchio - Scaloria - Villaggio Artigianale, Manfredonia" },
+    { "en": "40m to Foggia by Car", "it": "A 40 min da Foggia in auto", "es": "A 40 min de Foggia en coche" },
+    { "en": "272 m² of living space", "it": "272 m² commerciali", "es": "272 m² construidos" },
+    { "en": "Private Garden", "it": "Giardino privato", "es": "Jardín privado" },
+    { "en": "5 rooms 2 baths", "it": "5 locali, 2 bagni", "es": "5 habitaciones, 2 baños" },
+    { "en": "Land plot of 1,147 m²", "it": "Terreno di 1.147 m²", "es": "Parcela de 1.147 m²" }
   ],
   "priceVerdict": true
 }

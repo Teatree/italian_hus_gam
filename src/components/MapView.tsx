@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { MapContainer, Marker, TileLayer } from 'react-leaflet';
 import L from 'leaflet';
 import { useSeason } from '../theme/season';
+import { useI18n } from '../i18n';
 import { LayersIcon } from './Icons';
 
 // Street map (OpenStreetMap) and satellite imagery (Esri World Imagery), switched with the
@@ -35,6 +36,7 @@ interface MapViewProps {
 // mouse wheel zooms the map as soon as the pointer is over it (no click needed first).
 export function MapView({ lat, lng, zoom }: MapViewProps) {
   const season = useSeason();
+  const { t } = useI18n();
   const [satellite, setSatellite] = useState(false);
   const icon = useMemo(
     () =>
@@ -67,10 +69,10 @@ export function MapView({ lat, lng, zoom }: MapViewProps) {
           type="button"
           onClick={() => setSatellite((s) => !s)}
           aria-pressed={satellite}
-          aria-label={satellite ? 'Show the street map' : 'Show satellite imagery'}
+          aria-label={satellite ? t.showMap : t.showSatellite}
         >
           <LayersIcon />
-          {satellite ? 'Map' : 'Satellite'}
+          {satellite ? t.map : t.satellite}
         </button>
       </div>
     </div>

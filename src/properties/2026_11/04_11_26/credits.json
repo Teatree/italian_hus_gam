@@ -1,0 +1,29 @@
+{
+  "source": "idealista",
+  "listingId": "35708958",
+  "listingUrl": "https://www.idealista.it/en/immobile/35708958/",
+  "advertiser": "Team Clementi Immobiliare",
+  "advertiserType": "professional",
+  "listingOnline": true,
+  "checked": "2026-12-01",
+  "photos": {
+    "1": {
+      "foto": 42
+    },
+    "2": {
+      "foto": 12
+    },
+    "3": {
+      "foto": 9
+    },
+    "4": {
+      "foto": 33
+    },
+    "5": {
+      "foto": 16
+    },
+    "6": {
+      "foto": 21
+    }
+  }
+}

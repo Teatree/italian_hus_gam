@@ -1,0 +1,29 @@
+{
+  "source": "idealista",
+  "listingId": "27256246",
+  "listingUrl": "https://www.idealista.it/en/immobile/27256246/",
+  "advertiser": null,
+  "advertiserType": null,
+  "listingOnline": false,
+  "checked": "2026-12-01",
+  "photos": {
+    "1": {
+      "foto": 1
+    },
+    "2": {
+      "foto": 3
+    },
+    "3": {
+      "foto": 12
+    },
+    "4": {
+      "foto": 26
+    },
+    "5": {
+      "foto": 39
+    },
+    "6": {
+      "foto": 25
+    }
+  }
+}

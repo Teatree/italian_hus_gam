@@ -15,12 +15,12 @@
   "titleIconUrl": "https://youtu.be/zWaymcVmJ-A",
   "shareFlag": "🇮🇹",
   "facts": [
-    "Located in Porto Valtravaglia",
-    "2 floors",
-    "104 m² of living space",
-    "3 rooms 2 baths",
-    "A view to 'Kill for'",
-    "40m to Varese by Car"
+    { "en": "Located in Porto Valtravaglia", "it": "Si trova a Porto Valtravaglia", "es": "Se encuentra en Porto Valtravaglia" },
+    { "en": "2 floors", "it": "2 piani", "es": "2 plantas" },
+    { "en": "104 m² of living space", "it": "104 m² commerciali", "es": "104 m² construidos" },
+    { "en": "3 rooms 2 baths", "it": "3 locali, 2 bagni", "es": "3 habitaciones, 2 baños" },
+    { "en": "A view to 'Kill for'", "it": "Una vista da morire", "es": "Unas vistas de muerte" },
+    { "en": "40m to Varese by Car", "it": "A 40 min da Varese in auto", "es": "A 40 min de Varese en coche" }
   ],
   "priceVerdict": true
 }

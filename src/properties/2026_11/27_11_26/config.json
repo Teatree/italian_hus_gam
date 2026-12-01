@@ -15,12 +15,12 @@
   "titleIconUrl": "https://youtu.be/zWaymcVmJ-A",
   "shareFlag": "🇮🇹",
   "facts": [
-    "Located in Stadio, Piacenza",
-    "Built in 1970",
-    "2 rooms 1 baths",
-    "70 m² of living space",
-    "It's an apartment",
-    "No yard :("
+    { "en": "Located in Stadio, Piacenza", "it": "Si trova a Stadio, Piacenza", "es": "Se encuentra en Stadio, Piacenza" },
+    { "en": "Built in 1970", "it": "Costruito nel 1970", "es": "Construido en 1970" },
+    { "en": "2 rooms 1 baths", "it": "2 locali, 1 bagno", "es": "2 habitaciones, 1 baño" },
+    { "en": "70 m² of living space", "it": "70 m² commerciali", "es": "70 m² construidos" },
+    { "en": "It's an apartment", "it": "È un appartamento", "es": "Es un piso" },
+    { "en": "No yard :(", "it": "Niente giardino :(", "es": "Sin jardín :(" }
   ],
   "priceVerdict": true
 }

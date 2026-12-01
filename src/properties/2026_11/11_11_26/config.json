@@ -15,12 +15,12 @@
   "titleIconUrl": "https://youtu.be/zWaymcVmJ-A",
   "shareFlag": "🇮🇹",
   "facts": [
-    "Located in Lesa",
-    "Built in 1930",
-    "35m to Verbania by Car",
-    "13 rooms 6 baths",
-    "440 m² of living space",
-    "Private Garden"
+    { "en": "Located in Lesa", "it": "Si trova a Lesa", "es": "Se encuentra en Lesa" },
+    { "en": "Built in 1930", "it": "Costruito nel 1930", "es": "Construido en 1930" },
+    { "en": "35m to Verbania by Car", "it": "A 35 min da Verbania in auto", "es": "A 35 min de Verbania en coche" },
+    { "en": "13 rooms 6 baths", "it": "13 locali, 6 bagni", "es": "13 habitaciones, 6 baños" },
+    { "en": "440 m² of living space", "it": "440 m² commerciali", "es": "440 m² construidos" },
+    { "en": "Private Garden", "it": "Giardino privato", "es": "Jardín privado" }
   ],
   "priceVerdict": true
 }

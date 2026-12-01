@@ -15,12 +15,12 @@
   "titleIconUrl": "https://youtu.be/zWaymcVmJ-A",
   "shareFlag": "🇮🇹",
   "facts": [
-    "Located in Tribiano",
-    "30m to Milan by Car",
-    "4 rooms 2 baths",
-    "140 m² of living space",
-    "Built in 1968",
-    "They got a huge TV, doesn't come with the apartment though"
+    { "en": "Located in Tribiano", "it": "Si trova a Tribiano", "es": "Se encuentra en Tribiano" },
+    { "en": "30m to Milan by Car", "it": "A 30 min da Milano in auto", "es": "A 30 min de Milán en coche" },
+    { "en": "4 rooms 2 baths", "it": "4 locali, 2 bagni", "es": "4 habitaciones, 2 baños" },
+    { "en": "140 m² of living space", "it": "140 m² commerciali", "es": "140 m² construidos" },
+    { "en": "Built in 1968", "it": "Costruito nel 1968", "es": "Construido en 1968" },
+    { "en": "They got a huge TV, doesn't come with the apartment though", "it": "Hanno una tv enorme, ma non è inclusa nell'appartamento", "es": "Tienen una tele enorme, pero no viene con el piso" }
   ],
   "priceVerdict": true
 }

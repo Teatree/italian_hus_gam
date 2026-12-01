@@ -15,12 +15,12 @@
   "titleIconUrl": "https://youtu.be/zWaymcVmJ-A",
   "shareFlag": "🇮🇹",
   "facts": [
-    "Located in Cerete",
-    "100 m² of living space",
-    "Private Garden",
-    "6 rooms 2 baths",
-    "50m to Bergamo by Car",
-    "2 floors"
+    { "en": "Located in Cerete", "it": "Si trova a Cerete", "es": "Se encuentra en Cerete" },
+    { "en": "100 m² of living space", "it": "100 m² commerciali", "es": "100 m² construidos" },
+    { "en": "Private Garden", "it": "Giardino privato", "es": "Jardín privado" },
+    { "en": "6 rooms 2 baths", "it": "6 locali, 2 bagni", "es": "6 habitaciones, 2 baños" },
+    { "en": "50m to Bergamo by Car", "it": "A 50 min da Bergamo in auto", "es": "A 50 min de Bergamo en coche" },
+    { "en": "2 floors", "it": "2 piani", "es": "2 plantas" }
   ],
   "priceVerdict": true
 }

@@ -1,0 +1,29 @@
+{
+  "source": "idealista",
+  "listingId": "28651481",
+  "listingUrl": "https://www.idealista.it/en/immobile/28651481/",
+  "advertiser": "AGENZIA IMMOBILIARE TRE PIEVI S.R.L.",
+  "advertiserType": "professional",
+  "listingOnline": true,
+  "checked": "2026-12-01",
+  "photos": {
+    "1": {
+      "foto": 1
+    },
+    "2": {
+      "foto": 7
+    },
+    "3": {
+      "foto": 15
+    },
+    "4": {
+      "foto": 25
+    },
+    "5": {
+      "foto": 30
+    },
+    "6": {
+      "foto": 24
+    }
+  }
+}

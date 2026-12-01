@@ -1,0 +1,29 @@
+{
+  "source": "idealista",
+  "listingId": "26404616",
+  "listingUrl": "https://www.idealista.it/en/immobile/26404616/",
+  "advertiser": "Professional advertiser",
+  "advertiserType": "professional",
+  "listingOnline": true,
+  "checked": "2026-12-01",
+  "photos": {
+    "1": {
+      "foto": 1
+    },
+    "2": {
+      "foto": 5
+    },
+    "3": {
+      "foto": 8
+    },
+    "4": {
+      "foto": 14
+    },
+    "5": {
+      "foto": 17
+    },
+    "6": {
+      "foto": 19
+    }
+  }
+}

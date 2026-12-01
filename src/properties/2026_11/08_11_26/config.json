@@ -15,12 +15,12 @@
   "titleIconUrl": "https://youtu.be/zWaymcVmJ-A",
   "shareFlag": "🇮🇹",
   "facts": [
-    "Located in Arona",
-    "2 floors",
-    "Built in 1970",
-    "Private Garden",
-    "35m to Verbania by Car",
-    "222 m² of living space"
+    { "en": "Located in Arona", "it": "Si trova ad Arona", "es": "Se encuentra en Arona" },
+    { "en": "2 floors", "it": "2 piani", "es": "2 plantas" },
+    { "en": "Built in 1970", "it": "Costruito nel 1970", "es": "Construido en 1970" },
+    { "en": "Private Garden", "it": "Giardino privato", "es": "Jardín privado" },
+    { "en": "35m to Verbania by Car", "it": "A 35 min da Verbania in auto", "es": "A 35 min de Verbania en coche" },
+    { "en": "222 m² of living space", "it": "222 m² commerciali", "es": "222 m² construidos" }
   ],
   "priceVerdict": true
 }

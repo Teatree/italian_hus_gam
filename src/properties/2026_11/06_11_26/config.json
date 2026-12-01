@@ -15,12 +15,12 @@
   "titleIconUrl": "https://youtu.be/zWaymcVmJ-A",
   "shareFlag": "🇮🇹",
   "facts": [
-    "Located in Dello",
-    "Built in 1800",
-    "Private Garden",
-    "20 rooms 4 baths",
-    "1,815 m² of living space",
-    "25m to Brescia by Car"
+    { "en": "Located in Dello", "it": "Si trova a Dello", "es": "Se encuentra en Dello" },
+    { "en": "Built in 1800", "it": "Costruito nel 1800", "es": "Construido en 1800" },
+    { "en": "Private Garden", "it": "Giardino privato", "es": "Jardín privado" },
+    { "en": "20 rooms 4 baths", "it": "20 locali, 4 bagni", "es": "20 habitaciones, 4 baños" },
+    { "en": "1,815 m² of living space", "it": "1.815 m² commerciali", "es": "1.815 m² construidos" },
+    { "en": "25m to Brescia by Car", "it": "A 25 min da Brescia in auto", "es": "A 25 min de Brescia en coche" }
   ],
   "priceVerdict": true
 }

@@ -1,0 +1,29 @@
+{
+  "source": "idealista",
+  "listingId": "35997466",
+  "listingUrl": "https://www.idealista.it/en/immobile/35997466/",
+  "advertiser": "CDF Agenzia Immobiliare",
+  "advertiserType": "professional",
+  "listingOnline": true,
+  "checked": "2026-12-01",
+  "photos": {
+    "1": {
+      "foto": 1
+    },
+    "2": {
+      "foto": 12
+    },
+    "3": {
+      "foto": 15
+    },
+    "4": {
+      "foto": 21
+    },
+    "5": {
+      "foto": 24
+    },
+    "6": {
+      "foto": 34
+    }
+  }
+}

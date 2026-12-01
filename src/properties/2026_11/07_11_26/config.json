@@ -15,12 +15,12 @@
   "titleIconUrl": "https://youtu.be/zWaymcVmJ-A",
   "shareFlag": "🇮🇹",
   "facts": [
-    "Located in Gargnano",
-    "Built in 2006",
-    "270 m² of living space",
-    "Land plot of 829 m²",
-    "6 rooms 3 baths",
-    "1h 10m to Brescia by Car"
+    { "en": "Located in Gargnano", "it": "Si trova a Gargnano", "es": "Se encuentra en Gargnano" },
+    { "en": "Built in 2006", "it": "Costruito nel 2006", "es": "Construido en 2006" },
+    { "en": "270 m² of living space", "it": "270 m² commerciali", "es": "270 m² construidos" },
+    { "en": "Land plot of 829 m²", "it": "Terreno di 829 m²", "es": "Parcela de 829 m²" },
+    { "en": "6 rooms 3 baths", "it": "6 locali, 3 bagni", "es": "6 habitaciones, 3 baños" },
+    { "en": "1h 10m to Brescia by Car", "it": "A 1 h 10 min da Brescia in auto", "es": "A 1 h 10 min de Brescia en coche" }
   ],
   "priceVerdict": true
 }

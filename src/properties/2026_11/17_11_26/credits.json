@@ -1,0 +1,29 @@
+{
+  "source": "idealista",
+  "listingId": "25126571",
+  "listingUrl": "https://www.idealista.it/en/immobile/25126571/",
+  "advertiser": "Eurocasaimm Agenzie Immobiliari",
+  "advertiserType": "professional",
+  "listingOnline": true,
+  "checked": "2026-12-01",
+  "photos": {
+    "1": {
+      "foto": 2
+    },
+    "2": {
+      "foto": 3
+    },
+    "3": {
+      "foto": 5
+    },
+    "4": {
+      "foto": 8
+    },
+    "5": {
+      "foto": 16
+    },
+    "6": {
+      "foto": 23
+    }
+  }
+}

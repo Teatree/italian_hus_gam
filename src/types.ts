@@ -1,3 +1,5 @@
+import type { LocalizedText } from './i18n';
+
 // The data authored by hand in each property's config.json.
 export interface PropertyData {
   // Where the map is centered, as [lat, lng] — paste straight from Google Maps.
@@ -5,8 +7,10 @@ export interface PropertyData {
   coordinates: [number, number];
   // Reasonable zoom so the player can tell roughly where they are (defaults to 12).
   mapZoom?: number;
-  // Facts shown to the player, in reveal order (one more revealed per wrong guess).
-  facts: string[];
+  // Facts shown to the player, in reveal order (one more revealed per wrong guess). Each is
+  // plain English text or { en, it, es } (see LocalizedText in src/i18n); a language that is
+  // missing falls back to English. scripts/translate-hints.mjs fills in the translations.
+  facts: LocalizedText[];
   // The correct answer (EUR). Never shown as a fact — only revealed at the end.
   soldPrice: number;
   // Listing URL shown as a "link to property" link on the win/lose screen.
@@ -26,12 +30,13 @@ export interface PropertyData {
   // The flag emoji used in the share text (single unicode emoji, e.g. '🇫🇮').
   // Defaults to the flag of the house's country (from titleIcon) when omitted.
   shareFlag?: string;
-  // Opt-in: after pressing Share, ask the player whether the sold price was a steal / fair /
-  // rip-off before the text is copied. The vote joins the share text and analytics.
+  // Opt-in: the result card asks whether the price is a steal, fair or a rip-off, and shows
+  // what other players said once the player has picked. The vote joins the share text (where
+  // the platform can hide it) and analytics.
   priceVerdict?: boolean;
-  // Optional place name shown on the verdict sheet under the price. When omitted it is read
-  // from the first fact ("Located in Lerici" → "Lerici"), so no existing config needs it.
-  place?: string;
+  // Optional place name. Nothing on the page shows it any more (it was on the old verdict
+  // sheet); kept so older configs stay valid.
+  place?: LocalizedText;
 }
 
 // A fully resolved property: the config.json data plus the slug (folder name) and the
@@ -54,9 +59,8 @@ export interface Guess {
 
 export type GameStatus = 'playing' | 'won' | 'lost';
 
-// The player's opinion of the sold price, asked (when the property opts in via
-// `priceVerdict`) every time they press Share until they actually vote. Only a real
-// vote is saved; skipping/dismissing the verdict sheet is not remembered.
+// The player's opinion of the price, on houses that opt in via `priceVerdict`. Optional and
+// a toggle: tapping the chosen one again clears it.
 export type Verdict = 'steal' | 'fair' | 'ripoff';
 
 export interface SavedGame {
@@ -64,4 +68,10 @@ export interface SavedGame {
   guesses: Guess[];
   status: GameStatus;
   verdict?: Verdict;
+  // Set the first time the player picks a verdict: from then on the other players' split is
+  // always shown, even if they clear their own pick.
+  verdictSeen?: boolean;
+  // A random id for this player's vote on this house, so a changed vote replaces their
+  // earlier one in the count instead of adding to it.
+  voteId?: string;
 }

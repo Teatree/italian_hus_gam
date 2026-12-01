@@ -1,0 +1,29 @@
+{
+  "source": "idealista",
+  "listingId": "35424120",
+  "listingUrl": "https://www.idealista.it/en/immobile/35424120/",
+  "advertiser": "Affiliato Tecnocasa: KIRA OVEST",
+  "advertiserType": "professional",
+  "listingOnline": true,
+  "checked": "2026-12-01",
+  "photos": {
+    "1": {
+      "foto": 3
+    },
+    "2": {
+      "foto": 15
+    },
+    "3": {
+      "foto": 20
+    },
+    "4": {
+      "foto": 26
+    },
+    "5": {
+      "foto": 30
+    },
+    "6": {
+      "foto": 6
+    }
+  }
+}

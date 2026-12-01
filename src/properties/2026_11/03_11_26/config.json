@@ -15,12 +15,12 @@
   "titleIconUrl": "https://youtu.be/zWaymcVmJ-A",
   "shareFlag": "🇮🇹",
   "facts": [
-    "Located in Lezzeno",
-    "Land plot of 100 m²",
-    "25m to Como by Car",
-    "Private Garden",
-    "3 rooms 1 baths",
-    "110 m² of living space"
+    { "en": "Located in Lezzeno", "it": "Si trova a Lezzeno", "es": "Se encuentra en Lezzeno" },
+    { "en": "Land plot of 100 m²", "it": "Terreno di 100 m²", "es": "Parcela de 100 m²" },
+    { "en": "25m to Como by Car", "it": "A 25 min da Como in auto", "es": "A 25 min de Como en coche" },
+    { "en": "Private Garden", "it": "Giardino privato", "es": "Jardín privado" },
+    { "en": "3 rooms 1 baths", "it": "3 locali, 1 bagno", "es": "3 habitaciones, 1 baño" },
+    { "en": "110 m² of living space", "it": "110 m² commerciali", "es": "110 m² construidos" }
   ],
   "priceVerdict": true
 }

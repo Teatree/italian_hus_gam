@@ -15,12 +15,12 @@
   "titleIconUrl": "https://youtu.be/zWaymcVmJ-A",
   "shareFlag": "🇮🇹",
   "facts": [
-    "Located in Meina",
-    "Private Garden",
-    "35m to Verbania by Car",
-    "301 m² of living space",
-    "Built in 1985",
-    "3 floors"
+    { "en": "Located in Meina", "it": "Si trova a Meina", "es": "Se encuentra en Meina" },
+    { "en": "Private Garden", "it": "Giardino privato", "es": "Jardín privado" },
+    { "en": "35m to Verbania by Car", "it": "A 35 min da Verbania in auto", "es": "A 35 min de Verbania en coche" },
+    { "en": "301 m² of living space", "it": "301 m² commerciali", "es": "301 m² construidos" },
+    { "en": "Built in 1985", "it": "Costruito nel 1985", "es": "Construido en 1985" },
+    { "en": "3 floors", "it": "3 piani", "es": "3 plantas" }
   ],
   "priceVerdict": true
 }

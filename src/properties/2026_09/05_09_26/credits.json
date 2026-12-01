@@ -1,0 +1,29 @@
+{
+  "source": "idealista",
+  "listingId": "35867884",
+  "listingUrl": "https://www.idealista.it/en/immobile/35867884/",
+  "advertiser": "Engel & Völkers Salento",
+  "advertiserType": "professional",
+  "listingOnline": true,
+  "checked": "2026-12-01",
+  "photos": {
+    "1": {
+      "foto": 1
+    },
+    "2": {
+      "foto": 4
+    },
+    "3": {
+      "foto": 5
+    },
+    "4": {
+      "foto": 7
+    },
+    "5": {
+      "foto": 11
+    },
+    "6": {
+      "foto": 2
+    }
+  }
+}

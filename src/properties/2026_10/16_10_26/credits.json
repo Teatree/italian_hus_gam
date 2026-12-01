@@ -1,0 +1,29 @@
+{
+  "source": "idealista",
+  "listingId": "35594392",
+  "listingUrl": "https://www.idealista.it/en/immobile/35594392/",
+  "advertiser": "Essere in Montagna L'Agenzia Immobiliare di Lucie",
+  "advertiserType": "professional",
+  "listingOnline": true,
+  "checked": "2026-12-01",
+  "photos": {
+    "1": {
+      "foto": 1
+    },
+    "2": {
+      "foto": 7
+    },
+    "3": {
+      "foto": 38
+    },
+    "4": {
+      "foto": 26
+    },
+    "5": {
+      "foto": 56
+    },
+    "6": {
+      "foto": 66
+    }
+  }
+}

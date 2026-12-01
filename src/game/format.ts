@@ -1,21 +1,49 @@
-const euro = new Intl.NumberFormat('en-US', {
-  style: 'currency',
-  currency: 'EUR',
-  maximumFractionDigits: 0,
-});
+import { LOCALE, currentLang, type Lang } from '../i18n';
 
-// Format a number as euros with comma grouping, e.g. 685000 -> "€685,000".
-export function formatEuro(value: number): string {
-  return euro.format(value);
+// Prices follow the page language: "€685,000" in English, "685.000 €" in Italian and Spanish.
+const euroFormats = new Map<Lang, Intl.NumberFormat>();
+function euroFormat(lang: Lang): Intl.NumberFormat {
+  let f = euroFormats.get(lang);
+  if (!f) {
+    f = new Intl.NumberFormat(LOCALE[lang], {
+      style: 'currency',
+      currency: 'EUR',
+      maximumFractionDigits: 0,
+      // Spanish leaves four-digit numbers ungrouped by default; group them like the rest.
+      useGrouping: 'always',
+    } as unknown as Intl.NumberFormatOptions);
+    euroFormats.set(lang, f);
+  }
+  return f;
+}
+
+// Format a number as euros in the page language, e.g. 685000 -> "€685,000" / "685.000 €".
+export function formatEuro(value: number, lang: Lang = currentLang()): string {
+  return euroFormat(lang).format(value);
+}
+
+// A plain whole number in the page language: 1204 -> "1,204" / "1.204".
+export function formatCount(value: number, lang: Lang = currentLang()): string {
+  return new Intl.NumberFormat(LOCALE[lang], { useGrouping: 'always' } as unknown as Intl.NumberFormatOptions).format(value);
+}
+
+// The thousands separator the price field uses: "," in English, "." in Italian and Spanish.
+function groupSeparator(lang: Lang): string {
+  return lang === 'en' ? ',' : '.';
 }
 
 // The compact value shown under a try circle: "650k" below a million, "1.5M" / "2M" / "12.3M"
-// from a million up and "4B" from a billion (one decimal, a trailing ".0" dropped). Values that
-// would round up to "1000k" read as "1M", and a guess of plain zeros reads "0".
-export function formatShortEuro(value: number): string {
+// from a million up and "4B" from a billion (one decimal, a trailing ".0" dropped; a decimal
+// comma in Italian and Spanish). Values that would round up to "1000k" read as "1M", and a
+// guess of plain zeros reads "0".
+export function formatShortEuro(value: number, lang: Lang = currentLang()): string {
+  const dec = (n: number) => {
+    const s = n.toFixed(1).replace(/\.0$/, '');
+    return lang === 'en' ? s : s.replace('.', ',');
+  };
   if (value === 0) return '0';
-  if (value >= 999_500_000) return `${(value / 1_000_000_000).toFixed(1).replace(/\.0$/, '')}B`;
-  if (value >= 999_500) return `${(value / 1_000_000).toFixed(1).replace(/\.0$/, '')}M`;
+  if (value >= 999_500_000) return `${dec(value / 1_000_000_000)}B`;
+  if (value >= 999_500) return `${dec(value / 1_000_000)}M`;
   return `${Math.round(value / 1000)}k`;
 }
 
@@ -42,8 +70,9 @@ export function cleanPriceDigits(input: string): string {
   return /^0+$/.test(digits) ? digits : digits.replace(/^0+/, '');
 }
 
-// Those digits as the field shows them, with comma grouping: "450000" -> "450,000",
-// "0000" -> "0,000". Returns "" when there are no digits, so the placeholder stays visible.
-export function formatPriceDigits(digits: string): string {
-  return digits.replace(/\B(?=(\d{3})+$)/g, ',');
+// Those digits as the field shows them, grouped for the page language: "450000" -> "450,000"
+// (English) or "450.000" (Italian, Spanish); "0000" -> "0,000". Returns "" when there are no
+// digits, so the placeholder stays visible.
+export function formatPriceDigits(digits: string, lang: Lang = currentLang()): string {
+  return digits.replace(/\B(?=(\d{3})+$)/g, groupSeparator(lang));
 }

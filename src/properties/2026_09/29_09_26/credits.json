@@ -1,0 +1,29 @@
+{
+  "source": "idealista",
+  "listingId": "33867149",
+  "listingUrl": "https://www.idealista.it/en/immobile/33867149/",
+  "advertiser": "Emanuele Donati",
+  "advertiserType": "professional",
+  "listingOnline": true,
+  "checked": "2026-12-01",
+  "photos": {
+    "1": {
+      "foto": 1
+    },
+    "2": {
+      "foto": 22
+    },
+    "3": {
+      "foto": 27
+    },
+    "4": {
+      "foto": 31
+    },
+    "5": {
+      "foto": 36
+    },
+    "6": {
+      "foto": 44
+    }
+  }
+}

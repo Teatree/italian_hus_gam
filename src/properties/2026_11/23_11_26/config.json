@@ -15,12 +15,12 @@
   "titleIconUrl": "https://youtu.be/zWaymcVmJ-A",
   "shareFlag": "🇮🇹",
   "facts": [
-    "Located in Capri",
-    "Built in 1950",
-    "75 m² of living space",
-    "1h to Naples by Car",
-    "1 floors",
-    "2 rooms 1 baths"
+    { "en": "Located in Capri", "it": "Si trova a Capri", "es": "Se encuentra en Capri" },
+    { "en": "Built in 1950", "it": "Costruito nel 1950", "es": "Construido en 1950" },
+    { "en": "75 m² of living space", "it": "75 m² commerciali", "es": "75 m² construidos" },
+    { "en": "1h to Naples by Car", "it": "A 1 h da Napoli in auto", "es": "A 1 h de Nápoles en coche" },
+    { "en": "1 floors", "it": "1 piano", "es": "1 planta" },
+    { "en": "2 rooms 1 baths", "it": "2 locali, 1 bagno", "es": "2 habitaciones, 1 baño" }
   ],
   "priceVerdict": true
 }

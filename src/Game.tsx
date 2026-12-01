@@ -3,7 +3,9 @@ import { ADS_ENABLED, APP_TITLE, FAR_THRESHOLD, MAX_TRIES, TOLERANCE } from './a
 import { track, randomId } from './analytics';
 import type { Guess, GameStatus, PropertyConfig, Verdict } from './types';
 import { evaluateGuess, percentOff, revealedCount } from './game/logic';
-import { buildShareText, copyToClipboard } from './game/share';
+import { SHARE_TARGETS, buildShareText, copyToClipboard, shareLink, type ShareInput, type ShareTarget } from './game/share';
+import { fetchTally } from './game/verdicts';
+import { localized, useI18n } from './i18n';
 import { dayUrl } from './game/dayLink';
 import { formatEuro } from './game/format';
 import { loadGame, saveGame } from './game/storage';
@@ -15,8 +17,8 @@ import { AdSlot } from './components/Ads';
 import { CluesPanel } from './components/CluesPanel';
 import { GuessForm } from './components/GuessForm';
 import { Photo } from './components/Photo';
-import { ResultCard } from './components/ResultCard';
-import { CopySheet, VerdictSheet } from './components/Sheets';
+import { ResultCard, type TallyState } from './components/ResultCard';
+import { CopySheet } from './components/Sheets';
 import { Toast } from './components/Toast';
 import { TryCircles, directionWords } from './components/TryCircles';
 import { Zoom } from './components/Zoom';
@@ -58,23 +60,12 @@ function validVerdict(v: unknown): Verdict | null {
   return v === 'steal' || v === 'fair' || v === 'ripoff' ? v : null;
 }
 
-// The place shown on the verdict sheet: the config's own `place`, else read from the first
-// clue ("Located in Lerici" → "Lerici", "Located near Rome" → "Near Rome"). Empty when the
-// first clue isn't a location.
-function placeOf(property: PropertyConfig): string {
-  if (property.place) return property.place;
-  const match = /^Located\s+(?:in\s+)?(.+)$/i.exec(property.facts[0] ?? '');
-  if (!match) return '';
-  const place = match[1].trim();
-  return place.charAt(0).toUpperCase() + place.slice(1);
-}
-
 // One house's game: all gameplay state lives here. The rules themselves are the pure helpers in
 // src/game/logic.ts; this component decides what is on screen and choreographs the motion.
 //
 // Two things to know when changing it:
 //  • The price never reaches the page before the game is over. It is only handed to the result
-//    card, the verdict sheet and the share builder, all of which exist only once `isOver`.
+//    card and the share builder, which exist only once `isOver`.
 //  • Anything celebratory (confetti, rain, the result card's entrance, the count-up, the
 //    shutter cascade) is started by the guess that ends the game, in handleSubmit — never by a
 //    render or an effect on `status`. So a finished game restored from storage just appears in
@@ -82,12 +73,13 @@ function placeOf(property: PropertyConfig): string {
 export function Game({ property, country, nextResetMs, isPastDay, paused }: GameProps) {
   const season = useSeason();
   const reducedMotion = useReducedMotion();
+  const { t, lang } = useI18n();
   const soldPrice = property.soldPrice;
   const images = property.images;
-  // Exactly one clue per try, whatever the config holds.
+  // Exactly one clue per try, whatever the config holds, in the page language.
   const clues = useMemo(
-    () => Array.from({ length: MAX_TRIES }, (_, i) => property.facts[i] ?? ''),
-    [property.facts],
+    () => Array.from({ length: MAX_TRIES }, (_, i) => localized(property.facts[i], lang)),
+    [property.facts, lang],
   );
 
   // ── Saved progress ─────────────────────────────────────────────────────────────────────
@@ -98,10 +90,18 @@ export function Game({ property, country, nextResetMs, isPastDay, paused }: Game
   const [status, setStatus] = useState<GameStatus>(() =>
     saved?.status === 'won' || saved?.status === 'lost' ? saved.status : 'playing',
   );
-  // The player's price verdict for this house. Only an actual vote is persisted (with the
-  // saved game); skipping the sheet isn't remembered, so it re-appears on every Share until
-  // they vote. Only asked when the property opts in via `priceVerdict`.
+  // The player's price verdict for this house (houses that opt in via `priceVerdict`). It is
+  // optional and can be changed or cleared at any time; it is saved with the game.
   const [verdict, setVerdict] = useState<Verdict | null>(() => validVerdict(saved?.verdict));
+  // Once they have picked one, the other players' split stays on show (even if they clear it).
+  // Older saves that hold a vote count as seen.
+  const [verdictSeen, setVerdictSeen] = useState(
+    () => saved?.verdictSeen === true || validVerdict(saved?.verdict) !== null,
+  );
+  // One id per player per house, so a changed vote replaces their earlier one in the count.
+  const voteId = useRef<string>(saved?.voteId ?? randomId('v_'));
+  // The other players' split, asked for once when the result card first shows.
+  const [tally, setTally] = useState<TallyState>({ state: 'loading' });
   // Which try's photo and clue the player is looking at; null = follow the latest revealed one.
   const [selected, setSelected] = useState<number | null>(null);
 
@@ -124,11 +124,11 @@ export function Game({ property, country, nextResetMs, isPastDay, paused }: Game
   // beside the photo (app.css). Its state is deliberately not saved.
   const [cluesOpen, setCluesOpen] = useState(isPC);
   const [zoomOpen, setZoomOpen] = useState(false);
-  const [verdictOpen, setVerdictOpen] = useState(false);
   // The share text, when the browser refused to copy it (opens the copy-fallback sheet).
   const [fallbackText, setFallbackText] = useState<string | null>(null);
-  const [copied, setCopied] = useState(false);
-  const [toastTick, setToastTick] = useState(0);
+  // The share button showing "Copied!" right now.
+  const [copied, setCopied] = useState<ShareTarget | null>(null);
+  const [toast, setToast] = useState({ tick: 0, message: '' });
   // Spoken (never shown) feedback after a wrong guess.
   const [announcement, setAnnouncement] = useState('');
 
@@ -208,7 +208,7 @@ export function Game({ property, country, nextResetMs, isPastDay, paused }: Game
   // try circles, clue tiles) starts a fresh 5-second window instead of stopping the cycle.
   // It holds still while the zoom or a sheet is open, while the tab is hidden, and it never
   // runs for players who asked for reduced motion.
-  const overlayOpen = paused || zoomOpen || verdictOpen || fallbackText !== null;
+  const overlayOpen = paused || zoomOpen || fallbackText !== null;
   useEffect(() => {
     if (!autoplay || overlayOpen || reducedMotion) return;
     const id = window.setInterval(() => {
@@ -285,9 +285,7 @@ export function Game({ property, country, nextResetMs, isPastDay, paused }: Game
 
     if (nextStatus === 'playing') {
       setNewClueTick((t) => t + 1);
-      setAnnouncement(
-        `${formatEuro(value)} is ${directionWords(direction)}. Try ${nextGuesses.length + 1} of ${MAX_TRIES}.`,
-      );
+      setAnnouncement(t.announce(formatEuro(value), directionWords(direction), nextGuesses.length + 1, MAX_TRIES));
       revealPhoto();
     } else {
       setAnnouncement('');
@@ -338,81 +336,93 @@ export function Game({ property, country, nextResetMs, isPastDay, paused }: Game
         totalTimeMs: now - gameStartRef.current,
         shared: false,
         verdict: '',
+        // Where the first share went (copy, discord, telegram, whatsapp, x, bluesky, threads, native).
+        shareTarget: '',
       };
     }
   }
 
-  // ── Sharing ────────────────────────────────────────────────────────────────────────────
-  // A share is two steps. `startCopy` runs inside the tap: it marks the Results row shared
-  // (with the verdict, if any), flushes it, and writes the text to the clipboard while the
-  // browser still sees a user gesture. `finishCopy` shows what happened — "Copied!" plus the
-  // toast, or the copy-fallback sheet if the browser refused. On the verdict path the second
-  // step waits until the sheet has closed.
-  interface CopyJob {
-    text: string;
-    done: Promise<boolean>;
-  }
-  const copyJob = useRef<CopyJob | null>(null);
+  // ── The price verdict ──────────────────────────────────────────────────────────────────
+  // The other players' split is asked for once, when the result card is first on screen: on
+  // mount for a restored finished game, when the game ends for a live one.
+  const pollOn = property.priceVerdict === true;
+  const asked = useRef(false);
+  useEffect(() => {
+    if (!pollOn || !showResult || asked.current) return;
+    asked.current = true;
+    void fetchTally(property.slug).then((result) =>
+      setTally(result ? { state: 'ready', tally: result } : { state: 'none' }),
+    );
+  }, [pollOn, showResult, property.slug]);
 
-  function startCopy(v: Verdict | null): CopyJob {
+  // Tapping a verdict picks it; tapping the picked one again clears it. Each change is saved
+  // with the game and sent as a Verdicts row (the count keeps each voteId's latest row).
+  function toggleVerdict(v: Verdict) {
+    const next = verdict === v ? null : v;
+    setVerdict(next);
+    setVerdictSeen(true);
+    saveGame({
+      slug: property.slug,
+      guesses,
+      status,
+      ...(next ? { verdict: next } : {}),
+      verdictSeen: true,
+      voteId: voteId.current,
+    });
+    if (pendingResultRef.current) pendingResultRef.current.verdict = next ?? '';
+    track('Verdicts', { gameId, puzzleDate: property.slug, voteId: voteId.current, verdict: next ?? '' });
+  }
+
+  // ── Sharing ────────────────────────────────────────────────────────────────────────────
+  // One handler for every share button. Inside the tap it marks the Results row shared (with
+  // where it went and the verdict, if any) and flushes it, then hands the text on while the
+  // browser still sees a user gesture: to the clipboard, to the platform's compose screen, or
+  // to the phone's share sheet. Each target gets the text in its own shape (src/game/share.ts):
+  // the verdict only travels where it can hide behind a spoiler.
+  function handleShare(target: ShareTarget) {
     if (pendingResultRef.current) {
       pendingResultRef.current.shared = true;
-      if (v) pendingResultRef.current.verdict = v;
+      if (!pendingResultRef.current.shareTarget) pendingResultRef.current.shareTarget = target;
+      pendingResultRef.current.verdict = verdict ?? '';
     }
     flushResult();
-    const text = buildShareText(
-      APP_TITLE,
+
+    const input: ShareInput = {
+      title: APP_TITLE,
       guesses,
-      MAX_TRIES,
-      dayUrl(property.slug),
+      maxTries: MAX_TRIES,
+      url: dayUrl(property.slug),
       closestPercentOff,
-      property.shareFlag ?? COUNTRY[country].emoji,
-      v,
-    );
-    return { text, done: copyToClipboard(text) };
-  }
+      flag: property.shareFlag ?? COUNTRY[country].emoji,
+      verdict,
+      lang,
+    };
+    const info = SHARE_TARGETS[target];
 
-  function finishCopy(job: CopyJob) {
-    void job.done.then((ok) => {
-      if (!ok) {
-        setFallbackText(job.text);
-        return;
-      }
-      setCopied(true);
-      setToastTick((t) => t + 1);
-      // Sharing again inside the window restarts it; toasts never stack.
-      window.clearTimeout(copiedTimer.current);
-      copiedTimer.current = window.setTimeout(() => setCopied(false), COPIED_MS);
-    });
-  }
-
-  function handleShare() {
-    // Un-voted share on a verdict-enabled house: detour through the verdict sheet.
-    if (property.priceVerdict && !verdict) {
-      setVerdictOpen(true);
+    if (info.via === 'link') {
+      const href = shareLink(input, target);
+      if (href) window.open(href, '_blank', 'noopener,noreferrer');
       return;
     }
-    finishCopy(startCopy(verdict));
-  }
-
-  // A vote: remember it forever for this house, share with the verdict line.
-  function handleVote(v: Verdict) {
-    setVerdict(v);
-    saveGame({ slug: property.slug, guesses, status, verdict: v });
-    copyJob.current = startCopy(v);
-  }
-
-  // Skip, scrim tap, Escape or drag-down: share without a verdict line. Deliberately not
-  // persisted — the sheet comes back on every Share until the player votes.
-  function handleSkip() {
-    copyJob.current = startCopy(null);
-    setVerdictOpen(false);
-  }
-
-  function handleVerdictClosed() {
-    const job = copyJob.current;
-    copyJob.current = null;
-    if (job) finishCopy(job);
+    const text = buildShareText(input, target);
+    if (info.via === 'sheet') {
+      navigator.share?.({ text }).catch(() => {});
+      return;
+    }
+    void copyToClipboard(text).then((ok) => {
+      if (!ok) {
+        setFallbackText(text);
+        return;
+      }
+      setCopied(target);
+      setToast((prev) => ({
+        tick: prev.tick + 1,
+        message: target === 'copy' ? t.toastCopied : t.toastCopiedFor(info.name),
+      }));
+      // Sharing again inside the window restarts it; toasts never stack.
+      window.clearTimeout(copiedTimer.current);
+      copiedTimer.current = window.setTimeout(() => setCopied(null), COPIED_MS);
+    });
   }
 
   // ── Result card content ────────────────────────────────────────────────────────────────
@@ -420,14 +430,14 @@ export function Game({ property, country, nextResetMs, isPastDay, paused }: Game
   let summary = '';
   if (isOver) {
     if (outcome === 'exact') {
-      summary = `The exact price, on try ${winIndex + 1}. Unreal.`;
+      summary = t.summaryExact(winIndex + 1);
     } else if (outcome === 'win') {
-      summary = `You were ${percentOff(guesses[winIndex].value, soldPrice)}% off · solved on try ${winIndex + 1}`;
+      summary = t.summaryWin(percentOff(guesses[winIndex].value, soldPrice), winIndex + 1);
     } else {
       const closest = guesses.reduce((a, b) =>
         Math.abs(b.value - soldPrice) < Math.abs(a.value - soldPrice) ? b : a,
       );
-      summary = `Closest guess ${formatEuro(closest.value)} · ${percentOff(closest.value, soldPrice)}% off`;
+      summary = t.summaryLoss(formatEuro(closest.value), percentOff(closest.value, soldPrice));
     }
   }
 
@@ -464,6 +474,7 @@ export function Game({ property, country, nextResetMs, isPastDay, paused }: Game
           summary={summary}
           propertyUrl={property.propertyUrl}
           live={endedLive}
+          poll={pollOn ? { verdict, seen: verdictSeen, tally, onToggle: toggleVerdict } : null}
           copied={copied}
           onShare={handleShare}
           // The countdown is about today's puzzle, so it would only muddy a past day's page.
@@ -518,21 +529,8 @@ export function Game({ property, country, nextResetMs, isPastDay, paused }: Game
         originRef={photoFrameRef}
       />
 
-      {/* Share-time overlays. They only ever open after the game has ended. */}
-      {isOver && (
-        <VerdictSheet
-          open={verdictOpen}
-          image={images[0]}
-          soldPrice={soldPrice}
-          place={placeOf(property)}
-          onVote={handleVote}
-          onSkip={handleSkip}
-          onDone={() => setVerdictOpen(false)}
-          onClosed={handleVerdictClosed}
-        />
-      )}
       <CopySheet text={fallbackText} onClose={() => setFallbackText(null)} />
-      <Toast tick={toastTick} message="Result copied — paste it anywhere" />
+      <Toast tick={toast.tick} message={toast.message} />
     </main>
   );
 }

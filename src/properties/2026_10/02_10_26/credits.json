@@ -1,0 +1,29 @@
+{
+  "source": "idealista",
+  "listingId": "34833772",
+  "listingUrl": "https://www.idealista.it/en/immobile/34833772/",
+  "advertiser": "Engel & Völkers Colline del Prosecco",
+  "advertiserType": "professional",
+  "listingOnline": true,
+  "checked": "2026-12-01",
+  "photos": {
+    "1": {
+      "foto": 5
+    },
+    "2": {
+      "foto": 2
+    },
+    "3": {
+      "foto": 10
+    },
+    "4": {
+      "foto": 18
+    },
+    "5": {
+      "foto": 25
+    },
+    "6": {
+      "foto": 9
+    }
+  }
+}

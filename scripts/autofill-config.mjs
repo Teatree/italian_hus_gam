@@ -31,6 +31,10 @@ import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
 import { findDuplicateUrl } from './duplicate-url-check.mjs';
 import { driveTimeToNearestCity, formatDriveTime } from './drive-time.mjs';
+import { listingUrlIn, openListing, readListing } from './idealista.mjs';
+import { parseListingWords, siteWords } from './listing-words.mjs';
+import { TARGETS, serializeConfig, translateFacts } from './translate.mjs';
+import { updateCredits } from './credits.mjs';
 
 // Prefix for the location fact. Your configs use both "Located in" and "Located near";
 // "in" is the more common, so it's the default — change here if you prefer "near".
@@ -107,13 +111,6 @@ function assembleFacts(info, { priority, optional }) {
   return { facts: facts.slice(0, 6), dropped };
 }
 
-// Serialize config the way the existing files are written: 2-space indent, coordinates inline.
-function serialize(cfg) {
-  let s = JSON.stringify(cfg, null, 2);
-  s = s.replace(/"coordinates": \[\s*([-\d.]+),\s*([-\d.]+)\s*\]/, '"coordinates": [$1, $2]');
-  return s + '\n';
-}
-
 async function main() {
   if (!folderArg) fail('Usage: node scripts/autofill-config.mjs <property-folder> [--headless]');
 
@@ -162,6 +159,8 @@ async function main() {
   });
 
   let info;
+  let listingEn = null; // the English page as readListing() sees it (advertiser)
+  const siteText = {}; // lang -> idealista's own words for that listing
   try {
     await page.goto(cfg.propertyUrl, { waitUntil: 'domcontentloaded', timeout: 60_000 });
 
@@ -208,6 +207,18 @@ async function main() {
         pool: has(/swimming pool/i) || has(/\bpool\b/i),
       };
     });
+
+    // Who the photos belong to, for credits.json (never shown on the site).
+    listingEn = await readListing(page).catch(() => null);
+
+    // The same listing in Italian and Spanish, for idealista's own words in each language.
+    for (const lang of TARGETS) {
+      const url = listingUrlIn(cfg.propertyUrl, lang);
+      await page.waitForTimeout(1200 + Math.floor(Math.random() * 1500));
+      const opened = await openListing(page, url).catch(() => false);
+      siteText[lang] = opened ? parseListingWords(await readListing(page), lang) : null;
+      console.log(`  ${lang}: ${opened ? 'read' : 'could not read'} ${url}`);
+    }
   } finally {
     await ctx.close();
   }
@@ -238,7 +249,25 @@ async function main() {
     }
   }
 
-  const { facts, dropped } = assembleFacts(info, buildCandidates(info, driveTimeFact));
+  const { facts: englishFacts, dropped } = assembleFacts(info, buildCandidates(info, driveTimeFact));
+
+  // Each clue in Italian and Spanish: idealista's own words where the listing has them, then
+  // the fixed phrasings, then the model on the local AI server for whatever is left.
+  const withSite = englishFacts.map((en) => {
+    const f = { en };
+    for (const lang of TARGETS) {
+      const word = siteWords(en, lang, siteText[lang]);
+      if (word) f[lang] = word;
+    }
+    return f;
+  });
+  const translated = await translateFacts(withSite);
+  const facts = translated.facts;
+  if (translated.error) console.log(`  ⚠  translation: ${translated.error} (run 4_translate.bat later)`);
+
+  await updateCredits(folder, cfg, listingEn?.advertiser
+    ? { advertiser: listingEn.advertiser, advertiserType: listingEn.advertiserType, listingOnline: true }
+    : {});
 
   // Rebuild in the canonical field order, preserving everything we didn't scrape.
   const out = {};
@@ -253,7 +282,7 @@ async function main() {
   out.facts = facts;
   for (const k of Object.keys(cfg)) if (!(k in out)) out[k] = cfg[k]; // carry over anything else
 
-  await writeFile(configPath, serialize(out));
+  await writeFile(configPath, serializeConfig(out));
 
   // Report.
   const mark = (v) => (v ? '✓' : '·');
@@ -264,7 +293,12 @@ async function main() {
     `    ${mark(driveTimeFact)} drive time   ${driveTimeFact ? `${driveTimeFact}  (${driveTimeNote})` : `(${driveTimeNote})`}`,
   );
   console.log('  facts (draft, randomly ordered — replace any ' + PLACEHOLDER + ' and tweak to taste):');
-  facts.forEach((f, i) => console.log(`    [${i}] ${f}`));
+  facts.forEach((f, i) => {
+    if (typeof f === 'string') console.log(`    [${i}] ${f}`);
+    else console.log(`    [${i}] ${f.en}\n          it: ${f.it ?? '-'}\n          es: ${f.es ?? '-'}`);
+  });
+  if (translated.pending) console.log(`  ${translated.pending} translation(s) still missing: run 4_translate.bat once the AI server is up.`);
+  if (listingEn?.advertiser) console.log(`  photos by: ${listingEn.advertiser} (saved in credits.json)`);
   if (dropped.length) {
     console.log(`  also found but lost the random draw (swap in if you want): ${dropped.join(' · ')}`);
   }

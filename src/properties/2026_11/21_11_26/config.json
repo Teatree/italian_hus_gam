@@ -15,12 +15,12 @@
   "titleIconUrl": "https://youtu.be/zWaymcVmJ-A",
   "shareFlag": "🇮🇹",
   "facts": [
-    "Located in Centro, Cervia",
-    "5 rooms 2 baths",
-    "126 m² of living space",
-    "Private Garden",
-    "30m to Ravenna by Car",
-    "Land plot of 200 m²"
+    { "en": "Located in Centro, Cervia", "it": "Si trova a Centro, Cervia", "es": "Se encuentra en Centro, Cervia" },
+    { "en": "5 rooms 2 baths", "it": "5 locali, 2 bagni", "es": "5 habitaciones, 2 baños" },
+    { "en": "126 m² of living space", "it": "126 m² commerciali", "es": "126 m² construidos" },
+    { "en": "Private Garden", "it": "Giardino privato", "es": "Jardín privado" },
+    { "en": "30m to Ravenna by Car", "it": "A 30 min da Ravenna in auto", "es": "A 30 min de Ravenna en coche" },
+    { "en": "Land plot of 200 m²", "it": "Terreno di 200 m²", "es": "Parcela de 200 m²" }
   ],
   "priceVerdict": true
 }

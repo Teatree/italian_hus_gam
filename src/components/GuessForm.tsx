@@ -3,6 +3,7 @@ import { MIN_GUESS } from '../admin';
 import { cleanPriceDigits, formatEuro, formatPriceDigits } from '../game/format';
 import { prefersReducedMotion, retrigger } from '../lib/motion';
 import type { Guess } from '../types';
+import { useI18n } from '../i18n';
 import { AlertIcon } from './Icons';
 
 interface GuessFormProps {
@@ -26,6 +27,7 @@ interface GuessFormProps {
 // far too low.
 export function GuessForm({ guesses, maxTries, leaving, onSubmit, inputRef }: GuessFormProps) {
   // Digits only; the field shows them with comma grouping ("450,000").
+  const { t } = useI18n();
   const [digits, setDigits] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [shakeTick, setShakeTick] = useState(0);
@@ -47,8 +49,8 @@ export function GuessForm({ guesses, maxTries, leaving, onSubmit, inputRef }: Gu
     e.preventDefault();
     if (!digits || leaving) return; // an empty field does nothing
     const value = Number(digits);
-    if (value !== 0 && value < MIN_GUESS) return fail('Enter the full price, e.g. 450,000');
-    if (guesses.some((g) => g.value === value)) return fail(`You already tried ${formatEuro(value)}`);
+    if (value !== 0 && value < MIN_GUESS) return fail(t.fullPrice(formatPriceDigits('450000')));
+    if (guesses.some((g) => g.value === value)) return fail(t.alreadyTried(formatEuro(value)));
 
     setDigits('');
     setError(null);
@@ -76,8 +78,8 @@ export function GuessForm({ guesses, maxTries, leaving, onSubmit, inputRef }: Gu
           inputMode="numeric"
           enterKeyHint="go"
           autoComplete="off"
-          placeholder="Your guess"
-          aria-label="Your price guess in euros"
+          placeholder={t.yourGuess}
+          aria-label={t.yourGuessLabel}
           aria-describedby={helperId}
           aria-invalid={error ? true : undefined}
           value={formatPriceDigits(digits)}
@@ -87,7 +89,7 @@ export function GuessForm({ guesses, maxTries, leaving, onSubmit, inputRef }: Gu
           }}
         />
         <button className="field__btn" type="submit" disabled={!digits}>
-          Guess
+          {t.guess}
         </button>
       </div>
       <p
@@ -101,9 +103,9 @@ export function GuessForm({ guesses, maxTries, leaving, onSubmit, inputRef }: Gu
             {error}
           </>
         ) : lastTry ? (
-          'Last try — make it count'
+          t.lastTry
         ) : (
-          'Hint: ↑ - go higher · ↓ go lower · ↑↑/↓↓ go way higher/lower'
+          t.hint
         )}
       </p>
     </form>

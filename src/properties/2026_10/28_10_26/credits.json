@@ -1,0 +1,29 @@
+{
+  "source": "idealista",
+  "listingId": "35530128",
+  "listingUrl": "https://www.idealista.it/en/immobile/35530128/",
+  "advertiser": null,
+  "advertiserType": null,
+  "listingOnline": false,
+  "checked": "2026-12-01",
+  "photos": {
+    "1": {
+      "foto": 7
+    },
+    "2": {
+      "foto": 3
+    },
+    "3": {
+      "foto": 8
+    },
+    "4": {
+      "foto": 17
+    },
+    "5": {
+      "foto": 18
+    },
+    "6": {
+      "foto": 26
+    }
+  }
+}

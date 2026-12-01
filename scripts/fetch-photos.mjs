@@ -28,6 +28,8 @@ import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
 import sharp from 'sharp';
 import { findDuplicateUrl } from './duplicate-url-check.mjs';
+import { readListing } from './idealista.mjs';
+import { updateCredits } from './credits.mjs';
 
 // Required output size (px). idealista's largest native variant is ~1500x1125 (4:3); the
 // target is 3:2, so we scale-to-fill and centre-crop (no distortion, small top/bottom trim).
@@ -160,6 +162,8 @@ async function main() {
   }
 
   let ok = 0;
+  // Who the photos belong to, for credits.json: the advertiser and each slot's image URL.
+  const credit = { photos: {} };
   try {
     // Warm-up: load the listing once so any verification is solved up front (one slider for the
     // whole run), and the DataDome clearance cookie is set in the profile before we fan out.
@@ -168,6 +172,14 @@ async function main() {
     for (let i = 0; i < 180 && (await isBlocked().catch(() => false)); i++) {
       if (i === 0) console.log('    ⚠  solve the slider verification in the Chrome window to begin...');
       await page.waitForTimeout(1000);
+    }
+    const listing = await readListing(page).catch(() => null);
+    if (listing?.advertiser) {
+      Object.assign(credit, {
+        advertiser: listing.advertiser,
+        advertiserType: listing.advertiserType,
+        listingOnline: true,
+      });
     }
     console.log('');
 
@@ -203,11 +215,15 @@ async function main() {
         .toFile(join(folder, `photo-${key}.png`));
 
       console.log(`    OK  (source ${src.width}x${src.height} → ${OUT_WIDTH}x${OUT_HEIGHT})`);
+      credit.photos[key] = { foto: fotoNum, image: imgUrl };
       ok++;
     }
   } finally {
     await ctx.close();
   }
+
+  await updateCredits(folder, config, credit);
+  console.log(`  credits.json updated${credit.advertiser ? ` (photos by ${credit.advertiser})` : ''}.`);
 
   console.log(`\nDone. Saved ${ok}/${entries.length} photo(s) into ${slug}/.`);
   if (ok < entries.length) process.exitCode = 1;

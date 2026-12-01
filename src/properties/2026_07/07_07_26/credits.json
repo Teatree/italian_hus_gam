@@ -1,0 +1,29 @@
+{
+  "source": "idealista",
+  "listingId": "21050804",
+  "listingUrl": "https://www.idealista.it/en/immobile/21050804/",
+  "advertiser": "Engel & Völkers Treviso",
+  "advertiserType": "professional",
+  "listingOnline": true,
+  "checked": "2026-12-01",
+  "photos": {
+    "1": {
+      "foto": 1
+    },
+    "2": {
+      "foto": 3
+    },
+    "3": {
+      "foto": 7
+    },
+    "4": {
+      "foto": 9
+    },
+    "5": {
+      "foto": 12
+    },
+    "6": {
+      "foto": 13
+    }
+  }
+}

@@ -1,21 +1,11 @@
 import type { Guess, Verdict } from '../types';
 import { DEFAULT_SHARE_FLAG } from '../admin';
+import { strings, type Lang, currentLang } from '../i18n';
 
 const WRONG = '🟥';
 const WIN = '🟩';
 const UNUSED = '⬜';
 
-// The price-verdict line: pure opinion, never a euro amount. The verdict itself is wrapped
-// in ||…|| (Discord/Telegram spoiler markup) so it doesn't act as a hint for whoever the
-// message is shared with — they tap to reveal it after playing.
-const VERDICT_LINES: Record<Verdict, string> = {
-  steal: '🧾 My verdict: ||STEAL 🤑||',
-  fair: '🧾 My verdict: ||Fair price 🤝||',
-  ripoff: '🧾 My verdict: ||RIP-OFF 🚨||',
-};
-
-// Build the emoji grid: one cell per try, separated by spaces. Wrong guesses are red, the
-// winning guess is green, and any unused tries are white. A loss is all red (no green).
 export function buildEmojiGrid(guesses: Guess[], maxTries: number): string {
   const cells: string[] = [];
   for (let i = 0; i < maxTries; i++) {
@@ -27,34 +17,95 @@ export function buildEmojiGrid(guesses: Guess[], maxTries: number): string {
   return cells.join(' ');
 }
 
-// The full text copied to the clipboard: title (with flag), a flag + spaced emoji grid, a
-// result line, and a link back to the game. The `flag` emoji (both occurrences) is the house's
-// country's flag (config `shareFlag`, else the flag of its `titleIcon` country). On a win we share the closest
-// guess's percentage off — but never the euro amount, so it doesn't give away the actual price.
-// On a loss we skip the percentage entirely and just own it.
-export function buildShareText(
-  title: string,
-  guesses: Guess[],
-  maxTries: number,
-  url: string,
-  closestPercentOff: number,
-  flag: string = DEFAULT_SHARE_FLAG,
-  verdict?: Verdict | null,
-): string {
-  const won = guesses.some((g) => g.direction === 'correct');
-  let result: string;
-  if (!won) {
-    result = 'Look how much I suck!';
-  } else if (closestPercentOff === 0) {
-    result = '🎯 RIGHT ON THE MONEY! (0% off)';
-  } else {
-    result = `🎯 I was ${closestPercentOff}% off`;
-  }
-  const verdictLine = verdict ? `\n${VERDICT_LINES[verdict]}` : '';
-  return `${title} ${flag}\n${flag} ${buildEmojiGrid(guesses, maxTries)}\n${result}${verdictLine}\n${url}`;
+// ── Where a result can go ───────────────────────────────────────────────────────────────────
+// Each target gets the text in the shape that place handles best. The verdict is the one part
+// that needs care: it is an opinion of the price, so it must be hidden from whoever reads the
+// share before playing. Discord and Telegram hide text between ||…|| (a spoiler you tap to
+// read), so those two carry it. Nowhere else can hide text, so everywhere else leaves it out.
+export type ShareTarget = 'copy' | 'discord' | 'telegram' | 'whatsapp' | 'x' | 'bluesky' | 'threads' | 'native';
+
+export interface ShareTargetInfo {
+  // The name shown to players ("Share on X").
+  name: string;
+  // How the text leaves the page: copied to the clipboard, opened in the platform's own
+  // compose screen, or handed to the phone's share sheet.
+  via: 'clipboard' | 'link' | 'sheet';
+  // Whether the platform can hide the verdict behind a spoiler.
+  spoiler: boolean;
 }
 
-// Copy text to the clipboard, with a fallback for browsers without the async API.
+export const SHARE_TARGETS: Record<ShareTarget, ShareTargetInfo> = {
+  copy: { name: '', via: 'clipboard', spoiler: false },
+  discord: { name: 'Discord', via: 'clipboard', spoiler: true },
+  telegram: { name: 'Telegram', via: 'link', spoiler: true },
+  whatsapp: { name: 'WhatsApp', via: 'link', spoiler: false },
+  x: { name: 'X', via: 'link', spoiler: false },
+  bluesky: { name: 'Bluesky', via: 'link', spoiler: false },
+  threads: { name: 'Threads', via: 'link', spoiler: false },
+  native: { name: '', via: 'sheet', spoiler: false },
+};
+
+export interface ShareInput {
+  title: string;
+  guesses: Guess[];
+  maxTries: number;
+  url: string;
+  closestPercentOff: number;
+  flag?: string;
+  verdict?: Verdict | null;
+  lang?: Lang;
+}
+
+// The lines of a share, without the link:
+//   Guess My Casa 🇮🇹
+//   🇮🇹 🟥 🟥 🟩 ⬜ ⬜ ⬜
+//   🎯 I was 4% off
+//   🧾 My verdict: ||STEAL 🤑||     (only where the platform can hide it)
+function shareLines(input: ShareInput, withVerdict: boolean): string[] {
+  const t = strings(input.lang ?? currentLang());
+  const flag = input.flag ?? DEFAULT_SHARE_FLAG;
+  const won = input.guesses.some((g) => g.direction === 'correct');
+  let result: string;
+  if (!won) result = t.shareLoss;
+  else if (input.closestPercentOff === 0) result = t.shareExact;
+  else result = t.shareOff(input.closestPercentOff);
+
+  const lines = [`${input.title} ${flag}`, `${flag} ${buildEmojiGrid(input.guesses, input.maxTries)}`, result];
+  if (withVerdict && input.verdict) {
+    const word = { steal: t.shareSteal, fair: t.shareFair, ripoff: t.shareRipoff }[input.verdict];
+    lines.push(`🧾 ${t.shareVerdict} ||${word}||`);
+  }
+  return lines;
+}
+
+// The full text for a target, link included.
+export function buildShareText(input: ShareInput, target: ShareTarget = 'copy'): string {
+  const info = SHARE_TARGETS[target];
+  return [...shareLines(input, info.spoiler), input.url].join('\n');
+}
+
+// The address that opens a platform's compose screen with the share filled in, for the
+// targets that have one. Telegram takes the link apart from the text and shows it first.
+export function shareLink(input: ShareInput, target: ShareTarget): string | null {
+  const text = encodeURIComponent(buildShareText(input, target));
+  switch (target) {
+    case 'telegram': {
+      const body = encodeURIComponent(shareLines(input, true).join('\n'));
+      return `https://t.me/share/url?url=${encodeURIComponent(input.url)}&text=${body}`;
+    }
+    case 'whatsapp':
+      return `https://wa.me/?text=${text}`;
+    case 'x':
+      return `https://x.com/intent/post?text=${text}`;
+    case 'bluesky':
+      return `https://bsky.app/intent/compose?text=${text}`;
+    case 'threads':
+      return `https://www.threads.com/intent/post?text=${text}`;
+    default:
+      return null;
+  }
+}
+
 export async function copyToClipboard(text: string): Promise<boolean> {
   try {
     if (navigator.clipboard && window.isSecureContext) {
@@ -62,7 +113,7 @@ export async function copyToClipboard(text: string): Promise<boolean> {
       return true;
     }
   } catch {
-    // fall through to legacy path
+    // fall through to the legacy path
   }
   try {
     const el = document.createElement('textarea');

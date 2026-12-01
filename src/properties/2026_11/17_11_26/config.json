@@ -15,12 +15,12 @@
   "titleIconUrl": "https://youtu.be/zWaymcVmJ-A",
   "shareFlag": "🇮🇹",
   "facts": [
-    "Located in Morbidina-Nazioni-Santa Croce, Carpi",
-    "Land plot of 3,400 m²",
-    "457 m² of living space",
-    "2 floors",
-    "Built in 2016",
-    "50m to Bologna by Car"
+    { "en": "Located in Morbidina-Nazioni-Santa Croce, Carpi", "it": "Si trova a Morbidina-Nazioni-Santa Croce, Carpi", "es": "Se encuentra en Morbidina-Nazioni-Santa Croce, Carpi" },
+    { "en": "Land plot of 3,400 m²", "it": "Terreno di 3.400 m²", "es": "Parcela de 3.400 m²" },
+    { "en": "457 m² of living space", "it": "457 m² commerciali", "es": "457 m² construidos" },
+    { "en": "2 floors", "it": "2 piani", "es": "2 plantas" },
+    { "en": "Built in 2016", "it": "Costruito nel 2016", "es": "Construido en 2016" },
+    { "en": "50m to Bologna by Car", "it": "A 50 min da Bologna in auto", "es": "A 50 min de Bologna en coche" }
   ],
   "priceVerdict": true
 }

@@ -1,0 +1,166 @@
+/**
+ * Guess My Casa analytics: the Google Apps Script web app behind src/analytics.ts.
+ *
+ * Paste this whole file over the script's Code.gs (Extensions > Apps Script in the sheet),
+ * then Deploy > Manage deployments > edit the existing deployment > Version: New version >
+ * Deploy. Keep the same deployment, so the /exec address the game uses stays the same.
+ *
+ * What it does:
+ *  - POST (every event from the game): appends one row to the tab named in `sheet`
+ *    (Sessions, Guesses, Results, Verdicts). Columns are matched by the header in row 1, so
+ *    the order of fields never matters. A field with no column yet gets a new column at the
+ *    end, so new fields (uiLang, ref, shareTarget ...) need no manual sheet work. A missing
+ *    tab is created. `timestamp` is stamped here.
+ *  - GET ?action=verdicts&day=DD_MM_YY: how the players' price verdicts split for one house,
+ *    as {"ok":true,"steal":n,"fair":n,"ripoff":n}. Each voteId counts once, with its latest
+ *    vote (a cleared vote counts for nothing). Older games that voted before the Verdicts tab
+ *    existed are counted from the Results tab's `verdict` column. Only env=prod rows count.
+ *    Cached for 60 seconds.
+ *  - GET ?action=clicks&ref=casabot: how many visits arrived through links carrying that ref,
+ *    per puzzle day, as {"ok":true,"total":n,"byDay":{"02_12_26":n,...}}. Casa Bot's
+ *    dashboard reads this. Cached for 5 minutes.
+ */
+
+var TABS = ['Sessions', 'Guesses', 'Results', 'Verdicts'];
+
+function doPost(e) {
+  var lock = LockService.getScriptLock();
+  try {
+    var data = JSON.parse(e.postData.contents);
+    var name = String(data.sheet || '');
+    if (TABS.indexOf(name) === -1) return json({ ok: false, error: 'unknown sheet' });
+    delete data.sheet;
+    data.timestamp = new Date();
+
+    lock.waitLock(10000);
+    var sheet = tab(name);
+    var headers = headerRow(sheet);
+    var added = false;
+    Object.keys(data).forEach(function (key) {
+      if (headers.indexOf(key) === -1) {
+        headers.push(key);
+        added = true;
+      }
+    });
+    if (added) sheet.getRange(1, 1, 1, headers.length).setValues([headers]);
+    var row = headers.map(function (h) {
+      var v = data[h];
+      if (v === undefined || v === null) return '';
+      return typeof v === 'object' && !(v instanceof Date) ? JSON.stringify(v) : v;
+    });
+    sheet.appendRow(row);
+    return json({ ok: true });
+  } catch (err) {
+    return json({ ok: false, error: String(err) });
+  } finally {
+    try {
+      lock.releaseLock();
+    } catch (ignore) {}
+  }
+}
+
+function doGet(e) {
+  var p = (e && e.parameter) || {};
+  try {
+    if (p.action === 'verdicts' && /^\d\d_\d\d_\d\d$/.test(p.day || '')) return json(cached('v:' + p.day, 60, function () {
+      return verdictTally(p.day);
+    }));
+    if (p.action === 'clicks' && /^[a-z0-9_-]{1,40}$/i.test(p.ref || '')) return json(cached('c:' + p.ref, 300, function () {
+      return refClicks(p.ref);
+    }));
+    return json({ ok: false, error: 'unknown action' });
+  } catch (err) {
+    return json({ ok: false, error: String(err) });
+  }
+}
+
+// ── Reads ─────────────────────────────────────────────────────────────────────────────────
+
+function verdictTally(day) {
+  var counts = { steal: 0, fair: 0, ripoff: 0 };
+  var latest = {}; // voteId -> verdict
+  var votedGames = {}; // gameIds already covered by the Verdicts tab
+
+  rows('Verdicts').forEach(function (r) {
+    if (r.puzzleDate !== day || !isProd(r)) return;
+    var id = r.voteId || r.gameId;
+    if (!id) return;
+    latest[id] = r.verdict;
+    if (r.gameId) votedGames[r.gameId] = true;
+  });
+  Object.keys(latest).forEach(function (id) {
+    var v = latest[id];
+    if (counts.hasOwnProperty(v)) counts[v]++;
+  });
+  // Votes cast before the Verdicts tab existed live only on the Results row.
+  rows('Results').forEach(function (r) {
+    if (r.puzzleDate !== day || !isProd(r) || votedGames[r.gameId]) return;
+    if (counts.hasOwnProperty(r.verdict)) counts[r.verdict]++;
+  });
+  return { ok: true, steal: counts.steal, fair: counts.fair, ripoff: counts.ripoff };
+}
+
+function refClicks(ref) {
+  var byDay = {};
+  var total = 0;
+  rows('Sessions').forEach(function (r) {
+    if (r.ref !== ref || !isProd(r)) return;
+    byDay[r.puzzleDate] = (byDay[r.puzzleDate] || 0) + 1;
+    total++;
+  });
+  return { ok: true, total: total, byDay: byDay };
+}
+
+// ── Helpers ───────────────────────────────────────────────────────────────────────────────
+
+function tab(name) {
+  var book = SpreadsheetApp.getActiveSpreadsheet();
+  return book.getSheetByName(name) || book.insertSheet(name);
+}
+
+function headerRow(sheet) {
+  if (sheet.getLastColumn() === 0) return [];
+  var headers = sheet
+    .getRange(1, 1, 1, sheet.getLastColumn())
+    .getValues()[0]
+    .map(function (h) {
+      return String(h).trim();
+    });
+  while (headers.length && headers[headers.length - 1] === '') headers.pop();
+  return headers;
+}
+
+// Every data row of a tab as an object keyed by header. An empty or missing tab gives [].
+function rows(name) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(name);
+  if (!sheet || sheet.getLastRow() < 2) return [];
+  var values = sheet.getRange(1, 1, sheet.getLastRow(), sheet.getLastColumn()).getValues();
+  var headers = values[0].map(function (h) {
+    return String(h).trim();
+  });
+  return values.slice(1).map(function (v) {
+    var o = {};
+    headers.forEach(function (h, i) {
+      o[h] = typeof v[i] === 'string' ? v[i].trim() : v[i];
+    });
+    return o;
+  });
+}
+
+// Rows from before the env column existed have it empty; those count as real players.
+function isProd(r) {
+  return r.env === undefined || r.env === '' || r.env === 'prod';
+}
+
+function cached(key, seconds, compute) {
+  var cache = CacheService.getScriptCache();
+  var hit = cache.get(key);
+  if (hit) return JSON.parse(hit);
+  var value = compute();
+  cache.put(key, JSON.stringify(value), seconds);
+  return value;
+}
+
+function json(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+}

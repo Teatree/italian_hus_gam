@@ -1,0 +1,29 @@
+{
+  "source": "idealista",
+  "listingId": "25752488",
+  "listingUrl": "https://www.idealista.it/en/immobile/25752488/",
+  "advertiser": "RIVA IMMOBILIARE DI GHIA CINZIA",
+  "advertiserType": "professional",
+  "listingOnline": true,
+  "checked": "2026-12-01",
+  "photos": {
+    "1": {
+      "foto": 1
+    },
+    "2": {
+      "foto": 5
+    },
+    "3": {
+      "foto": 9
+    },
+    "4": {
+      "foto": 14
+    },
+    "5": {
+      "foto": 17
+    },
+    "6": {
+      "foto": 22
+    }
+  }
+}

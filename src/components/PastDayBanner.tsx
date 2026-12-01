@@ -1,5 +1,6 @@
 import { formatDateKeyShort } from '../game/schedule';
 import { todayUrl } from '../game/dayLink';
+import { useI18n } from '../i18n';
 import { CalendarIcon } from './Icons';
 
 interface PastDayBannerProps {
@@ -11,12 +12,13 @@ interface PastDayBannerProps {
 // it can never be mistaken for today's. Sits above the map (Leaflet goes up to 1000) and below
 // every sheet, the zoom and the toast.
 export function PastDayBanner({ dateKey }: PastDayBannerProps) {
+  const { t } = useI18n();
   return (
     <div className="pastday" role="status" data-testid="past-day-banner">
       <CalendarIcon />
-      <span className="pastday__text">Casa from {formatDateKeyShort(dateKey)}</span>
+      <span className="pastday__text">{t.casaFrom(formatDateKeyShort(dateKey))}</span>
       <a className="pastday__btn" href={todayUrl()}>
-        Today’s casa →
+        {t.todaysCasa}
       </a>
     </div>
   );

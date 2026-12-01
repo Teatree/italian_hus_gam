@@ -1,0 +1,29 @@
+{
+  "source": "idealista",
+  "listingId": "34028242",
+  "listingUrl": "https://www.idealista.it/en/immobile/34028242/",
+  "advertiser": "iuri immobiliare OLIVO",
+  "advertiserType": "professional",
+  "listingOnline": true,
+  "checked": "2026-12-01",
+  "photos": {
+    "1": {
+      "foto": 1
+    },
+    "2": {
+      "foto": 6
+    },
+    "3": {
+      "foto": 31
+    },
+    "4": {
+      "foto": 12
+    },
+    "5": {
+      "foto": 21
+    },
+    "6": {
+      "foto": 23
+    }
+  }
+}

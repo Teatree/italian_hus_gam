@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { APP_TITLE } from '../admin';
 import { COUNTRY, type CountryCode } from '../theme/country';
 import type { ThemeMode } from '../theme/theme';
+import { useI18n } from '../i18n';
 import { MoonIcon, SunIcon } from './Icons';
 
 // The striped café awning across the top of the page: two pure-CSS layers (stripes, then the
@@ -30,6 +31,7 @@ interface HeaderProps {
 }
 
 export function Header({ country, houseNumber, bonusUrl, meta, theme, onToggleTheme, onHelp }: HeaderProps) {
+  const { t } = useI18n();
   const { word, name } = COUNTRY[country];
   const chipText = houseNumber === null ? `${word} · ${name}` : `${word} Nº ${houseNumber} · ${name}`;
   const chipBody = (
@@ -48,7 +50,7 @@ export function Header({ country, houseNumber, bonusUrl, meta, theme, onToggleTh
             className="icon-btn"
             type="button"
             onClick={onToggleTheme}
-            aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+            aria-label={theme === 'dark' ? t.lightMode : t.darkMode}
           >
             <SunIcon className="i-sun" />
             <MoonIcon className="i-moon" />
@@ -58,7 +60,7 @@ export function Header({ country, houseNumber, bonusUrl, meta, theme, onToggleTh
           className="icon-btn icon-btn--q"
           type="button"
           onClick={onHelp}
-          aria-label="How to play"
+          aria-label={t.howToPlay}
           aria-haspopup="dialog"
         >
           ?
@@ -72,7 +74,7 @@ export function Header({ country, houseNumber, bonusUrl, meta, theme, onToggleTh
             target="_blank"
             rel="noopener noreferrer"
             // Starts with the visible text so screen readers still hear which casa this is.
-            aria-label={`${chipText}. Bonus link`}
+            aria-label={`${chipText}. ${t.bonusLink}`}
           >
             {chipBody}
           </a>

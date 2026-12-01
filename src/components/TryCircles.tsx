@@ -1,6 +1,7 @@
 import { TOLERANCE } from '../admin';
 import { formatEuro, formatShortEuro } from '../game/format';
 import type { Guess, GuessDirection } from '../types';
+import { strings, useI18n } from '../i18n';
 import { CheckIcon } from './Icons';
 
 type TryState = 'now' | 'wrong' | 'right' | 'locked' | 'unused';
@@ -32,16 +33,22 @@ const ARROW: Record<Exclude<GuessDirection, 'correct'>, string> = {
   'down-far': '↓↓',
 };
 
-const WORDS: Record<Exclude<GuessDirection, 'correct'>, string> = {
-  up: 'too low',
-  'up-far': 'far too low',
-  down: 'too high',
-  'down-far': 'far too high',
-};
-
-// Spoken description of a wrong guess, shared with the game's screen-reader announcement.
+// Spoken description of a guess in the page language, shared with the game's screen-reader
+// announcement.
 export function directionWords(direction: GuessDirection): string {
-  return direction === 'correct' ? `within ${Math.round(TOLERANCE * 100)}%` : WORDS[direction];
+  const t = strings();
+  switch (direction) {
+    case 'up':
+      return t.tooLow;
+    case 'up-far':
+      return t.farTooLow;
+    case 'down':
+      return t.tooHigh;
+    case 'down-far':
+      return t.farTooHigh;
+    default:
+      return t.within(Math.round(TOLERANCE * 100));
+  }
 }
 
 // The six try circles. They are the guess history too: the direction arrow (or the check) sits
@@ -58,13 +65,14 @@ export function TryCircles({
   justGuessed,
   onSelect,
 }: TryCirclesProps) {
+  const { t } = useI18n();
   const n = guesses.length;
   const isFar = (g: Guess | undefined) => g?.direction === 'up-far' || g?.direction === 'down-far';
   // A way-off guess that just landed jolts the whole row as the badge hits.
   const slapped = justGuessed !== null && isFar(guesses[justGuessed]);
 
   return (
-    <ol className={`tries${slapped ? ' is-slapped' : ''}`} aria-label="Your six tries">
+    <ol className={`tries${slapped ? ' is-slapped' : ''}`} aria-label={t.yourTries}>
       {Array.from({ length: maxTries }, (_, i) => {
         const guess: Guess | undefined = guesses[i];
         let state: TryState;
@@ -78,9 +86,9 @@ export function TryCircles({
         const last = !isOver && n === maxTries - 1 && i === maxTries - 1;
 
         let label: string;
-        if (guess) label = `Try ${i + 1}: ${formatEuro(guess.value)}, ${directionWords(guess.direction)}`;
-        else if (state === 'now') label = `Try ${i + 1}, current`;
-        else label = `Try ${i + 1}, ${isOver ? 'unused' : 'locked'}`;
+        if (guess) label = t.tryGuess(i + 1, formatEuro(guess.value), directionWords(guess.direction));
+        else if (state === 'now') label = t.tryCurrent(i + 1);
+        else label = isOver ? t.tryUnused(i + 1) : t.tryLocked(i + 1);
 
         const cls = [
           'try',
@@ -113,7 +121,7 @@ export function TryCircles({
                 <CheckIcon className="try__check" />
               </span>
               <span className="try__label" aria-hidden="true">
-                {guess ? formatShortEuro(guess.value) : state === 'now' ? 'now' : '–'}
+                {guess ? formatShortEuro(guess.value) : state === 'now' ? t.now : '–'}
               </span>
             </button>
           </li>

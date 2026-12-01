@@ -15,12 +15,12 @@
   "titleIconUrl": "https://youtu.be/zWaymcVmJ-A",
   "shareFlag": "🇮🇹",
   "facts": [
-    "Located in Cibeno Pile-Due Ponti, Carpi",
-    "30m to Modena by Car",
-    "270 m² of living space",
-    "1 floors",
-    "6 rooms 2 baths",
-    "Built in 2016"
+    { "en": "Located in Cibeno Pile-Due Ponti, Carpi", "it": "Si trova a Cibeno Pile-Due Ponti, Carpi", "es": "Se encuentra en Cibeno Pile-Due Ponti, Carpi" },
+    { "en": "30m to Modena by Car", "it": "A 30 min da Modena in auto", "es": "A 30 min de Modena en coche" },
+    { "en": "270 m² of living space", "it": "270 m² commerciali", "es": "270 m² construidos" },
+    { "en": "1 floors", "it": "1 piano", "es": "1 planta" },
+    { "en": "6 rooms 2 baths", "it": "6 locali, 2 bagni", "es": "6 habitaciones, 2 baños" },
+    { "en": "Built in 2016", "it": "Costruito nel 2016", "es": "Construido en 2016" }
   ],
   "priceVerdict": true
 }

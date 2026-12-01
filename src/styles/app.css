@@ -958,6 +958,9 @@ a.chip:active {
   width: 100%;
   min-height: var(--tap);
   display: flex;
+  flex-wrap: wrap;
+  column-gap: 12px;
+  white-space: nowrap;
   align-items: center;
   justify-content: space-between;
   font-size: 14px;
@@ -974,6 +977,219 @@ a.chip:active {
 .result__row b {
   color: var(--text);
   font-weight: 700;
+}
+
+/* ---- Steal, fair or rip-off? (inside the result card) ----
+   Three toggles in a row. Until the player first picks one they are plain buttons; from then
+   on each wears the other players' share as a fill from the left and a percentage under its
+   name. The buttons keep one height throughout, so the card never changes size. */
+.poll {
+  width: 100%;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: left;
+}
+.poll__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 18px;
+}
+.poll__q {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--text);
+}
+.poll__count {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.poll__opts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.poll__opt {
+  position: relative;
+  overflow: hidden;
+  height: 76px;
+  padding: 0 4px;
+  border: none;
+  border-radius: var(--radius-tile);
+  background: var(--raised);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  transition:
+    box-shadow 200ms var(--ease-in-out),
+    transform var(--dur-xs) var(--ease-out);
+}
+.poll__opt:active {
+  transform: scale(0.97);
+}
+.poll__opt.is-chosen {
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+.poll__fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0;
+  background: var(--accent-halo);
+  transition: width 700ms var(--ease-out);
+}
+.poll.has-split .poll__fill {
+  width: var(--pct);
+}
+.poll__top {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  min-width: 0;
+  max-width: 100%;
+  color: var(--text);
+  transition: transform 300ms var(--ease-out);
+}
+.poll__top svg {
+  flex: none;
+  color: var(--muted);
+}
+.poll__opt.is-chosen .poll__top svg {
+  color: var(--accent);
+}
+.poll__label {
+  font-size: 14px;
+  font-weight: 800;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.poll__pct {
+  position: relative;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.poll__pct:empty {
+  display: none;
+}
+.poll__opt.is-top .poll__pct {
+  color: var(--text);
+  font-weight: 800;
+}
+/* The split arrives: the number fades up under the name. */
+.poll.has-split .poll__pct {
+  animation: rise 360ms var(--ease-out) both;
+}
+/* On the narrowest phones the names shrink a little, so the longest one still fits. */
+@media (max-width: 359px) {
+  .poll__label {
+    font-size: 12.5px;
+  }
+}
+
+/* ---- Share: one big copy button, then a row of places to send it ---- */
+.sharebar {
+  width: 100%;
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.sharebar .result__share {
+  margin-top: 0;
+}
+.sharebar__row {
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  gap: 6px;
+  justify-items: center;
+}
+.share-btn {
+  width: 100%;
+  max-width: 46px;
+  aspect-ratio: 1;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: var(--raised);
+  color: var(--text);
+  display: grid;
+  place-items: center;
+  transition:
+    background-color 200ms var(--ease-in-out),
+    color 200ms var(--ease-in-out),
+    transform var(--dur-xs) var(--ease-out);
+}
+.share-btn:active {
+  transform: scale(0.92);
+}
+@media (hover: hover) {
+  .share-btn:hover {
+    color: var(--accent);
+  }
+}
+.share-btn.is-copied {
+  background: var(--ok);
+  color: var(--on-ok);
+}
+.share-btn.is-copied svg {
+  animation: pop 320ms var(--ease-spring) both;
+}
+.result.is-entering .poll {
+  animation: rise 380ms var(--ease-out) 300ms both;
+}
+.result.is-entering .sharebar__row {
+  animation: rise 380ms var(--ease-out) 460ms both;
+}
+
+/* ---- Language switch (in the how-to-play sheet) ---- */
+.langs {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.langs__label {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.langs__opts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.langs__opt {
+  height: var(--tap);
+  border: none;
+  border-radius: var(--radius-pill);
+  background: var(--raised);
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 700;
+  transition:
+    box-shadow 200ms var(--ease-in-out),
+    color 200ms var(--ease-in-out);
+}
+.langs__opt.is-on {
+  box-shadow: inset 0 0 0 2px var(--accent);
+  color: var(--accent);
+  font-weight: 800;
 }
 @keyframes rise {
   0% {
@@ -1664,7 +1880,7 @@ a.chip:active {
   transition: transform 360ms var(--ease-sheet);
   box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.25);
 }
-/* The sheet itself can hold the focus (the verdict sheet opens that way); it needs no ring. */
+/* The sheet itself can hold the focus (a sheet can be opened that way); it needs no ring. */
 .sheet:focus {
   outline: none;
 }
@@ -1759,80 +1975,6 @@ a.chip:active {
   place-items: center;
 }
 
-.verdict__head {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-.verdict__thumb {
-  width: 92px;
-  height: 69px;
-  object-fit: cover;
-  border-radius: 12px;
-  flex: none;
-  background: var(--raised);
-}
-.verdict__facts {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-}
-.verdict__label {
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  color: var(--muted);
-}
-.verdict__price {
-  font-size: 28px;
-  font-weight: 800;
-  font-variant-numeric: tabular-nums;
-}
-.verdict__place {
-  font-size: 13px;
-  color: var(--muted);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.verdict__opts {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-}
-.verdict__opt {
-  height: 96px;
-  padding: 0;
-  border: none;
-  border-radius: 18px;
-  background: var(--raised);
-  color: var(--text);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  font-size: 15px;
-  font-weight: 800;
-  white-space: nowrap;
-  transition:
-    transform 300ms var(--ease-spring),
-    opacity 300ms var(--ease-out),
-    background-color 200ms var(--ease-in-out),
-    color 200ms var(--ease-in-out);
-}
-.verdict__opt:active {
-  transform: scale(0.96);
-}
-.verdict__opt.is-chosen {
-  background: var(--accent);
-  color: var(--on-accent);
-  transform: scale(1.06);
-}
-.verdict__opt.is-dimmed {
-  opacity: 0.35;
-}
 .copy-box {
   width: 100%;
   min-height: 132px;
@@ -2283,11 +2425,12 @@ a.chip:active {
   .clues__chev {
     transition: none;
   }
-  .verdict__opt {
-    transition-property: opacity, background-color, color;
+  /* The verdict split appears at once: no growing fill, no rising number. */
+  .poll__fill {
+    transition: none;
   }
-  .verdict__opt.is-chosen {
-    transform: none;
+  .poll.has-split .poll__pct {
+    animation: none;
   }
   /* Sheets and the toast fade instead of sliding. */
   .sheet {
@@ -2327,7 +2470,9 @@ a.chip:active {
   .foot__row,
   .icon-btn,
   .photo-btn,
-  .verdict__opt {
+  .poll__opt,
+  .share-btn,
+  .langs__opt {
     border: 1px solid CanvasText;
   }
   .try[data-state='now'] .try__circle {

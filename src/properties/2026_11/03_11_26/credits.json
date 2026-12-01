@@ -1,0 +1,29 @@
+{
+  "source": "idealista",
+  "listingId": "36080014",
+  "listingUrl": "https://www.idealista.it/en/immobile/36080014/",
+  "advertiser": "AGENZIA IMMOBILIARE TRE PIEVI S.R.L.",
+  "advertiserType": "professional",
+  "listingOnline": true,
+  "checked": "2026-12-01",
+  "photos": {
+    "1": {
+      "foto": 3
+    },
+    "2": {
+      "foto": 8
+    },
+    "3": {
+      "foto": 11
+    },
+    "4": {
+      "foto": 17
+    },
+    "5": {
+      "foto": 18
+    },
+    "6": {
+      "foto": 5
+    }
+  }
+}

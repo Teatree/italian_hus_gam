@@ -15,12 +15,12 @@
   "titleIconUrl": "https://youtu.be/zWaymcVmJ-A",
   "shareFlag": "🇮🇹",
   "facts": [
-    "Located in Centro Storico, Orbetello",
-    "45m to Grosseto by Car",
-    "Built in 1987",
-    "350 m² of living space",
-    "3 floors",
-    "Private Garden"
+    { "en": "Located in Centro Storico, Orbetello", "it": "Si trova a Centro Storico, Orbetello", "es": "Se encuentra en Centro Storico, Orbetello" },
+    { "en": "45m to Grosseto by Car", "it": "A 45 min da Grosseto in auto", "es": "A 45 min de Grosseto en coche" },
+    { "en": "Built in 1987", "it": "Costruito nel 1987", "es": "Construido en 1987" },
+    { "en": "350 m² of living space", "it": "350 m² commerciali", "es": "350 m² construidos" },
+    { "en": "3 floors", "it": "3 piani", "es": "3 plantas" },
+    { "en": "Private Garden", "it": "Giardino privato", "es": "Jardín privado" }
   ],
   "priceVerdict": true
 }

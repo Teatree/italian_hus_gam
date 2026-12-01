@@ -15,12 +15,12 @@
   "titleIconUrl": "https://youtu.be/zWaymcVmJ-A",
   "shareFlag": "🇮🇹",
   "facts": [
-    "Located in La Serra-Tellaro, Lerici",
-    "4 rooms 2 baths",
-    "1 floors",
-    "110 m² of living space",
-    "Private Garden",
-    "20m to La Spezia by Car"
+    { "en": "Located in La Serra-Tellaro, Lerici", "it": "Si trova a La Serra-Tellaro, Lerici", "es": "Se encuentra en La Serra-Tellaro, Lerici" },
+    { "en": "4 rooms 2 baths", "it": "4 locali, 2 bagni", "es": "4 habitaciones, 2 baños" },
+    { "en": "1 floors", "it": "1 piano", "es": "1 planta" },
+    { "en": "110 m² of living space", "it": "110 m² commerciali", "es": "110 m² construidos" },
+    { "en": "Private Garden", "it": "Giardino privato", "es": "Jardín privado" },
+    { "en": "20m to La Spezia by Car", "it": "A 20 min da La Spezia in auto", "es": "A 20 min de La Spezia en coche" }
   ],
   "priceVerdict": true
 }

@@ -1,0 +1,29 @@
+{
+  "source": "idealista",
+  "listingId": "34471265",
+  "listingUrl": "https://www.idealista.it/en/immobile/34471265/",
+  "advertiser": "Engel & Völkers Lago D'Orta",
+  "advertiserType": "professional",
+  "listingOnline": true,
+  "checked": "2026-12-01",
+  "photos": {
+    "1": {
+      "foto": 1
+    },
+    "2": {
+      "foto": 5
+    },
+    "3": {
+      "foto": 7
+    },
+    "4": {
+      "foto": 9
+    },
+    "5": {
+      "foto": 22
+    },
+    "6": {
+      "foto": 11
+    }
+  }
+}

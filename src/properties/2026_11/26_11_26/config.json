@@ -15,12 +15,12 @@
   "titleIconUrl": "https://youtu.be/zWaymcVmJ-A",
   "shareFlag": "🇮🇹",
   "facts": [
-    "Located in Pella",
-    "Land plot of 350 m²",
-    "2 floors",
-    "40m to Verbania by Car",
-    "77 m² of living space",
-    "Built in 2022"
+    { "en": "Located in Pella", "it": "Si trova a Pella", "es": "Se encuentra en Pella" },
+    { "en": "Land plot of 350 m²", "it": "Terreno di 350 m²", "es": "Parcela de 350 m²" },
+    { "en": "2 floors", "it": "2 piani", "es": "2 plantas" },
+    { "en": "40m to Verbania by Car", "it": "A 40 min da Verbania in auto", "es": "A 40 min de Verbania en coche" },
+    { "en": "77 m² of living space", "it": "77 m² commerciali", "es": "77 m² construidos" },
+    { "en": "Built in 2022", "it": "Costruito nel 2022", "es": "Construido en 2022" }
   ],
   "priceVerdict": true
 }

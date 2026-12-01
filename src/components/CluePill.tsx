@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { prefersReducedMotion } from '../lib/motion';
+import { useI18n } from '../i18n';
 import { ClueIcon } from './Icons';
 
 interface CluePillProps {
@@ -23,6 +24,7 @@ interface CluePillProps {
 // No aria-live here on purpose: the end-of-game carousel would otherwise announce every
 // auto-advance. A new clue is announced through the game's own status line instead.
 export function CluePill({ text, index, total, newTick = 0, zoom = false }: CluePillProps) {
+  const { t } = useI18n();
   const [shown, setShown] = useState({ text, index });
   const [out, setOut] = useState(false);
   const [fresh, setFresh] = useState(false);
@@ -55,7 +57,7 @@ export function CluePill({ text, index, total, newTick = 0, zoom = false }: Clue
     <div
       className={`clue-tag${zoom ? ' clue-tag--zoom' : ''}${fresh ? ' is-new' : ''}`}
       role="note"
-      aria-label={`Clue ${shown.index + 1} of ${total}: ${shown.text}`}
+      aria-label={t.clueOf(shown.index + 1, total, shown.text)}
       hidden={!shown.text.trim()}
     >
       <ClueIcon size={22} />

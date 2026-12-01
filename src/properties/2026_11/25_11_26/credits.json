@@ -1,0 +1,29 @@
+{
+  "source": "idealista",
+  "listingId": "32242500",
+  "listingUrl": "https://www.idealista.it/en/immobile/32242500/",
+  "advertiser": "Engel & Völkers Arona - Lago Maggiore",
+  "advertiserType": "professional",
+  "listingOnline": true,
+  "checked": "2026-12-01",
+  "photos": {
+    "1": {
+      "foto": 11
+    },
+    "2": {
+      "foto": 2
+    },
+    "3": {
+      "foto": 12
+    },
+    "4": {
+      "foto": 23
+    },
+    "5": {
+      "foto": 24
+    },
+    "6": {
+      "foto": 27
+    }
+  }
+}
