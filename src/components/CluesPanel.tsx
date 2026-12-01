@@ -22,7 +22,7 @@ interface CluesPanelProps {
 // How far apart the remaining clues open at the end of a game.
 const CASCADE_MS = 450;
 
-// The collapsible Clues panel. Collapsed on every visit; the bar shows how many clues are
+// The collapsible Clues panel. Open on every visit, phones included; the bar shows how many clues are
 // unlocked as a count and six dots. Inside are always six tiles of one fixed height, so the
 // panel — and everything below it — never changes height when a clue unlocks.
 //
