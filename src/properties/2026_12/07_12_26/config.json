@@ -1,0 +1,26 @@
+{
+  "coordinates": [45.7621967, 10.8227097],
+  "mapZoom": 12,
+  "soldPrice": 1070000,
+  "propertyUrl": "https://www.idealista.it/en/immobile/37661363/",
+  "prop_pictures": {
+    "1": 1,
+    "2": 7,
+    "3": 14,
+    "4": 17,
+    "5": 23,
+    "6": 26
+  },
+  "titleIcon": "italy_icon.png",
+  "titleIconUrl": "https://youtu.be/zWaymcVmJ-A",
+  "shareFlag": "🇮🇹",
+  "facts": [
+    { "en": "Located in Malcesine", "it": "Si trova a Malcesine", "es": "Se encuentra en Malcesine" },
+    { "en": "2 floors", "it": "2 piani", "es": "2 plantas" },
+    { "en": "1h 5m to Trento by Car", "it": "A 1 h 5 min da Trento in auto", "es": "A 1 h 5 min de Trento en coche" },
+    { "en": "7 rooms 2 baths", "it": "7 locali, 2 bagni", "es": "7 habitaciones, 2 baños" },
+    { "en": "250 m² of living space", "it": "250 m² commerciali", "es": "250 m² construidos" },
+    { "en": "Private Garden", "it": "Giardino privato", "es": "Jardín privado" }
+  ],
+  "priceVerdict": true
+}

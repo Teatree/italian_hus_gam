@@ -1,0 +1,35 @@
+{
+  "source": "idealista",
+  "listingId": "37661363",
+  "listingUrl": "https://www.idealista.it/en/immobile/37661363/",
+  "advertiser": "BLU DREAM",
+  "advertiserType": "professional",
+  "listingOnline": true,
+  "checked": "2026-12-03",
+  "photos": {
+    "1": {
+      "foto": 1,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/2f/2a/3b/864118549.jpg"
+    },
+    "2": {
+      "foto": 7,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/90/fa/e4/864119517.jpg"
+    },
+    "3": {
+      "foto": 14,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/13/7f/ec/864115628.jpg"
+    },
+    "4": {
+      "foto": 17,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/9e/c2/0b/864115615.jpg"
+    },
+    "5": {
+      "foto": 23,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/95/35/52/864115640.jpg"
+    },
+    "6": {
+      "foto": 26,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/59/09/e9/864115605.jpg"
+    }
+  }
+}

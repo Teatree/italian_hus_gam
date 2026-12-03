@@ -1,0 +1,35 @@
+{
+  "source": "idealista",
+  "listingId": "36942944",
+  "listingUrl": "https://www.idealista.it/en/immobile/36942944/",
+  "advertiser": "nicola brunelli",
+  "advertiserType": "professional",
+  "listingOnline": true,
+  "checked": "2026-12-03",
+  "photos": {
+    "1": {
+      "foto": 5,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/84/9c/57/841610937.jpg"
+    },
+    "2": {
+      "foto": 7,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/34/fd/05/841610939.jpg"
+    },
+    "3": {
+      "foto": 9,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/3e/1c/a4/841610266.jpg"
+    },
+    "4": {
+      "foto": 15,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/b3/af/a6/841610267.jpg"
+    },
+    "5": {
+      "foto": 18,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/90/id.pro.it.image.master/c6/c5/a5/841610270.jpg"
+    },
+    "6": {
+      "foto": 20,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/3d/c8/0d/841610271.jpg"
+    }
+  }
+}

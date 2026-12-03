@@ -1,0 +1,35 @@
+{
+  "source": "idealista",
+  "listingId": "37684749",
+  "listingUrl": "https://www.idealista.it/en/immobile/37684749/",
+  "advertiser": "Agenzia Immobiliare Piccinelli",
+  "advertiserType": "professional",
+  "listingOnline": true,
+  "checked": "2026-12-03",
+  "photos": {
+    "1": {
+      "foto": 3,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/e2/f3/4b/864869627.jpg"
+    },
+    "2": {
+      "foto": 1,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/5e/03/8b/864869689.jpg"
+    },
+    "3": {
+      "foto": 18,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/b8/69/ea/864869691.jpg"
+    },
+    "4": {
+      "foto": 23,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/6e/c6/69/864870140.jpg"
+    },
+    "5": {
+      "foto": 27,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/14/ca/aa/864870082.jpg"
+    },
+    "6": {
+      "foto": 31,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/67/70/08/864870132.jpg"
+    }
+  }
+}
