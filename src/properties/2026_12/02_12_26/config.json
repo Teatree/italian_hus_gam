@@ -15,12 +15,12 @@
   "titleIconUrl": "https://youtu.be/zWaymcVmJ-A",
   "shareFlag": "🇮🇹",
   "facts": [
-    "Located in Arquà Petrarca",
-    "11 rooms 3 baths",
-    "30m to Padua by Car",
-    "Private Garden",
-    "Built in 2011",
-    "270 m² of living space"
+    { "en": "Located in Arquà Petrarca", "it": "Si trova ad Arquà Petrarca", "es": "Se encuentra en Arquà Petrarca" },
+    { "en": "11 rooms 3 baths", "it": "11 locali, 3 bagni", "es": "11 habitaciones, 3 baños" },
+    { "en": "30m to Padua by Car", "it": "A 30 min da Padova in auto", "es": "A 30 min de Padua en coche" },
+    { "en": "Private Garden", "it": "Giardino privato", "es": "Jardín privado" },
+    { "en": "Built in 2011", "it": "Costruito nel 2011", "es": "Construido en 2011" },
+    { "en": "270 m² of living space", "it": "270 m² commerciali", "es": "270 m² construidos" }
   ],
   "priceVerdict": false
 }

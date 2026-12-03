@@ -1,0 +1,35 @@
+{
+  "source": "idealista",
+  "listingId": "37123218",
+  "listingUrl": "https://www.idealista.it/en/immobile/37123218/",
+  "advertiser": "Monica immobiliare",
+  "advertiserType": "professional",
+  "listingOnline": true,
+  "checked": "2026-12-03",
+  "photos": {
+    "1": {
+      "foto": 1,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/b2/67/ce/847429844.jpg"
+    },
+    "2": {
+      "foto": 2,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/db/d6/9b/847429759.jpg"
+    },
+    "3": {
+      "foto": 9,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/e1/8a/d7/847429671.jpg"
+    },
+    "4": {
+      "foto": 13,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/cd/96/07/847429787.jpg"
+    },
+    "5": {
+      "foto": 20,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/f1/17/46/847429845.jpg"
+    },
+    "6": {
+      "foto": 26,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/22/34/92/847429786.jpg"
+    }
+  }
+}

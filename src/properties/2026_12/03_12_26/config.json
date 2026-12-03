@@ -15,12 +15,12 @@
   "titleIconUrl": "https://youtu.be/zWaymcVmJ-A",
   "shareFlag": "🇮🇹",
   "facts": [
-    "Located in Bovolenta",
-    "Built in 2000",
-    "7 rooms 2 baths",
-    "1 floors",
-    "210 m² of living space",
-    "25m to Padua by Car"
+    { "en": "Located in Bovolenta", "it": "Si trova a Bovolenta", "es": "Se encuentra en Bovolenta" },
+    { "en": "Built in 2000", "it": "Costruito nel 2000", "es": "Construido en 2000" },
+    { "en": "7 rooms 2 baths", "it": "7 locali, 2 bagni", "es": "7 habitaciones, 2 baños" },
+    { "en": "1 floors", "it": "1 piano", "es": "1 planta" },
+    { "en": "210 m² of living space", "it": "210 m² commerciali", "es": "210 m² construidos" },
+    { "en": "25m to Padua by Car", "it": "A 25 min da Padova in auto", "es": "A 25 min de Padua en coche" }
   ],
   "priceVerdict": true
 }
