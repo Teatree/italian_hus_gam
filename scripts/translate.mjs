@@ -16,6 +16,8 @@
 // If the server can't be reached, the fixed phrasings are still applied and the rest is left
 // untranslated (in English) for the next run.
 
+import { AiServerError, classify } from './ai-server-help.mjs';
+
 export const OLLAMA_URL = process.env.GMC_OLLAMA_URL || 'http://192.168.137.54:11434';
 export const TRANSLATE_MODEL =
   process.env.GMC_TRANSLATE_MODEL || 'hf.co/JonathanColetti/Qwen3.8-27B-Uncensored-GGUF:Q4_K_M';
@@ -138,7 +140,9 @@ export async function modelTranslate(texts, { timeoutMs = 240_000 } = {}) {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), timeoutMs);
   try {
-    const res = await fetch(`${OLLAMA_URL}/api/chat`, {
+    let res;
+    try {
+      res = await fetch(`${OLLAMA_URL}/api/chat`, {
       method: 'POST',
       signal: ctrl.signal,
       body: JSON.stringify({
@@ -159,13 +163,23 @@ export async function modelTranslate(texts, { timeoutMs = 240_000 } = {}) {
           { role: 'user', content: JSON.stringify(texts) },
         ],
       }),
-    });
-    if (!res.ok) throw new Error(`the AI server answered ${res.status}`);
-    const body = await res.json();
-    const out = JSON.parse(body.message?.content ?? '{}');
+      });
+    } catch (error) {
+      throw await classify({ error, url: OLLAMA_URL });
+    }
+    if (!res.ok) throw await classify({ res, url: OLLAMA_URL });
+    let out;
+    try {
+      out = JSON.parse((await res.json()).message?.content ?? '{}');
+    } catch {
+      throw new AiServerError('bad-output', 'the model did not answer with JSON');
+    }
     for (const lang of TARGETS) {
       if (!Array.isArray(out[lang]) || out[lang].length !== texts.length) {
-        throw new Error(`the model returned ${out[lang]?.length ?? 0} ${lang} lines for ${texts.length} clues`);
+        throw new AiServerError(
+          'bad-output',
+          `the model returned ${out[lang]?.length ?? 0} ${lang} lines for ${texts.length} clues`,
+        );
       }
       out[lang] = out[lang].map((s) => String(s).trim());
     }
@@ -205,6 +219,7 @@ export async function translateFacts(facts, { force = false, useModel = true } =
 
   let fromModel = 0;
   let error = null;
+  let errorKind = null; // see AiServerError in ai-server-help.mjs
   const indexes = [...new Set(needModel.map(([i]) => i))];
   if (indexes.length && useModel) {
     try {
@@ -219,6 +234,7 @@ export async function translateFacts(facts, { force = false, useModel = true } =
       });
     } catch (e) {
       error = e.message;
+      errorKind = e.kind ?? 'http';
     }
   }
   const pending = out.reduce(
@@ -233,7 +249,7 @@ export async function translateFacts(facts, { force = false, useModel = true } =
     if (f.es) o.es = f.es;
     return o;
   });
-  return { facts: facts2, filled: filled + fromModel, fromModel, pending, error };
+  return { facts: facts2, filled: filled + fromModel, fromModel, pending, error, errorKind };
 }
 
 // Config files are written 2-space, with coordinates inline and each translated clue on one

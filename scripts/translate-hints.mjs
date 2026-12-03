@@ -20,6 +20,7 @@ import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { join, resolve, basename, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { OLLAMA_URL, TRANSLATE_MODEL, serializeConfig, translateFacts } from './translate.mjs';
+import { printAiServerHelp } from './ai-server-help.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -53,12 +54,14 @@ async function main() {
 
   let changed = 0;
   let waiting = 0;
+  let failure = null; // the last kind of AI server failure, for the advice at the end
   for (const folder of folders) {
     const path = join(folder, 'config.json');
     const cfg = JSON.parse(await readFile(path, 'utf8'));
     if (!Array.isArray(cfg.facts)) continue;
     const before = JSON.stringify(cfg.facts);
     const result = await translateFacts(cfg.facts, { force });
+    if (result.errorKind) failure = result.errorKind;
     const after = JSON.stringify(result.facts);
     const slug = basename(folder);
     if (after === before) {
@@ -75,7 +78,11 @@ async function main() {
     }
     if (!dryRun) await writeFile(path, serializeConfig({ ...cfg, facts: result.facts }));
   }
-  console.log(`\n${dryRun ? 'Would change' : 'Changed'} ${changed} house(s).${waiting ? ` ${waiting} line(s) still need a translation: run this again once the AI server is reachable.` : ''}`);
+  console.log(`\n${dryRun ? 'Would change' : 'Changed'} ${changed} house(s).${waiting ? ` ${waiting} line(s) still need a translation.` : ''}`);
+  if (failure) {
+    printAiServerHelp(failure, { url: OLLAMA_URL, model: TRANSLATE_MODEL });
+    process.exitCode = 1;
+  }
 }
 
 main().catch((err) => {

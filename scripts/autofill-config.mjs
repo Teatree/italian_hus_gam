@@ -33,7 +33,8 @@ import { findDuplicateUrl } from './duplicate-url-check.mjs';
 import { driveTimeToNearestCity, formatDriveTime } from './drive-time.mjs';
 import { listingUrlIn, openListing, readListing } from './idealista.mjs';
 import { parseListingWords, siteWords } from './listing-words.mjs';
-import { TARGETS, serializeConfig, translateFacts } from './translate.mjs';
+import { OLLAMA_URL, TARGETS, TRANSLATE_MODEL, serializeConfig, translateFacts } from './translate.mjs';
+import { printAiServerHelp } from './ai-server-help.mjs';
 import { updateCredits } from './credits.mjs';
 
 // Prefix for the location fact. Your configs use both "Located in" and "Located near";
@@ -263,7 +264,10 @@ async function main() {
   });
   const translated = await translateFacts(withSite);
   const facts = translated.facts;
-  if (translated.error) console.log(`  ⚠  translation: ${translated.error} (run 4_translate.bat later)`);
+  if (translated.error) {
+    console.log(`  ⚠  translation: ${translated.error}. The config is still written; run 4_translate.bat later.`);
+    printAiServerHelp(translated.errorKind, { url: OLLAMA_URL, model: TRANSLATE_MODEL });
+  }
 
   await updateCredits(folder, cfg, listingEn?.advertiser
     ? { advertiser: listingEn.advertiser, advertiserType: listingEn.advertiserType, listingOnline: true }

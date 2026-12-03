@@ -42,9 +42,12 @@ export function stockCaption(seedText) {
   return STOCK[h % STOCK.length];
 }
 
-// -> { post, pick, caption, source: 'model' | 'stock', note }
+import { classify } from '../../scripts/ai-server-help.mjs';
+
+// -> { post, pick, caption, source: 'model' | 'stock', note, failure }
+// `failure` is set when the AI server itself let us down (see scripts/ai-server-help.mjs).
 export async function chooseAndCaption({ ollamaUrl, model, clue, country, runs, seedText }) {
-  const fallback = (note) => ({ post: true, pick: Math.min(1, runs.length - 1), caption: stockCaption(seedText), source: 'stock', note });
+  const fallback = (note) => ({ post: true, pick: Math.min(1, runs.length - 1), caption: stockCaption(seedText), source: 'stock', note, failure: null });
   const user = JSON.stringify({
     firstClue: clue,
     country,
@@ -70,7 +73,10 @@ export async function chooseAndCaption({ ollamaUrl, model, clue, country, runs, 
         ],
       }),
     });
-    if (!res.ok) return fallback(`model answered ${res.status}`);
+    if (!res.ok) {
+      const err = await classify({ res, url: ollamaUrl });
+      return { ...fallback(err.message), failure: err.kind };
+    }
     const out = JSON.parse((await res.json()).message?.content ?? '{}');
     const pick = Number.isInteger(out.pick) && out.pick >= 0 && out.pick < runs.length ? out.pick : 0;
     const caption = String(out.caption ?? '')
@@ -79,8 +85,10 @@ export async function chooseAndCaption({ ollamaUrl, model, clue, country, runs, 
       // No em or en dashes as punctuation: they read as machine-written.
       .replace(/\s*[—–]\s*/g, ', ');
     if (!captionIsSafe(caption)) return { ...fallback(`model caption rejected: ${JSON.stringify(caption)}`), pick };
-    return { post: out.post !== false, pick, caption, source: 'model', note: '' };
+    return { post: out.post !== false, pick, caption, source: 'model', note: '', failure: null };
   } catch (e) {
-    return fallback(`model unreachable: ${e.message}`);
+    if (e instanceof SyntaxError) return { ...fallback('the model did not answer with JSON'), failure: 'bad-output' };
+    const err = await classify({ error: e, url: ollamaUrl });
+    return { ...fallback(err.message), failure: err.kind };
   }
 }

@@ -30,6 +30,7 @@ import { countryOf, english, isLive, loadHouse, puzzleDay } from './lib/house.mj
 import { candidateRuns, describeRun, shareLines } from './lib/run.mjs';
 import { chooseAndCaption, stockCaption } from './lib/caption.mjs';
 import { createPost, postStats, postWebUrl, profile, signIn, uploadImage } from './lib/bluesky.mjs';
+import { classify, printAiServerHelp } from '../scripts/ai-server-help.mjs';
 
 const BOT = dirname(fileURLToPath(import.meta.url));
 const REPO = join(BOT, '..');
@@ -89,6 +90,10 @@ async function buildPost(cfg, house, { log }) {
     seedText: house.slug,
   });
   if (choice.note) log(`  note: ${choice.note}`);
+  if (choice.failure) {
+    log('  The post still goes out, with a stock line instead of the AI one.');
+    printAiServerHelp(choice.failure, { url: cfg.ollama, model: cfg.model, onServer: true }, log);
+  }
   const run = runs[choice.pick];
 
   const shownLink = `${cfg.site.replace(/\/?$/, '/')}?day=${house.slug}`;
@@ -217,8 +222,11 @@ async function cmdCheck() {
     const tags = await r.json();
     const has = (tags.models ?? []).some((m) => m.name === cfg.model);
     line(has, `AI server at ${cfg.ollama}`, has ? `model ${cfg.model}` : `model ${cfg.model} NOT installed`);
+    if (!has) printAiServerHelp('no-model', { url: cfg.ollama, model: cfg.model, onServer: true });
   } catch (e) {
-    line(false, `AI server at ${cfg.ollama}`, e.message);
+    const err = await classify({ error: e, url: cfg.ollama });
+    line(false, `AI server at ${cfg.ollama}`, err.message);
+    printAiServerHelp(err.kind, { url: cfg.ollama, model: cfg.model, onServer: true });
   }
   if (!cfg.handle || !cfg.password) return line(false, 'Bluesky sign-in', 'set BSKY_HANDLE and BSKY_APP_PASSWORD in bot/.env');
   try {
