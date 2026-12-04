@@ -21,7 +21,9 @@ export function buildEmojiGrid(guesses: Guess[], maxTries: number): string {
 // Each target gets the text in the shape that place handles best. The verdict is the one part
 // that needs care: it is an opinion of the price, so it must be hidden from whoever reads the
 // share before playing. Discord and Telegram hide text between ||…|| (a spoiler you tap to
-// read), so those two carry it. Nowhere else can hide text, so everywhere else leaves it out.
+// read), so those two carry it. The plain "Copy result" carries it the same way (the owner's
+// choice: most copies get pasted into Discord). The other platforms can't hide text, so they
+// leave it out.
 export type ShareTarget = 'copy' | 'discord' | 'telegram' | 'whatsapp' | 'x' | 'bluesky' | 'threads' | 'native';
 
 export interface ShareTargetInfo {
@@ -35,7 +37,7 @@ export interface ShareTargetInfo {
 }
 
 export const SHARE_TARGETS: Record<ShareTarget, ShareTargetInfo> = {
-  copy: { name: '', via: 'clipboard', spoiler: false },
+  copy: { name: '', via: 'clipboard', spoiler: true },
   discord: { name: 'Discord', via: 'clipboard', spoiler: true },
   telegram: { name: 'Telegram', via: 'link', spoiler: true },
   whatsapp: { name: 'WhatsApp', via: 'link', spoiler: false },
