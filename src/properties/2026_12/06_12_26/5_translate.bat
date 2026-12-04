@@ -1,5 +1,5 @@
 @echo off
-REM Step 4: translate this house's clues into Italian and Spanish.
+REM Step 5: translate this house's clues into Italian and Spanish.
 REM Only clues still missing a language are touched, so run it after you add or change a hint.
 REM Changed the English of a clue that was already translated? Delete its "it"/"es" first,
 REM or run this with --force. Needs the local AI server for clues you wrote yourself.

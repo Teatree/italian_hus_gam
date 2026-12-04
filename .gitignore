@@ -19,3 +19,6 @@ bot/.env
 bot/state.json
 bot/out/
 bot/node_modules/
+
+# Tassos step (scripts/add-tassos.mjs): Codex candidates, the originals of swapped photos, run logs
+scripts/.tassos/

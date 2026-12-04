@@ -19,6 +19,9 @@ export interface PropertyData {
   // { "1": 12, "2": 7 } → photo-1 from .../foto/12/, photo-2 from .../foto/7/. Used only by
   // scripts/fetch-photos.mjs (the run-fetch.bat) at authoring time; ignored by the app.
   prop_pictures?: Record<string, number>;
+  // Which photo slots get the Tassos character added by scripts/add-tassos.mjs (3_add-tassos.bat),
+  // e.g. [1, 3]. Authoring only, ignored by the app.
+  tassos?: number[];
   // ── Per-date theming (for covertly swapping in a non-Italian property) ──────────────────
   // Names the house's country as '<country>_icon.png', e.g. 'finland_icon.png'. It drives the
   // flag chip ("Talo Nº 12 · Suomi"), the accent colour, the shutters and the confetti — see

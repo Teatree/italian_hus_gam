@@ -13,7 +13,7 @@
 // plain text or delete its "it"/"es", then run this again (or run it with --force).
 //
 // The double-click versions are translate-hints.bat (every house) at the repo root and
-// 4_translate.bat in a house folder (that house only). How the words are chosen is in
+// 5_translate.bat in a house folder (4_translate.bat in November 2026), that house only. How the words are chosen is in
 // scripts/translate.mjs; it needs the local AI server for anything that isn't a standard clue.
 
 import { readdir, readFile, writeFile } from 'node:fs/promises';

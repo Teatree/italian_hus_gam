@@ -265,7 +265,7 @@ async function main() {
   const translated = await translateFacts(withSite);
   const facts = translated.facts;
   if (translated.error) {
-    console.log(`  ⚠  translation: ${translated.error}. The config is still written; run 4_translate.bat later.`);
+    console.log(`  ⚠  translation: ${translated.error}. The config is still written; run 5_translate.bat later.`);
     printAiServerHelp(translated.errorKind, { url: OLLAMA_URL, model: TRANSLATE_MODEL });
   }
 
@@ -301,7 +301,7 @@ async function main() {
     if (typeof f === 'string') console.log(`    [${i}] ${f}`);
     else console.log(`    [${i}] ${f.en}\n          it: ${f.it ?? '-'}\n          es: ${f.es ?? '-'}`);
   });
-  if (translated.pending) console.log(`  ${translated.pending} translation(s) still missing: run 4_translate.bat once the AI server is up.`);
+  if (translated.pending) console.log(`  ${translated.pending} translation(s) still missing: run 5_translate.bat once the AI server is up.`);
   if (listingEn?.advertiser) console.log(`  photos by: ${listingEn.advertiser} (saved in credits.json)`);
   if (dropped.length) {
     console.log(`  also found but lost the random draw (swap in if you want): ${dropped.join(' · ')}`);

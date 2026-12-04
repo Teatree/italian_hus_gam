@@ -9,7 +9,7 @@
 //   node scripts/preview-shot.mjs src/properties/2026_08/31_08_26 --mobile
 //   node scripts/preview-shot.mjs src/properties/2026_08/31_08_26 --show   # visible browser
 //
-// Each property folder has a 3_preview.bat that calls this with its own path, so the usual
+// Each property folder has a 4_preview.bat (3_preview.bat before December 2026) that calls this with its own path, so the usual
 // workflow is just double-clicking that .bat (after 1_autofill and 2_run-fetch).
 //
 // The property is selected via VITE_OVERRIDE_SLUG, which src/admin.ts layers on top of the
