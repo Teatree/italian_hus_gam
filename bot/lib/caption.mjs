@@ -56,7 +56,8 @@ export async function chooseAndCaption({ ollamaUrl, model, clue, country, runs, 
   try {
     const res = await fetch(`${ollamaUrl}/api/chat`, {
       method: 'POST',
-      signal: AbortSignal.timeout(180_000),
+      // Five minutes: a cold start of the 27B model on a busy GPU took more than three.
+      signal: AbortSignal.timeout(300_000),
       body: JSON.stringify({
         model,
         stream: false,

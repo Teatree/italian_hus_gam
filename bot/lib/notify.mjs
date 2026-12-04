@@ -10,9 +10,9 @@
 // or fail a post.
 
 import { spawn } from 'node:child_process';
-import { existsSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync } from 'node:fs';
 import { homedir } from 'node:os';
-import { join } from 'node:path';
+import { basename, join } from 'node:path';
 
 function openclawCommand() {
   const node = process.env.OPENCLAW_NODE || join(homedir(), '.local/opt/node-v24.22.1/bin/node');
@@ -20,6 +20,10 @@ function openclawCommand() {
   if (!existsSync(js)) return null;
   return { cmd: existsSync(node) ? node : process.execPath, pre: [js] };
 }
+
+// OpenClaw only attaches files from its own folders ("Local media path is not under an allowed
+// directory"), so the picture is copied into its agent workspace first.
+const MEDIA_DIR = process.env.OPENCLAW_MEDIA_DIR || join(homedir(), '.openclaw', 'workspace', 'casa-bot');
 
 export async function notify(text, { media = null, log = console.log } = {}) {
   const target = process.env.NOTIFY_TELEGRAM;
@@ -29,8 +33,24 @@ export async function notify(text, { media = null, log = console.log } = {}) {
     log('  (no Telegram message: OpenClaw was not found; set OPENCLAW_JS in bot/.env)');
     return false;
   }
+  let attach = null;
+  if (media && existsSync(media)) {
+    try {
+      mkdirSync(MEDIA_DIR, { recursive: true });
+      attach = join(MEDIA_DIR, basename(media));
+      copyFileSync(media, attach);
+    } catch {
+      attach = null;
+    }
+  }
+  if (attach && (await send(oc, target, text, attach, log))) return true;
+  // Text only: no picture, or the picture was refused.
+  return send(oc, target, text, null, log);
+}
+
+function send(oc, target, text, media, log) {
   const args = [...oc.pre, 'message', 'send', '--channel', 'telegram', '--target', target, '--message', text];
-  if (media && existsSync(media)) args.push('--media', media);
+  if (media) args.push('--media', media);
   return new Promise((resolve) => {
     const child = spawn(oc.cmd, args, { stdio: ['ignore', 'pipe', 'pipe'] });
     let err = '';
