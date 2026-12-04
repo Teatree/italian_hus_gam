@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Threads + Instagram setup guide for Casa Bot. Open this file in a browser; the photo sits next to it.
+     Also published at https://claude.ai/artifact/Ns7LkeFz5iCQr8aXSCpNzP -->
+<title>Casa Bot on Threads</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a setup guide for one person, friendly and exact
+   IDEA the game's café look again, so it reads as volume two of the Bluesky guide
+   PICTURE the same Casa Bot post drawn three ways: Bluesky, Threads, Instagram
+   COLOUR navy ground, cream ink, terracotta accent; TYPE Fraunces + Manrope
+   LAYOUT answers first, then the three posts side by side (stacked on a phone), then numbered steps */
+:root{color-scheme:light dark;--bg:light-dark(#FAF3E6,#121A26);--surface:light-dark(#FFFDF8,#1B2433);--raised:light-dark(#F0E4CF,#232E40);--line:light-dark(#E3D3B9,#2E3A50);--ink:light-dark(#2B2118,#F1E9DC);--muted:light-dark(#6E5A49,#A9B1BE);--accent:light-dark(#B44E28,#E8875A);--ok:light-dark(#2F7A4E,#6FCF97);--code:light-dark(#F5EBDA,#0E151F)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1080px;margin:0 auto}
+.awning{height:22px;background:repeating-linear-gradient(90deg,var(--accent) 0 44px,#E9DFCC 44px 88px)}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;letter-spacing:-.02em;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(26px,3vw,34px);margin-bottom:10px}
+h3{font-size:20px;margin:0 0 6px}
+p{margin:0 0 12px}
+.lede{font-size:clamp(17px,1.6vw,20px);max-width:62ch;margin-top:14px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;color:var(--muted);font-weight:700}
+.facts b{color:var(--ink)}
+.answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:26px}
+@media(max-width:760px){.answers{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.box b.y{color:var(--ok)}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:14px;align-items:start}
+@media(max-width:860px){.trio{grid-template-columns:minmax(0,1fr)}}
+.label{font-size:13px;font-weight:800;color:var(--muted);margin:26px 0 0}
+.post{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px}
+.net{font-size:13px;font-weight:800;color:var(--accent);margin-bottom:8px}
+.post__head{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.avatar{width:34px;height:34px;border-radius:50%;background:var(--raised);display:grid;place-items:center;flex:none}
+.post__who b{display:block;line-height:1.2;font-size:15px}.post__who span{color:var(--muted);font-size:13px}
+.post__text{white-space:pre-line;margin:0 0 10px;font-size:14.5px}
+.post__text a,.post__text .tag{color:var(--accent);text-decoration:none;overflow-wrap:anywhere}
+.post__text .dead{color:var(--ink)}
+.post img{width:100%;border-radius:10px;display:block;aspect-ratio:3/2;object-fit:cover}
+.ig img{border-radius:4px}
+.post__acts{display:flex;gap:18px;margin-top:8px;color:var(--muted);font-size:13px;font-weight:700}
+.note{color:var(--muted);font-size:14px;margin-top:8px}
+.scroll{overflow-x:auto;margin-top:14px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--muted)}
+td:first-child{font-weight:700;white-space:nowrap}
+.steps{counter-reset:s;max-width:780px}
+.step{border-top:1px solid var(--line);padding-top:26px;margin-top:34px}
+.step>h2::before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--accent);color:light-dark(#FFFDF8,#1A120C);font:800 18px Manrope,sans-serif;margin-right:12px;vertical-align:4px}
+.time{color:var(--muted);font-weight:700;font-size:14px;margin:-4px 0 12px}
+ol.do{padding-left:22px;margin:0 0 12px}ol.do li{margin-bottom:6px}
+pre{background:var(--code);border:1px solid var(--line);border-radius:12px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace;margin:8px 0 14px}
+code{font:14px ui-monospace,Consolas,monospace;background:var(--raised);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+pre code{background:none;padding:0}
+.warn{border-left:4px solid var(--accent)}
+footer{color:var(--muted);font-size:14px}
+@media(max-width:600px){table{font-size:13px}th,td{padding:7px 5px}}
+</style>
+</head>
+<body>
+<div class="awning" aria-hidden="true"></div>
+
+<header class="band">
+  <div class="wrap">
+    <h1>Casa Bot on Threads (and Instagram)</h1>
+    <p class="lede">The same daily post that goes to Bluesky, also on Threads and Instagram. You make the accounts and two keys at Meta; I wire them into the bot, test them and switch them on.</p>
+    <div class="facts"><span><b>About 45 min</b> for you, once</span><span><b>Free</b>: Meta's posting tools cost nothing</span><span><b>No Meta review</b> needed for your own accounts</span></div>
+
+    <div class="answers">
+      <div class="box">
+        <h3>Should we do Instagram at the same time?</h3>
+        <p><b class="y">Yes.</b> A Threads profile can only be made from an Instagram account, so you are making one anyway. Both use Meta's developer site, the same kind of key and the same picture trick, so doing them together saves you a second round of setup.</p>
+        <p class="note">Instagram is where house pictures do best, but links in captions don't work there, and its real reach is in short videos (the weekly video idea). Daily picture posts are still a good start.</p>
+      </div>
+      <div class="box">
+        <h3>Should the format be different?</h3>
+        <p><b class="y">A little, yes</b>, but it stays the same post: one line, the red and green squares, the link and the photo. What changes per network:</p>
+        <p class="note"><b>Threads</b>: works almost as is. Only one tag per post, so just <span class="tag">#GuessMyCasa</span>.<br><b>Instagram</b>: the photo is the post. Links aren't clickable, so the caption says "link in bio" and the bio holds guessmy.casa. A few hashtags help there.</p>
+      </div>
+    </div>
+
+    <p class="label">The same day's post, on each network (illustration)</p>
+    <div class="trio">
+      <article class="post" aria-label="Example post on Bluesky">
+        <div class="net">Bluesky (live now)</div>
+        <div class="post__head"><div class="avatar" aria-hidden="true"><svg width="16" height="22" viewBox="0 0 28 38"><path d="M14 38C9 31 0 22 0 14a14 14 0 0 1 28 0c0 8-9 17-14 24z" fill="var(--accent)"/></svg></div><div class="post__who"><b>Casa Bot</b><span>@casabot.bsky.social</span></div></div>
+        <p class="post__text">Garda Bresciano looks tricky, but Casa Bot cracked it on try 3. Think you can do better?
+
+Guess My Casa 🇮🇹
+🇮🇹 🟥 🟥 🟩 ⬜ ⬜ ⬜
+🎯 I was 7% off
+<a href="https://guessmy.casa/">guessmy.casa/?day=04_12_26</a>
+
+<span class="tag">#GuessMyCasa</span></p>
+        <img src="sample.jpg" alt="A yellow villa with a tiled roof behind a big lawn">
+      </article>
+      <article class="post" aria-label="Example post on Threads">
+        <div class="net">Threads</div>
+        <div class="post__head"><div class="avatar" aria-hidden="true"><svg width="16" height="22" viewBox="0 0 28 38"><path d="M14 38C9 31 0 22 0 14a14 14 0 0 1 28 0c0 8-9 17-14 24z" fill="var(--accent)"/></svg></div><div class="post__who"><b>casabot</b><span>Threads</span></div></div>
+        <p class="post__text">Garda Bresciano looks tricky, but Casa Bot cracked it on try 3. Think you can do better?
+
+Guess My Casa 🇮🇹
+🇮🇹 🟥 🟥 🟩 ⬜ ⬜ ⬜
+🎯 I was 7% off
+<a href="https://guessmy.casa/">guessmy.casa/?day=04_12_26</a> <span class="tag">#GuessMyCasa</span></p>
+        <img src="sample.jpg" alt="">
+        <div class="post__acts" aria-hidden="true"><span>♥</span><span>💬</span><span>⟲</span><span>views</span></div>
+      </article>
+      <article class="post ig" aria-label="Example post on Instagram">
+        <div class="net">Instagram</div>
+        <div class="post__head"><div class="avatar" aria-hidden="true"><svg width="16" height="22" viewBox="0 0 28 38"><path d="M14 38C9 31 0 22 0 14a14 14 0 0 1 28 0c0 8-9 17-14 24z" fill="var(--accent)"/></svg></div><div class="post__who"><b>casabot</b><span>Instagram</span></div></div>
+        <img src="sample.jpg" alt="">
+        <p class="post__text" style="margin-top:10px"><b>casabot</b> Garda Bresciano looks tricky, but Casa Bot cracked it on try 3. Think you can do better?
+
+🇮🇹 🟥 🟥 🟩 ⬜ ⬜ ⬜ 🎯 7% off
+<span class="dead">Play today's casa: link in bio</span>
+
+<span class="tag">#GuessMyCasa #ItalianHomes #HouseHunting</span></p>
+      </article>
+    </div>
+    <p class="note">Same photo, same line, same squares; the bot writes all three from one run. Instagram's link stays plain text because Instagram doesn't make caption links clickable.</p>
+
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Network</th><th>Length</th><th>Link in the post</th><th>Tags</th><th>Picture</th><th>Numbers we can read</th></tr></thead>
+        <tbody>
+          <tr><td>Bluesky</td><td>300 characters</td><td>clickable</td><td>any number</td><td>optional</td><td>likes, reposts, replies, clicks</td></tr>
+          <tr><td>Threads</td><td>500 (emoji count extra)</td><td>clickable</td><td>one per post</td><td>optional</td><td>views, likes, replies, reposts, clicks</td></tr>
+          <tr><td>Instagram</td><td>2,200</td><td>not clickable: "link in bio"</td><td>a few help</td><td>required (JPEG)</td><td>views, likes, comments, saves</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</header>
+
+<main class="band" style="padding-top:0">
+  <div class="wrap steps">
+
+    <section class="step">
+      <h2>Make Casa Bot's Instagram account</h2>
+      <p class="time">10 minutes, on your phone</p>
+      <ol class="do">
+        <li>In the Instagram app, add a new account (Settings, then Add account, then Create new account). A name like <code>casabot</code> or <code>guessmycasa</code>; use the same email as the Bluesky account if you like.</li>
+        <li>Switch it to a <b>professional</b> account: Settings, then "Account type and tools", then "Switch to professional account", then <b>Creator</b>. Category: Games, or Entertainment. It stays free, and only professional accounts can be posted to by a program.</li>
+        <li>Profile: name <b>Casa Bot</b>, picture <code>bluesky-icon.png</code> from the repo, bio such as <i>I play Guess My Casa every morning. Automated account. Play today's house:</i> and the link <b>guessmy.casa</b> (that is the "link in bio").</li>
+      </ol>
+    </section>
+
+    <section class="step">
+      <h2>Make the Threads profile</h2>
+      <p class="time">2 minutes</p>
+      <ol class="do">
+        <li>Open the Threads app (or threads.com) and sign in with the Casa Bot Instagram account. It offers to copy the name, picture and bio: accept.</li>
+        <li>Mention in the bio that it's automated, as on Bluesky.</li>
+      </ol>
+    </section>
+
+    <section class="step">
+      <h2>Become a Meta developer</h2>
+      <p class="time">5 minutes</p>
+      <ol class="do">
+        <li>Go to <a href="https://developers.facebook.com/">developers.facebook.com</a> and log in with your own Facebook account (any account; it's only who manages the keys).</li>
+        <li>Choose "Get started" and confirm your phone number when asked.</li>
+      </ol>
+      <p class="note">Meta renames menus often. If a name below doesn't match exactly, look for the closest one; the steps stay the same.</p>
+    </section>
+
+    <section class="step">
+      <h2>The Threads key</h2>
+      <p class="time">10 minutes</p>
+      <ol class="do">
+        <li><b>Create App</b>. When it asks what the app is for, pick <b>"Access the Threads API"</b>. Name it <code>Casa Bot</code>.</li>
+        <li>In that use case's settings, make sure these permissions are on: <code>threads_basic</code> (already on), <code>threads_content_publish</code> (to post) and <code>threads_manage_insights</code> (so the stats page can show views).</li>
+        <li>Make Casa Bot a tester: App roles, then Roles, then Add people, then <b>Threads Tester</b>, and type the Threads username.</li>
+        <li>Accept the invite as Casa Bot: in Threads, Settings, then Account, then <b>Website permissions</b>, then Invites, then Accept.</li>
+        <li>Back in the developer site, in the Threads use case, use the <b>User Token Generator</b> for that tester and copy the long token it shows.</li>
+      </ol>
+      <div class="box warn">This key lets anything post as Casa Bot on Threads. Don't paste it into chats or commits. Step 7 says where it goes.</div>
+    </section>
+
+    <section class="step">
+      <h2>The Instagram key</h2>
+      <p class="time">10 minutes</p>
+      <ol class="do">
+        <li>Create a second app (Meta may not let the Threads app do both). This time pick <b>"Manage messaging and content on Instagram"</b>, the version that uses <b>Instagram login</b> (it needs no Facebook Page).</li>
+        <li>Permissions: <code>instagram_business_basic</code>, <code>instagram_business_content_publish</code> and <code>instagram_business_manage_insights</code>.</li>
+        <li>Make Casa Bot's Instagram a tester: App roles, then Roles, then <b>Instagram Tester</b>. Accept it in Instagram: Settings, then Website permissions (or "Apps and websites"), then Tester invites.</li>
+        <li>In "API setup with Instagram login", choose <b>Generate access token</b> next to the account, log in as Casa Bot, and copy the token.</li>
+      </ol>
+    </section>
+
+    <section class="step">
+      <h2>Hand me the two keys</h2>
+      <p class="time">1 minute</p>
+      <p>Add them to the <code>.env</code> file in the repo root, where the Bluesky password went, one per line:</p>
+      <pre><code>THREADS_TOKEN=paste the Threads token here
+INSTAGRAM_TOKEN=paste the Instagram token here</code></pre>
+      <p>Then tell me it's done. That file is kept out of git. I copy the keys to the AI server the same way as the Bluesky password, without showing them anywhere.</p>
+    </section>
+
+    <section class="step">
+      <h2>What I do with them</h2>
+      <ul>
+        <li><b>Posting:</b> every morning the bot posts to Bluesky first, then to Threads and Instagram, from the same run (same line, same squares, same photo, never a Tassos photo).</li>
+        <li><b>The picture:</b> Meta only takes a picture from a public web address, and our photos live on your home server. So the bot hands Threads and Instagram the copy Bluesky already hosts publicly after posting. If Bluesky ever failed, Threads posts the text and link alone and Instagram skips that day.</li>
+        <li><b>Keys that don't expire:</b> Meta's keys last 60 days. The bot renews them itself well before that, so you never redo step 4 or 5.</li>
+        <li><b>The stats page:</b> a card per network with its countdown to the next post, plus Threads and Instagram views, which Bluesky doesn't give us.</li>
+        <li><b>Telegram:</b> the morning message lists each network: posted, skipped or failed.</li>
+        <li><b>Testing first:</b> a dry run for each, then one real post each, then they join the daily timer.</li>
+      </ul>
+    </section>
+
+    <section class="step">
+      <h2>Good to know</h2>
+      <ul>
+        <li><b>No review, ever:</b> the apps stay in Meta's "development" mode. That's enough to post to accounts you added as testers, which is all we need.</li>
+        <li><b>Limits are generous:</b> Threads allows 250 posts a day, Instagram 50. We use one each.</li>
+        <li><b>Instagram wants a picture</b> and only JPEG. Our photos are 3:2, which Instagram accepts (it allows 4:5 up to 1.91:1).</li>
+        <li><b>Later:</b> the weekly video idea fits Instagram Reels best, and the same key covers it.</li>
+      </ul>
+    </section>
+
+  </div>
+</main>
+
+<footer class="band" style="padding-top:0">
+  <div class="wrap">Companion to the Bluesky guide in <code>docs/casa-bot-guide/</code>. Menu names on Meta's site change; the steps don't.</div>
+</footer>
+</body>
+</html>
