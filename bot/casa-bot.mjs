@@ -407,7 +407,7 @@ main{max-width:760px;margin:0 auto;padding:24px 16px 60px}h1{margin:0 0 4px;font
 .top{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:13px}.top b{color:var(--text)}
 .post p{margin:6px 0}.run{color:var(--muted);font-size:13px}.nums{display:flex;flex-wrap:wrap;gap:12px;font-size:14px;margin:6px 0}
 .post a{color:var(--accent);font-weight:700;text-decoration:none;font-size:14px}.note{color:var(--muted);font-size:13px}
-@media (max-width:520px){.post{flex-direction:column}.post img{width:100%;height:auto;aspect-ratio:4/3}}
+@media (max-width:520px){.post img{width:84px;height:63px}}
 .nets{display:grid;gap:10px;margin-bottom:14px}.net{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:grid;grid-template-columns:1fr auto;gap:2px 16px;align-items:center}
 .net__head{font-size:17px}.net__head .on{color:#6FCF97;font-size:12px;font-weight:700;margin-left:6px}.net__head .off{color:#E5484D;font-size:12px;font-weight:700;margin-left:6px}
 .net__who{grid-column:1;color:var(--muted);font-size:13px}.net__who a{color:var(--accent);text-decoration:none}

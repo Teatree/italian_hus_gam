@@ -25,3 +25,6 @@ scripts/.tassos/
 
 # Secrets (the Bluesky App Password and the like) never go into git
 .env
+
+# Windows shortcuts hold this PC's own paths (Casa Bot status.lnk is made locally)
+*.lnk
