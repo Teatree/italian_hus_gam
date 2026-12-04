@@ -21,10 +21,14 @@ import { homedir } from 'node:os';
 export const CODEX_HOME = process.env.CODEX_HOME || join(homedir(), '.codex');
 export const GENERATED = join(CODEX_HOME, 'generated_images');
 
-// The chat model only writes the tool call (the picture is always gpt-image-2), so a small one
-// at low effort is enough. gpt-5.6-luna is one codex-cli 0.148 knows; the model in your Codex
-// settings (gpt-6-astra) needs a newer CLI. GMC_CODEX_MODEL overrides ("" = your settings).
-export const CODEX_MODEL = process.env.GMC_CODEX_MODEL ?? 'gpt-5.6-luna';
+// The picture is always gpt-image-2; the chat model is what looks at the room and writes the
+// scene for it, so a better one gives better scenes. codex-cli 0.148 knows, best first:
+// gpt-5.6-sol (frontier), gpt-5.6-terra (balanced), gpt-5.6-luna (fast). Started on luna at low
+// effort; moved one step up to terra at medium (2026-12-04) because some scenes were weak.
+// The model in your Codex settings (gpt-6-astra) needs a newer CLI.
+// GMC_CODEX_MODEL ("" = your settings) and GMC_CODEX_EFFORT override.
+export const CODEX_MODEL = process.env.GMC_CODEX_MODEL ?? 'gpt-5.6-terra';
+export const CODEX_EFFORT = process.env.GMC_CODEX_EFFORT || 'medium';
 const TIMEOUT_MS = 12 * 60_000;
 
 // codex.js next to the `codex` command, so Node runs it directly (no .cmd shim, no shell
@@ -145,7 +149,7 @@ export async function runImageEdit({ codex, workDir, referenceAbs, listingAbs, p
     '--color', 'never',
     '-C', workDir,
     '-s', 'workspace-write',
-    '-c', 'model_reasoning_effort="low"',
+    '-c', `model_reasoning_effort="${CODEX_EFFORT}"`,
     ...(CODEX_MODEL ? ['-m', CODEX_MODEL] : []),
     '-o', lastMessage,
     // One --image with both, comma-separated: the flag is greedy, and the prompt goes on stdin.

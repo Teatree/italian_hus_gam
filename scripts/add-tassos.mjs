@@ -31,7 +31,7 @@ import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 import { updateCredits, readCredits } from './credits.mjs';
 import { serializeConfig } from './translate.mjs';
-import { codexVersion, explainFailure, findCodex, loginStatus, runImageEdit, wrapPrompt, CODEX_MODEL } from './tassos/codex.mjs';
+import { codexVersion, explainFailure, findCodex, loginStatus, runImageEdit, wrapPrompt, CODEX_MODEL, CODEX_EFFORT } from './tassos/codex.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DEFAULT_PROMPT = join(ROOT, 'scripts', 'tassos', 'default-prompt.txt');
@@ -89,7 +89,8 @@ async function generate(folder, slug, cfg, slots, work, state) {
       fail(`Codex is not signed in with ChatGPT (it says: "${login}").\n  The image tool needs a ChatGPT Plus or Pro sign-in. Run:  codex login`);
     }
   }
-  console.log(`  ${version}${CODEX_MODEL ? `, model ${CODEX_MODEL}` : ', model from your Codex settings'} · reference ${basename(REFERENCE)}`);
+  console.log(`  ${version}${CODEX_MODEL ? `, model ${CODEX_MODEL}` : ', model from your Codex settings'} (${CODEX_EFFORT} effort) · reference ${basename(REFERENCE)}`);
+  console.log('  Every photo gets its own new Codex session (nothing carried over, nothing saved).');
   console.log(`  Each picture takes a few minutes and uses your Codex allowance (images cost several times a text reply).\n`);
 
   const jobs = [];
@@ -125,9 +126,9 @@ async function generate(folder, slug, cfg, slots, work, state) {
     }
     console.log(`  photo-${job.n}: Codex is working on it...`);
     const r = await runImageEdit({ codex, workDir: dir, referenceAbs: refCopy, listingAbs: listing, prompt, log: console.log });
-    await writeFile(join(dir, 'result.json'), JSON.stringify({ ...r, version, model: CODEX_MODEL || 'default' }, null, 2));
+    await writeFile(join(dir, 'result.json'), JSON.stringify({ ...r, version, model: CODEX_MODEL || 'default', effort: CODEX_EFFORT }, null, 2));
     if (!r.ok) {
-      console.log(`  photo-${job.n}: FAILED after ${r.seconds}s (exit code ${r.exitCode})`);
+      console.log(`  photo-${job.n}: FAILED after ${r.seconds}s (exit code ${r.exitCode}, session ${r.threadId ?? 'none'})`);
       if (r.message) console.log(`      Codex said: ${r.message.split('\n').join('\n      ')}`);
       for (const f of new Set(r.failures)) console.log(`      ${f}`);
       console.log(`      ${explainFailure(r)}`);
@@ -143,13 +144,15 @@ async function generate(folder, slug, cfg, slots, work, state) {
       seconds: r.seconds,
       codex: version,
       model: CODEX_MODEL || 'default',
+      effort: CODEX_EFFORT,
+      session: r.threadId,
       generated: r.png,
       generatedSize: `${out.width}x${out.height}`,
       swapped: state.slots[job.n]?.swapped ?? false,
       original: state.slots[job.n]?.original ?? null,
     };
     await saveState(work, state);
-    console.log(`  photo-${job.n}: done in ${r.seconds}s (Codex made ${out.width}x${out.height}, fitted to ${job.width}x${job.height})`);
+    console.log(`  photo-${job.n}: done in ${r.seconds}s, session ${r.threadId} (Codex made ${out.width}x${out.height}, fitted to ${job.width}x${job.height})`);
   });
 
   for (let i = 0; i < tasks.length; i += AT_ONCE) await Promise.all(tasks.slice(i, i + AT_ONCE).map((t) => t()));
