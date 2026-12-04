@@ -1,0 +1,39 @@
+{
+  "source": "idealista",
+  "listingId": "36109569",
+  "listingUrl": "https://www.idealista.it/en/immobile/36109569/",
+  "advertiser": "Agenzia Coldwell Banker Global Luxury Forte dei Marmi",
+  "advertiserType": "professional",
+  "listingOnline": true,
+  "checked": "2026-12-04",
+  "photos": {
+    "1": {
+      "foto": 3,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/4d/d1/73/814562602.jpg"
+    },
+    "2": {
+      "foto": 6,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/90/6b/8c/814562765.jpg"
+    },
+    "3": {
+      "foto": 8,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/7c/a3/bd/814562768.jpg",
+      "tassos": {
+        "added": "2026-12-04",
+        "codex": "codex-cli 0.148.0"
+      }
+    },
+    "4": {
+      "foto": 12,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/7f/f9/8f/814562772.jpg"
+    },
+    "5": {
+      "foto": 11,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/79/49/d0/814562771.jpg"
+    },
+    "6": {
+      "foto": 17,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/8a/63/27/814562807.jpg"
+    }
+  }
+}

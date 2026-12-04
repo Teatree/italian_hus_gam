@@ -1,0 +1,39 @@
+{
+  "source": "idealista",
+  "listingId": "34010069",
+  "listingUrl": "https://www.idealista.it/en/immobile/34010069/",
+  "advertiser": "StudioZero24 - Viareggio",
+  "advertiserType": "professional",
+  "listingOnline": true,
+  "checked": "2026-12-04",
+  "photos": {
+    "1": {
+      "foto": 4,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/fe/8b/e0/785283267.jpg"
+    },
+    "2": {
+      "foto": 17,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/c7/b7/3b/785283210.jpg"
+    },
+    "3": {
+      "foto": 13,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/c7/76/3f/785283277.jpg",
+      "tassos": {
+        "added": "2026-12-04",
+        "codex": "codex-cli 0.148.0"
+      }
+    },
+    "4": {
+      "foto": 23,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/13/ea/94/785283236.jpg"
+    },
+    "5": {
+      "foto": 27,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/10/92/7d/785283221.jpg"
+    },
+    "6": {
+      "foto": 30,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/c9/a2/53/785283283.jpg"
+    }
+  }
+}

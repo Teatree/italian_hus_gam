@@ -1,0 +1,30 @@
+{
+  "coordinates": [44.0998531, 9.7387564],
+  "mapZoom": 12,
+  "soldPrice": 300000,
+  "propertyUrl": "https://www.idealista.it/en/immobile/36108354/",
+  "prop_pictures": {
+    "1": 21,
+    "2": 1,
+    "3": 2,
+    "4": 13,
+    "5": 16,
+    "6": 10
+  },
+  "titleIcon": "italy_icon.png",
+  "titleIconUrl": "https://youtu.be/zWaymcVmJ-A",
+  "shareFlag": "🇮🇹",
+  "facts": [
+    { "en": "Located in Riomaggiore", "it": "Si trova a Riomaggiore", "es": "Se encuentra en Riomaggiore" },
+    { "en": "89 m² of living space", "it": "89 m² commerciali", "es": "89 m² construidos" },
+    { "en": "20m to La Spezia by Car", "it": "A 20 min da La Spezia in auto", "es": "A 20 min de La Spezia en coche" },
+    { "en": "3 rooms 1 baths", "it": "3 locali, 1 bagno", "es": "3 habitaciones, 1 baño" },
+    { "en": "Built in 1800", "it": "Costruito nel 1800", "es": "Construido en 1800" },
+    { "en": "Looks like a touristy area", "it": "Sembra una zona turistica", "es": "Pare una zona turística" }
+  ],
+  "priceVerdict": true,
+  "tassos": [
+    2,
+    3
+  ]
+}

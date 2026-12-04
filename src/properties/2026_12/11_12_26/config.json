@@ -1,0 +1,29 @@
+{
+  "coordinates": [44.0705713, 9.9119437],
+  "mapZoom": 12,
+  "soldPrice": 1200000,
+  "propertyUrl": "https://www.idealista.it/en/immobile/27713278/",
+  "prop_pictures": {
+    "1": 1,
+    "2": 2,
+    "3": 16,
+    "4": 20,
+    "5": 22,
+    "6": 30
+  },
+  "titleIcon": "italy_icon.png",
+  "titleIconUrl": "https://youtu.be/zWaymcVmJ-A",
+  "shareFlag": "🇮🇹",
+  "facts": [
+    { "en": "Located in Lerici", "it": "Si trova a Lerici", "es": "Se encuentra en Lerici" },
+    { "en": "140 m² of living space", "it": "140 m² commerciali", "es": "140 m² construidos" },
+    { "en": "7 rooms 3 baths", "it": "7 locali, 3 bagni", "es": "7 habitaciones, 3 baños" },
+    { "en": "Looks like a haunted house!", "it": "Sembra una casa stregata!", "es": "Pare una casa encantada!" },
+    { "en": "Sea Views", "it": "Vista sul mare", "es": "Vistas al mar" },
+    { "en": "Someone died in this house, most likely", "it": "Qualcuno è morto in questa casa, quasi certamente", "es": "Alguien ha muerto en esta casa, casi seguro" }
+  ],
+  "priceVerdict": true,
+  "tassos": [
+    3
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "source": "idealista",
+  "listingId": "36733250",
+  "listingUrl": "https://www.idealista.it/en/immobile/36733250/",
+  "advertiser": "Punto Casa",
+  "advertiserType": "professional",
+  "listingOnline": true,
+  "checked": "2026-12-04",
+  "photos": {
+    "1": {
+      "foto": 2,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/3d/a3/a1/834502890.jpg"
+    },
+    "2": {
+      "foto": 8,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/65/08/92/834502935.jpg",
+      "tassos": {
+        "added": "2026-12-04",
+        "codex": "codex-cli 0.148.0"
+      }
+    },
+    "3": {
+      "foto": 12,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/a0/fd/4f/834502914.jpg",
+      "tassos": {
+        "added": "2026-12-04",
+        "codex": "codex-cli 0.148.0"
+      }
+    },
+    "4": {
+      "foto": 17,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/63/9c/0d/834502872.jpg"
+    },
+    "5": {
+      "foto": 26,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/63/45/47/834502909.jpg"
+    },
+    "6": {
+      "foto": 27,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/58/00/83/834502923.jpg"
+    }
+  }
+}

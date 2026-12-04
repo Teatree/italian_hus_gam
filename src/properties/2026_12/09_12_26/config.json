@@ -1,0 +1,29 @@
+{
+  "coordinates": [43.8596995, 10.358316],
+  "mapZoom": 12,
+  "soldPrice": 435000,
+  "propertyUrl": "https://www.idealista.it/en/immobile/34010069/",
+  "prop_pictures": {
+    "1": 4,
+    "2": 17,
+    "3": 13,
+    "4": 23,
+    "5": 27,
+    "6": 30
+  },
+  "titleIcon": "italy_icon.png",
+  "titleIconUrl": "https://youtu.be/zWaymcVmJ-A",
+  "shareFlag": "🇮🇹",
+  "facts": [
+    { "en": "Located in Bozzano-Quiesa, Massarosa", "it": "Si trova a Bozzano-Quiesa, Massarosa", "es": "Se encuentra en Bozzano-Quiesa, Massarosa" },
+    { "en": "6 rooms 1 baths", "it": "6 locali, 1 bagno", "es": "6 habitaciones, 1 baño" },
+    { "en": "25m to Lucca by Car", "it": "A 25 min da Lucca in auto", "es": "A 25 min de Lucca en coche" },
+    { "en": "203 m² of living space", "it": "203 m² commerciali", "es": "203 m² construidos" },
+    { "en": "Private Garden", "it": "Giardino privato", "es": "Jardín privado" },
+    { "en": "Built in 1980", "it": "Costruito nel 1980", "es": "Construido en 1980" }
+  ],
+  "priceVerdict": true,
+  "tassos": [
+    2, 3
+  ]
+}

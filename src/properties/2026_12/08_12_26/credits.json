@@ -1,0 +1,39 @@
+{
+  "source": "idealista",
+  "listingId": "28234825",
+  "listingUrl": "https://www.idealista.it/en/immobile/28234825/",
+  "advertiser": "Bracco Immobiliare",
+  "advertiserType": "professional",
+  "listingOnline": true,
+  "checked": "2026-12-04",
+  "photos": {
+    "1": {
+      "foto": 3,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/c3/2a/08/850134876.jpg"
+    },
+    "2": {
+      "foto": 21,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/e5/d8/18/850136693.jpg",
+      "tassos": {
+        "added": "2026-12-04",
+        "codex": "codex-cli 0.148.0"
+      }
+    },
+    "3": {
+      "foto": 22,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/e2/dd/f7/850136694.jpg"
+    },
+    "4": {
+      "foto": 27,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/5d/bd/1b/850136637.jpg"
+    },
+    "5": {
+      "foto": 32,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/e2/65/dc/850136713.jpg"
+    },
+    "6": {
+      "foto": 36,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/a3/6f/d3/850134895.jpg"
+    }
+  }
+}

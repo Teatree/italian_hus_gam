@@ -1,0 +1,43 @@
+{
+  "source": "idealista",
+  "listingId": "36108354",
+  "listingUrl": "https://www.idealista.it/en/immobile/36108354/",
+  "advertiser": "E&V Sestri Levante - Cinque Terre cinqueterre",
+  "advertiserType": "professional",
+  "listingOnline": true,
+  "checked": "2026-12-04",
+  "photos": {
+    "1": {
+      "foto": 21,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/bc/59/20/814532971.jpg"
+    },
+    "2": {
+      "foto": 1,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/31/5d/f4/814533270.jpg",
+      "tassos": {
+        "added": "2026-12-04",
+        "codex": "codex-cli 0.148.0"
+      }
+    },
+    "3": {
+      "foto": 2,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/08/1c/67/814533276.jpg",
+      "tassos": {
+        "added": "2026-12-04",
+        "codex": "codex-cli 0.148.0"
+      }
+    },
+    "4": {
+      "foto": 13,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/2c/a5/63/814533218.jpg"
+    },
+    "5": {
+      "foto": 16,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/e0/2f/27/814533219.jpg"
+    },
+    "6": {
+      "foto": 10,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/39/f6/4f/814532972.jpg"
+    }
+  }
+}

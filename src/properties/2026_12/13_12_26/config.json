@@ -1,0 +1,30 @@
+{
+  "coordinates": [43.3959559, 10.4619301],
+  "mapZoom": 12,
+  "soldPrice": 400000,
+  "propertyUrl": "https://www.idealista.it/en/immobile/36733250/",
+  "prop_pictures": {
+    "1": 2,
+    "2": 8,
+    "3": 12,
+    "4": 17,
+    "5": 26,
+    "6": 27
+  },
+  "titleIcon": "italy_icon.png",
+  "titleIconUrl": "https://youtu.be/zWaymcVmJ-A",
+  "shareFlag": "🇮🇹",
+  "facts": [
+    { "en": "Located in Poggi Paoli-Pescine, Rosignano Marittimo", "it": "Si trova a Poggi Paoli-Pescine, Rosignano Marittimo", "es": "Se encuentra en Poggi Paoli-Pescine, Rosignano Marittimo" },
+    { "en": "Swimming Pool", "it": "Piscina", "es": "Piscina" },
+    { "en": "30m to Livorno by Car", "it": "A 30 min da Livorno in auto", "es": "A 30 min de Livorno en coche" },
+    { "en": "4 rooms 1 baths", "it": "4 locali, 1 bagno", "es": "4 habitaciones, 1 baño" },
+    { "en": "1 floors", "it": "1 piano", "es": "1 planta" },
+    { "en": "210 m² of living space", "it": "210 m² commerciali", "es": "210 m² construidos" }
+  ],
+  "priceVerdict": true,
+  "tassos": [
+    2,
+    3
+  ]
+}

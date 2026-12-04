@@ -1,0 +1,15 @@
+Attached: (1) the reference image of Tassos, (2) a real estate listing photo.
+
+Task: insert Tassos into the listing photo. You choose the placement and what he's doing — make it specific to this room, using what's actually in it.
+
+Consistency: Tassos must match the reference exactly — same face, hair, build, and the exact same clothing. Do not restyle, redress, or reinterpret him.
+
+Expression: frustrated and disapproving, but never angry. Pressed lips, faint frown, tired judgmental eyes. No smiling, no rage, no open mouth.
+
+Scenario: stage him mid-act in something awkward, private, or quietly inexplicable — as if the photographer just walked in on him, and he knows it. Prefer weary eye contact with the camera. The tone is deadpan, surreal, and slightly uncanny — not whimsical, not cartoonish, no props that wouldn't exist in a real home.
+
+Physics stay real: correct human scale, gravity respected, believable contact with floors and furniture, anatomically plausible pose. The strangeness comes entirely from what he's doing, never from anything impossible.
+
+Integration: match the listing photo's lighting, white balance, shadow direction, perspective, wide-angle lens distortion, and overall image quality so he looks genuinely present when the photo was taken. Cast accurate shadows and reflections. Change nothing else in the room. Keep the original framing and aspect ratio. Exactly one Tassos. Leave the same text and watermarks as in the original.
+
+Keep in mind the shadows and light in mind.

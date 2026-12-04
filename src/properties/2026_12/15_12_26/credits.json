@@ -1,0 +1,43 @@
+{
+  "source": "idealista",
+  "listingId": "30439815",
+  "listingUrl": "https://www.idealista.it/en/immobile/30439815/",
+  "advertiser": "Amica Immobiliare",
+  "advertiserType": "professional",
+  "listingOnline": true,
+  "checked": "2026-12-04",
+  "photos": {
+    "1": {
+      "foto": 13,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/1a/48/7b/622771738.jpg"
+    },
+    "2": {
+      "foto": 16,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/f3/bb/24/622771693.jpg",
+      "tassos": {
+        "added": "2026-12-04",
+        "codex": "codex-cli 0.148.0"
+      }
+    },
+    "3": {
+      "foto": 18,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/5f/95/ca/622771685.jpg",
+      "tassos": {
+        "added": "2026-12-04",
+        "codex": "codex-cli 0.148.0"
+      }
+    },
+    "4": {
+      "foto": 20,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/25/da/45/622771645.jpg"
+    },
+    "5": {
+      "foto": 22,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/e1/11/69/622771692.jpg"
+    },
+    "6": {
+      "foto": 29,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/06/df/77/622772965.jpg"
+    }
+  }
+}

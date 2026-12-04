@@ -1,0 +1,29 @@
+{
+  "coordinates": [43.9481975, 10.2194365],
+  "mapZoom": 12,
+  "soldPrice": 4950000,
+  "propertyUrl": "https://www.idealista.it/en/immobile/36109569/",
+  "prop_pictures": {
+    "1": 3,
+    "2": 6,
+    "3": 8,
+    "4": 12,
+    "5": 11,
+    "6": 17
+  },
+  "titleIcon": "italy_icon.png",
+  "titleIconUrl": "https://youtu.be/zWaymcVmJ-A",
+  "shareFlag": "🇮🇹",
+  "facts": [
+    { "en": "Located in Pietrasanta", "it": "Si trova a Pietrasanta", "es": "Se encuentra en Pietrasanta" },
+    { "en": "230 m² of living space", "it": "230 m² commerciali", "es": "230 m² construidos" },
+    { "en": "Private Garden", "it": "Giardino privato", "es": "Jardín privado" },
+    { "en": "9 rooms 8 baths", "it": "9 locali, 8 bagni", "es": "9 habitaciones, 8 baños" },
+    { "en": "Swimming Pool", "it": "Piscina", "es": "Piscina" },
+    { "en": "20m to Massa by Car", "it": "A 20 min da Massa in auto", "es": "A 20 min de Massa en coche" }
+  ],
+  "priceVerdict": true,
+  "tassos": [
+    2,3
+  ]
+}

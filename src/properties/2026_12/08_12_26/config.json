@@ -1,0 +1,27 @@
+{
+  "coordinates": [44.068063, 10.0518748],
+  "mapZoom": 12,
+  "soldPrice": 950000,
+  "propertyUrl": "https://www.idealista.it/en/immobile/28234825/",
+  "prop_pictures": {
+    "1": 3,
+    "2": 21,
+    "3": 22,
+    "4": 27,
+    "5": 32,
+    "6": 36
+  },
+  "titleIcon": "italy_icon.png",
+  "titleIconUrl": "https://youtu.be/zWaymcVmJ-A",
+  "shareFlag": "🇮🇹",
+  "facts": [
+    { "en": "Located in Fontia-Fossola-Fossone, Carrara", "it": "Si trova a Fontia-Fossola-Fossone, Carrara", "es": "Se encuentra en Fontia-Fossola-Fossone, Carrara" },
+    { "en": "16 rooms 6 baths", "it": "16 locali, 6 bagni", "es": "16 habitaciones, 6 baños" },
+    { "en": "3 floors", "it": "3 piani", "es": "3 plantas" },
+    { "en": "Swimming Pool", "it": "Piscina", "es": "Piscina" },
+    { "en": "Private Garden", "it": "Giardino privato", "es": "Jardín privado" },
+    { "en": "620 m² of living space", "it": "620 m² commerciali", "es": "620 m² construidos" }
+  ],
+  "priceVerdict": true,
+  "tassos": [3]
+}

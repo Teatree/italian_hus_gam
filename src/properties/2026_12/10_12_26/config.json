@@ -1,0 +1,29 @@
+{
+  "coordinates": [43.6800015, 10.8939983],
+  "mapZoom": 12,
+  "soldPrice": 1900000,
+  "propertyUrl": "https://www.idealista.it/en/immobile/26866664/",
+  "prop_pictures": {
+    "1": 2,
+    "2": 9,
+    "3": 13,
+    "4": 15,
+    "5": 19,
+    "6": 31
+  },
+  "titleIcon": "italy_icon.png",
+  "titleIconUrl": "https://youtu.be/zWaymcVmJ-A",
+  "shareFlag": "🇮🇹",
+  "facts": [
+    { "en": "Located in Ponte a Elsa - Calenzano, San Miniato", "it": "Si trova a Ponte a Elsa - Calenzano, San Miniato", "es": "Se encuentra en Ponte a Elsa - Calenzano, San Miniato" },
+    { "en": "Land plot of 158,920 m²", "it": "Terreno di 158.920 m²", "es": "Parcela de 158.920 m²" },
+    { "en": "40m to Florence by Car", "it": "A 40 min da Firenze in auto", "es": "A 40 min de Florencia en coche" },
+    { "en": "2,590 m² of living space", "it": "2.590 m² commerciali", "es": "2.590 m² construidos" },
+    { "en": "52 rooms 7 baths", "it": "52 locali, 7 bagni", "es": "52 habitaciones, 7 baños" },
+    { "en": "Private Garden", "it": "Giardino privato", "es": "Jardín privado" }
+  ],
+  "priceVerdict": true,
+  "tassos": [
+    2
+  ]
+}

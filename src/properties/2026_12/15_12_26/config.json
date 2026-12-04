@@ -1,0 +1,30 @@
+{
+  "coordinates": [44.2412108, 9.6563783],
+  "mapZoom": 12,
+  "soldPrice": 55000,
+  "propertyUrl": "https://www.idealista.it/en/immobile/30439815/",
+  "prop_pictures": {
+    "1": 13,
+    "2": 16,
+    "3": 18,
+    "4": 20,
+    "5": 22,
+    "6": 29
+  },
+  "titleIcon": "italy_icon.png",
+  "titleIconUrl": "https://youtu.be/zWaymcVmJ-A",
+  "shareFlag": "🇮🇹",
+  "facts": [
+    { "en": "Located in Carrodano", "it": "Si trova a Carrodano", "es": "Se encuentra en Carrodano" },
+    { "en": "224 m² of living space", "it": "224 m² commerciali", "es": "224 m² construidos" },
+    { "en": "9 rooms 1 baths", "it": "9 locali, 1 bagno", "es": "9 habitaciones, 1 baño" },
+    { "en": "Built in 1800", "it": "Costruito nel 1800", "es": "Construido en 1800" },
+    { "en": "Land plot of 277 m²", "it": "Terreno di 277 m²", "es": "Parcela de 277 m²" },
+    { "en": "1h to Genoa by Car", "it": "A 1 h da Genova in auto", "es": "A 1 h de Génova en coche" }
+  ],
+  "priceVerdict": true,
+  "tassos": [
+    2,
+    3
+  ]
+}

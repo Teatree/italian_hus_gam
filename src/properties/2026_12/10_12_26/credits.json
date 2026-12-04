@@ -1,0 +1,43 @@
+{
+  "source": "idealista",
+  "listingId": "26866664",
+  "listingUrl": "https://www.idealista.it/en/immobile/26866664/",
+  "advertiser": "Bracco Immobiliare",
+  "advertiserType": "professional",
+  "listingOnline": true,
+  "checked": "2026-12-04",
+  "photos": {
+    "1": {
+      "foto": 2,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/b2/c4/14/681245490.jpg"
+    },
+    "2": {
+      "foto": 9,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/b5/59/64/659436530.jpg",
+      "tassos": {
+        "added": "2026-12-04",
+        "codex": "codex-cli 0.148.0"
+      }
+    },
+    "3": {
+      "foto": 13,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/ac/c8/fe/681992651.jpg",
+      "tassos": {
+        "added": "2026-12-04",
+        "codex": "codex-cli 0.148.0"
+      }
+    },
+    "4": {
+      "foto": 15,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/2d/29/70/655861606.jpg"
+    },
+    "5": {
+      "foto": 19,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/f1/29/67/655861615.jpg"
+    },
+    "6": {
+      "foto": 31,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/ec/5e/71/655861631.jpg"
+    }
+  }
+}
