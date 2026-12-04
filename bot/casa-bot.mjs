@@ -286,6 +286,23 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 
 let cache = { at: 0, html: '' };
 
+// The ?ref= codes the game's links carry, in words. casabot = Casa Bot's own Bluesky posts;
+// s-... = a player's share through that button (src/game/share.ts).
+const SOURCE_NAMES = {
+  casabot: 'Casa Bot on Bluesky',
+  'casabot-threads': 'Casa Bot on Threads',
+  'casabot-ig': 'Casa Bot on Instagram',
+  's-copy': 'Players: Copy result',
+  's-dc': 'Players: Discord',
+  's-tg': 'Players: Telegram',
+  's-wa': 'Players: WhatsApp',
+  's-x': 'Players: X',
+  's-bsky': 'Players: Bluesky',
+  's-threads': 'Players: Threads',
+  's-more': 'Players: phone share menu',
+  '(none)': 'No source (typed in, bookmarks, search, old links)',
+};
+
 // When the daily timer fires next, from systemd itself (epoch ms), and whether it is on. If
 // systemd can't say (the page is run by hand somewhere else), the next 10:05 Kyiv time is used.
 function nextPost() {
@@ -336,6 +353,16 @@ async function dashboardHtml(cfg) {
     notes.push('Clicks unavailable: the analytics web app has not been updated yet (scripts/apps-script/Code.gs).');
   }
 
+  let sources = null;
+  try {
+    const r = await fetch(`${cfg.analytics}?action=sources`, { signal: AbortSignal.timeout(20000) });
+    const j = await r.json();
+    if (j.ok) sources = j.sources;
+  } catch {
+    // older sheet script
+  }
+  if (!sources) notes.push('Where players come from: needs the newest sheet script (scripts/apps-script/Code.gs, deploy a new version).');
+
   const last = state.lastRun;
   if (last) {
     const when = new Date(last.at).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' });
@@ -361,6 +388,7 @@ async function dashboardHtml(cfg) {
       who: cfg.handle ? `<a href="https://bsky.app/profile/${esc(cfg.handle)}" target="_blank" rel="noopener">@${esc(cfg.handle)}</a>` : 'no account set',
       next,
       last: lastPost ? `last post ${esc(kyiv(Date.parse(lastPost.postedAt)))}` : 'no post yet',
+      funnel: sources?.[cfg.ref] ?? null,
     },
   ];
   const networkCards = networks
@@ -370,7 +398,9 @@ async function dashboardHtml(cfg) {
       const count = n.next && !off
         ? `<b class="count" data-at="${n.next.at}">…</b><span class="at">next post ${esc(kyiv(n.next.at))} Kyiv time</span>`
         : '<b class="count">–</b><span class="at">no post scheduled</span>';
-      return `<div class="net"><div class="net__head"><b>${n.name}</b> ${status}</div><div class="net__who">${n.who} · ${n.last}</div>${count}</div>`;
+      const f = n.funnel;
+      const funnel = f ? `<div class="net__funnel">Brought <b>${f.visits}</b> visits · <b>${f.started}</b> started a game · <b>${f.finished}</b> finished · <b>${f.won}</b> won · <b>${f.shared}</b> shared it on</div>` : '';
+      return `<div class="net"><div class="net__head"><b>${n.name}</b> ${status}</div><div class="net__who">${n.who} · ${n.last}</div>${count}${funnel}</div>`;
     })
     .join('');
   const rows = posts
@@ -389,6 +419,15 @@ async function dashboardHtml(cfg) {
 </article>`;
     })
     .join('\n');
+  const sourceRows = sources
+    ? Object.entries(sources)
+        .sort((a, b) => b[1].visits - a[1].visits)
+        .map(([ref, v]) => `<tr><td>${esc(SOURCE_NAMES[ref] ?? ref)}</td><td>${v.visits}</td><td>${v.started}</td><td>${v.finished}</td><td>${v.won}</td><td>${v.shared}</td></tr>`)
+        .join('')
+    : '';
+  const sourcesTable = sourceRows
+    ? `<h2>Where players come from</h2><div class="scroll"><table><thead><tr><th>Source</th><th>Visits</th><th>Started</th><th>Finished</th><th>Won</th><th>Shared</th></tr></thead><tbody>${sourceRows}</tbody></table></div><p class="note">Counted from the game's own analytics since tracking began; "shared" means they pressed a share button after their game.</p>`
+    : '';
   const skips = state.skips.length
     ? `<p class="note">Skipped days: ${state.skips.map((s) => esc(s.slug)).join(', ')}</p>`
     : '';
@@ -413,6 +452,8 @@ main{max-width:760px;margin:0 auto;padding:24px 16px 60px}h1{margin:0 0 4px;font
 .net__who{grid-column:1;color:var(--muted);font-size:13px}.net__who a{color:var(--accent);text-decoration:none}
 .net .count{grid-column:2;grid-row:1;font-size:30px;font-variant-numeric:tabular-nums;color:var(--accent);text-align:right}
 .net .at{grid-column:2;grid-row:2;color:var(--muted);font-size:12px;text-align:right}
+.net__funnel{grid-column:1/-1;margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}.net__funnel b{color:var(--text)}
+h2{font-size:18px;margin:26px 0 8px}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:right;padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--muted);font-size:12px;font-weight:600}th:first-child,td:first-child{text-align:left;white-space:normal}
 @media (max-width:520px){.net{grid-template-columns:1fr}.net .count,.net .at{grid-column:1;grid-row:auto;text-align:left}}
 </style></head><body><main>
 <h1>Casa Bot</h1>
@@ -421,6 +462,7 @@ main{max-width:760px;margin:0 auto;padding:24px 16px 60px}h1{margin:0 0 4px;font
 <section class="tiles">${tiles.map(([k, v]) => `<div class="tile"><b>${esc(v)}</b><span>${esc(k)}</span></div>`).join('')}</section>
 ${notes.map((n) => `<p class="note">${esc(n)}</p>`).join('')}
 ${rows || '<p class="note">No posts yet. The first one goes out at 10:05 Kyiv time.</p>'}
+${sourcesTable}
 ${skips}
 </main>
 <script>

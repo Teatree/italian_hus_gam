@@ -391,7 +391,7 @@ export function Game({ property, country, nextResetMs, isPastDay, paused }: Game
       title: APP_TITLE,
       guesses,
       maxTries: MAX_TRIES,
-      url: dayUrl(property.slug),
+      url: dayUrl(property.slug, SHARE_TARGETS[target].ref),
       closestPercentOff,
       flag: property.shareFlag ?? COUNTRY[country].emoji,
       verdict,

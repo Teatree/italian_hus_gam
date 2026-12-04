@@ -5,11 +5,14 @@ import { dateKeyOrder } from './schedule';
 const DAY_PARAM = 'day';
 
 // The page's own URL with nothing but the day param — what goes into the share text.
-export function dayUrl(slug: string): string {
+// A `ref` marks where a click came from (src/game/ref.ts): the share buttons pass their
+// own code, e.g. "s-wa", so the visits a WhatsApp share brings show up as such.
+export function dayUrl(slug: string, ref?: string): string {
   const url = new URL(window.location.href);
   url.search = '';
   url.hash = '';
   url.searchParams.set(DAY_PARAM, slug);
+  if (ref) url.searchParams.set('ref', ref);
   return url.toString();
 }
 

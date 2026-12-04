@@ -21,6 +21,12 @@
  *  - GET ?action=clicks&ref=casabot: how many visits arrived through links carrying that ref,
  *    per puzzle day, as {"ok":true,"total":n,"byDay":{"02_12_26":n,...}}. Casa Bot's
  *    dashboard reads this. Cached for 5 minutes.
+ *  - GET ?action=sources: where players come from and what they do, per ref (the ?ref= of
+ *    the link they arrived by: casabot = Casa Bot's Bluesky posts, s-wa / s-dc / s-x ... =
+ *    a player's share on WhatsApp / Discord / X ..., "(none)" = no ref), as
+ *    {"ok":true,"sources":{"casabot":{"visits":n,"started":n,"finished":n,"won":n,"shared":n},...}}.
+ *    Rows from before every row carried a ref are matched to their visit by sessionId.
+ *    Prod rows only. Cached for 5 minutes.
  *
  * (The old script's SECRET and ALLOWED_SHEETS were never used by it and named another
  * project's tabs, so they are not carried over.)
@@ -76,6 +82,7 @@ function doGet(e) {
     if (p.action === 'clicks' && /^[a-z0-9_-]{1,40}$/i.test(p.ref || '')) return json(cached('c:' + p.ref, 300, function () {
       return refClicks(p.ref);
     }));
+    if (p.action === 'sources') return json(cached('s:all', 300, sourceStats));
     if (!p.action) return text('ping');
     return json({ ok: false, error: 'unknown action' });
   } catch (err) {
@@ -107,6 +114,38 @@ function verdictTally(day) {
     if (counts.hasOwnProperty(r.verdict)) counts[r.verdict]++;
   });
   return { ok: true, steal: counts.steal, fair: counts.fair, ripoff: counts.ripoff };
+}
+
+function sourceStats() {
+  var bySession = {}; // sessionId -> ref, from the visit rows
+  var out = {};
+  function bucket(ref) {
+    var key = ref ? String(ref) : '(none)';
+    if (!out[key]) out[key] = { visits: 0, started: 0, finished: 0, won: 0, shared: 0 };
+    return out[key];
+  }
+  function refOf(r) {
+    return r.ref || bySession[r.sessionId] || '';
+  }
+  rows('Sessions').forEach(function (r) {
+    if (!isProd(r)) return;
+    bySession[r.sessionId] = r.ref || '';
+    bucket(r.ref).visits++;
+  });
+  var startedGames = {};
+  rows('Guesses').forEach(function (r) {
+    if (!isProd(r) || !r.gameId || startedGames[r.gameId]) return;
+    startedGames[r.gameId] = true;
+    bucket(refOf(r)).started++;
+  });
+  rows('Results').forEach(function (r) {
+    if (!isProd(r)) return;
+    var b = bucket(refOf(r));
+    b.finished++;
+    if (r.outcome === 'won') b.won++;
+    if (r.shared === true || String(r.shared).toLowerCase() === 'true') b.shared++;
+  });
+  return { ok: true, sources: out };
 }
 
 function refClicks(ref) {

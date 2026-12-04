@@ -34,17 +34,20 @@ export interface ShareTargetInfo {
   via: 'clipboard' | 'link' | 'sheet';
   // Whether the platform can hide the verdict behind a spoiler.
   spoiler: boolean;
+  // Added to the shared link as ?ref=, so visits it brings are counted per app
+  // (src/game/ref.ts; the analytics sheet groups them, scripts/apps-script/Code.gs).
+  ref: string;
 }
 
 export const SHARE_TARGETS: Record<ShareTarget, ShareTargetInfo> = {
-  copy: { name: '', via: 'clipboard', spoiler: true },
-  discord: { name: 'Discord', via: 'clipboard', spoiler: true },
-  telegram: { name: 'Telegram', via: 'link', spoiler: true },
-  whatsapp: { name: 'WhatsApp', via: 'link', spoiler: false },
-  x: { name: 'X', via: 'link', spoiler: false },
-  bluesky: { name: 'Bluesky', via: 'link', spoiler: false },
-  threads: { name: 'Threads', via: 'link', spoiler: false },
-  native: { name: '', via: 'sheet', spoiler: false },
+  copy: { name: '', via: 'clipboard', spoiler: true, ref: 's-copy' },
+  discord: { name: 'Discord', via: 'clipboard', spoiler: true, ref: 's-dc' },
+  telegram: { name: 'Telegram', via: 'link', spoiler: true, ref: 's-tg' },
+  whatsapp: { name: 'WhatsApp', via: 'link', spoiler: false, ref: 's-wa' },
+  x: { name: 'X', via: 'link', spoiler: false, ref: 's-x' },
+  bluesky: { name: 'Bluesky', via: 'link', spoiler: false, ref: 's-bsky' },
+  threads: { name: 'Threads', via: 'link', spoiler: false, ref: 's-threads' },
+  native: { name: '', via: 'sheet', spoiler: false, ref: 's-more' },
 };
 
 export interface ShareInput {

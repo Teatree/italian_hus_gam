@@ -8,6 +8,8 @@
 // over plain HTTP — e.g. the local dev server at http://localhost:5173. For HTTPS in prod you
 // need ip-api.com Pro (HTTPS) or a free HTTPS geo provider (e.g. ipwho.is).
 
+import { visitRef } from './game/ref';
+
 const ANALYTICS_URL =
   (import.meta.env.VITE_ANALYTICS_URL as string | undefined) ??
   'https://script.google.com/macros/s/AKfycbxUdBfTKaNfAJD2tgT51Mr9UMc4eKzvWEvOIcQEyL1lcuaTmx6C1TRh2wyhg_HmdkfL/exec';
@@ -70,6 +72,9 @@ export function track(sheet: SheetName, data: Record<string, unknown>): void {
     env: ENV,
     ip: geo.ip,
     country: geo.country,
+    // Where this visit came from (?ref= of the link: casabot, s-wa, ...), on every row, so
+    // Guesses and Results can be grouped by source without joining on sessionId.
+    ref: visitRef,
     ...data,
   });
   try {
