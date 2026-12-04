@@ -286,6 +286,27 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 
 let cache = { at: 0, html: '' };
 
+// When the daily timer fires next, from systemd itself (epoch ms), and whether it is on. If
+// systemd can't say (the page is run by hand somewhere else), the next 10:05 Kyiv time is used.
+function nextPost() {
+  try {
+    const out = execFileSync('systemctl', ['--user', 'show', 'casa-bot.timer', '--property=NextElapseUSecRealtime', '--value', '--timestamp=unix'], { encoding: 'utf8' }).trim();
+    const active = execFileSync('systemctl', ['--user', 'is-active', 'casa-bot.timer'], { encoding: 'utf8' }).trim() === 'active';
+    const sec = Number(out.replace(/^@/, ''));
+    if (sec > 0) return { at: sec * 1000, active, from: 'timer' };
+  } catch {
+    // not under systemd
+  }
+  // Fallback: the next 10:05 in Kyiv.
+  const now = Date.now();
+  for (let h = 0; h < 49; h++) {
+    const t = new Date(Math.ceil(now / 3_600_000) * 3_600_000 + h * 3_600_000 + 5 * 60_000);
+    const hourKyiv = Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Kyiv', hour: '2-digit', hour12: false }).format(t)) % 24;
+    if (hourKyiv === 10 && t.getTime() > now) return { at: t.getTime(), active: null, from: 'schedule' };
+  }
+  return null;
+}
+
 async function dashboardHtml(cfg) {
   if (Date.now() - cache.at < 5 * 60_000 && cache.html) return cache.html;
   const state = await loadState();
@@ -331,12 +352,33 @@ async function dashboardHtml(cfg) {
     ['Replies', sum('replies')],
     ['Clicks to the game', clicks?.total ?? '–'],
   ];
+  const next = nextPost();
+  const lastPost = posts[0];
+  const kyiv = (ms) => new Date(ms).toLocaleString('en-GB', { timeZone: 'Europe/Kyiv', weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+  const networks = [
+    {
+      name: 'Bluesky',
+      who: cfg.handle ? `<a href="https://bsky.app/profile/${esc(cfg.handle)}" target="_blank" rel="noopener">@${esc(cfg.handle)}</a>` : 'no account set',
+      next,
+      last: lastPost ? `last post ${esc(kyiv(Date.parse(lastPost.postedAt)))}` : 'no post yet',
+    },
+  ];
+  const networkCards = networks
+    .map((n) => {
+      const off = n.next?.active === false;
+      const status = off ? '<span class="off">timer is OFF</span>' : '<span class="on">on</span>';
+      const count = n.next && !off
+        ? `<b class="count" data-at="${n.next.at}">…</b><span class="at">next post ${esc(kyiv(n.next.at))} Kyiv time</span>`
+        : '<b class="count">–</b><span class="at">no post scheduled</span>';
+      return `<div class="net"><div class="net__head"><b>${n.name}</b> ${status}</div><div class="net__who">${n.who} · ${n.last}</div>${count}</div>`;
+    })
+    .join('');
   const rows = posts
     .map((p) => {
       const s = stats[p.uri] ?? {};
       const c = clicks?.byDay?.[p.slug];
       return `<article class="post">
-  <img src="/img/${esc(p.slug)}" alt="" loading="lazy">
+  <img src="/img/${esc(p.slug)}?photo=${esc(p.photo ?? '')}" alt="" loading="lazy">
   <div class="body">
     <div class="top"><b>${esc(p.slug.replace(/_/g, '.'))}</b><span>${esc(new Date(p.postedAt).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' }))}</span></div>
     <p>${esc(p.caption)}</p>
@@ -366,14 +408,35 @@ main{max-width:760px;margin:0 auto;padding:24px 16px 60px}h1{margin:0 0 4px;font
 .post p{margin:6px 0}.run{color:var(--muted);font-size:13px}.nums{display:flex;flex-wrap:wrap;gap:12px;font-size:14px;margin:6px 0}
 .post a{color:var(--accent);font-weight:700;text-decoration:none;font-size:14px}.note{color:var(--muted);font-size:13px}
 @media (max-width:520px){.post{flex-direction:column}.post img{width:100%;height:auto;aspect-ratio:4/3}}
+.nets{display:grid;gap:10px;margin-bottom:14px}.net{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:grid;grid-template-columns:1fr auto;gap:2px 16px;align-items:center}
+.net__head{font-size:17px}.net__head .on{color:#6FCF97;font-size:12px;font-weight:700;margin-left:6px}.net__head .off{color:#E5484D;font-size:12px;font-weight:700;margin-left:6px}
+.net__who{grid-column:1;color:var(--muted);font-size:13px}.net__who a{color:var(--accent);text-decoration:none}
+.net .count{grid-column:2;grid-row:1;font-size:30px;font-variant-numeric:tabular-nums;color:var(--accent);text-align:right}
+.net .at{grid-column:2;grid-row:2;color:var(--muted);font-size:12px;text-align:right}
+@media (max-width:520px){.net{grid-template-columns:1fr}.net .count,.net .at{grid-column:1;grid-row:auto;text-align:left}}
 </style></head><body><main>
 <h1>Casa Bot</h1>
 <p class="sub">${cfg.handle ? `<a href="https://bsky.app/profile/${esc(cfg.handle)}" target="_blank" rel="noopener">@${esc(cfg.handle)}</a> · ` : ''}updated ${esc(new Date().toLocaleString('en-GB', { timeStyle: 'short', dateStyle: 'medium' }))}, refreshes every 10 minutes</p>
+<section class="nets">${networkCards}</section>
 <section class="tiles">${tiles.map(([k, v]) => `<div class="tile"><b>${esc(v)}</b><span>${esc(k)}</span></div>`).join('')}</section>
 ${notes.map((n) => `<p class="note">${esc(n)}</p>`).join('')}
 ${rows || '<p class="note">No posts yet. The first one goes out at 10:05 Kyiv time.</p>'}
 ${skips}
-</main></body></html>`;
+</main>
+<script>
+{
+  const tick = () => {
+    for (const el of document.querySelectorAll('.count[data-at]')) {
+      const left = Math.max(0, Number(el.dataset.at) - Date.now());
+      const s = Math.floor(left / 1000);
+      const p = (n) => String(n).padStart(2, '0');
+      el.textContent = left === 0 ? 'posting now' : \`\${p(Math.floor(s / 3600))}:\${p(Math.floor((s % 3600) / 60))}:\${p(s % 60)}\`;
+    }
+  };
+  tick();
+  setInterval(tick, 1000);
+}
+</script></body></html>`;
   cache = { at: Date.now(), html };
   return html;
 }
@@ -387,12 +450,16 @@ async function cmdDashboard(args) {
       const img = /^\/img\/(\d\d_\d\d_\d\d)$/.exec(url.pathname);
       if (img) {
         const house = await loadHouse(REPO, img[1]);
-        if (!house?.photo) {
+        const posted = (await loadState()).posts.find((p) => p.slug === img[1]);
+        const jpg = join(OUT, `${img[1]}.jpg`);
+        // The photo that was posted: its slot number, else the JPEG kept from the post.
+        const file = (posted?.photo && house?.photos[String(posted.photo)]) || (existsSync(jpg) ? jpg : null);
+        if (!file) {
           res.writeHead(404).end();
           return;
         }
-        const buf = await sharp(house.photo, { pages: 1 }).resize({ width: 360 }).jpeg({ quality: 70 }).toBuffer();
-        res.writeHead(200, { 'Content-Type': 'image/jpeg', 'Cache-Control': 'max-age=86400' }).end(buf);
+        const buf = await sharp(file, { pages: 1 }).resize({ width: 360 }).jpeg({ quality: 70 }).toBuffer();
+        res.writeHead(200, { 'Content-Type': 'image/jpeg', 'Cache-Control': 'no-cache' }).end(buf);
         return;
       }
       if (url.pathname !== '/') {
