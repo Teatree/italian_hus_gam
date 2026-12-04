@@ -49,12 +49,41 @@ export async function loadHouse(repo, slug) {
     try {
       const cfg = JSON.parse(await readFile(join(folder, 'config.json'), 'utf8'));
       const files = await readdir(folder);
-      const photo = files
-        .filter((f) => /^photo-1\.(webp|png|jpe?g|avif)$/i.test(f))
-        .sort()[0];
-      return { slug, folder, cfg, photo: photo ? join(folder, photo) : null };
+      // Every photo slot that exists, 1..6.
+      const photos = {};
+      for (const f of files.sort()) {
+        const m = /^photo-(\d)\.(webp|png|jpe?g|avif)$/i.exec(f);
+        if (m && !photos[m[1]]) photos[m[1]] = join(folder, f);
+      }
+      let credits = null;
+      try {
+        credits = JSON.parse(await readFile(join(folder, 'credits.json'), 'utf8'));
+      } catch {
+        // no credits.json
+      }
+      return { slug, folder, cfg, credits, photos, photo: photos['1'] ?? null };
     } catch {
       // not in this month
+    }
+  }
+  return null;
+}
+
+// Which photo to post. Never one with Tassos in it: the slots listed in config.json's
+// "tassos" (the photos the Tassos step works on), and any slot credits.json marks as swapped.
+// `override` (--photo N) wins, for a house whose Tassos photo predates that list.
+// -> { n, path, why } or null when every photo has Tassos.
+export function pickPhoto(house, override = null) {
+  const tassos = new Set((house.cfg.tassos ?? []).map(String));
+  for (const [n, p] of Object.entries(house.credits?.photos ?? {})) if (p?.tassos) tassos.add(String(n));
+  if (override) {
+    const path = house.photos[String(override)];
+    if (!path) throw new Error(`this house has no photo-${override}`);
+    return { n: String(override), path, why: `photo ${override}, as asked${tassos.has(String(override)) ? ' (it is marked as having Tassos!)' : ''}` };
+  }
+  for (const n of ['1', '2', '3', '4', '5', '6']) {
+    if (house.photos[n] && !tassos.has(n)) {
+      return { n, path: house.photos[n], why: n === '1' ? 'photo 1' : `photo ${n} (photo ${[...tassos].sort().join(', ')} ${tassos.size > 1 ? 'have' : 'has'} Tassos)` };
     }
   }
   return null;

@@ -5,6 +5,9 @@
 //   node bot/casa-bot.mjs post --dry-run        build today's post into bot/out/ without posting
 //   node bot/casa-bot.mjs post                  post today's house (once per day, see below)
 //   node bot/casa-bot.mjs post --day 01_12_26   a given day instead of today (add --force to repost)
+//   node bot/casa-bot.mjs post --photo 2         post photo 2 instead of the automatic choice
+//   node bot/casa-bot.mjs post --pull            git pull first (the daily timer does this)
+//   add --no-notify to skip the Telegram message
 //   node bot/casa-bot.mjs dashboard             the stats page, on http://<server>:8790/
 //
 // Settings live in bot/.env (copy bot/.env.example). The systemd timer from bot/install.sh
@@ -18,15 +21,20 @@
 //     server to pick one and write a line above it. The model never sees the price, and its
 //     line is checked for anything money-like before use;
 //  4. posts that line, the usual share text (red and green squares, no price) and the day's
-//     link, with photo 1, then remembers the post in bot/state.json.
+//     link, with the first photo that has no Tassos in it (config.json's "tassos" slots and
+//     credits.json's swapped ones are never used), then remembers the post in bot/state.json;
+//  5. tells the owner on Telegram, through OpenClaw on the same server, what happened:
+//     posted (with the link and the photo), skipped (and why) or failed (bot/lib/notify.mjs).
 
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { execFileSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
-import { countryOf, english, isLive, loadHouse, puzzleDay } from './lib/house.mjs';
+import { countryOf, english, isLive, loadHouse, pickPhoto, puzzleDay } from './lib/house.mjs';
+import { notify } from './lib/notify.mjs';
 import { candidateRuns, describeRun, shareLines } from './lib/run.mjs';
 import { chooseAndCaption, stockCaption } from './lib/caption.mjs';
 import { createPost, postStats, postWebUrl, profile, signIn, uploadImage } from './lib/bluesky.mjs';
@@ -77,7 +85,7 @@ const saveState = (s) => writeFile(STATE, JSON.stringify(s, null, 2) + '\n');
 const graphemes = (s) => [...new Intl.Segmenter('en', { granularity: 'grapheme' }).segment(s)].length;
 
 // ── Building a post ───────────────────────────────────────────────────────────────────────
-async function buildPost(cfg, house, { log }) {
+async function buildPost(cfg, house, photoN, { log }) {
   const country = countryOf(house.cfg);
   const clue = english(house.cfg.facts?.[0]);
   const runs = candidateRuns(house.cfg.soldPrice, house.slug).map((r) => ({ ...r, description: describeRun(r) }));
@@ -113,11 +121,11 @@ async function buildPost(cfg, house, { log }) {
     captionSource: choice.source,
     worthPosting: choice.post,
     run: { won: run.won, tries: run.tries, closestPercentOff: run.closestPercentOff, description: run.description },
-    alt: `House for sale in ${country.name}. Photo 1 of 6. First clue: ${clue}`,
+    alt: `House for sale in ${country.name}. Photo ${photoN} of 6. First clue: ${clue}`,
   };
 }
 
-// Photo 1 as a JPEG under Bluesky's 1 MB image limit (an animated photo gives its first frame).
+// The photo as a JPEG under Bluesky's 1 MB image limit (an animated photo gives its first frame).
 async function photoJpeg(path) {
   for (const [width, quality] of [[1600, 82], [1400, 74], [1200, 66]]) {
     const { data, info } = await sharp(path, { pages: 1 })
@@ -127,57 +135,89 @@ async function photoJpeg(path) {
       .toBuffer({ resolveWithObject: true });
     if (data.length < 950_000) return { bytes: data, width: info.width, height: info.height };
   }
-  throw new Error('photo 1 would not fit under 1 MB');
+  throw new Error('the photo would not fit under 1 MB');
 }
 
 // ── post ──────────────────────────────────────────────────────────────────────────────────
+// Every way a run can end goes through `end`, so each one is logged, remembered in
+// state.lastRun (shown on the stats page) and, when it matters, sent to the owner on Telegram.
 async function cmdPost(args) {
   const cfg = await loadEnv();
   const dryRun = args.includes('--dry-run');
   const force = args.includes('--force');
+  const quiet = dryRun || args.includes('--no-notify');
   const dayArg = args.includes('--day') ? args[args.indexOf('--day') + 1] : null;
+  const photoArg = args.includes('--photo') ? args[args.indexOf('--photo') + 1] : null;
   const log = (s) => console.log(s);
 
   const { slug: today, hoursLeft } = puzzleDay();
   const slug = dayArg ?? today;
   log(`Casa Bot · ${slug}${dryRun ? ' · dry run' : ''}`);
-
   const state = await loadState();
-  if (!force && state.posts.some((p) => p.slug === slug)) return log('  already posted this house. Nothing to do.');
-  if (!dayArg && !force && hoursLeft < 2) return log(`  only ${hoursLeft}h of this puzzle day left. Skipping.`);
+
+  async function end(outcome, detail, { tell = true, media = null } = {}) {
+    log(`  ${detail}`);
+    if (!dryRun) {
+      state.lastRun = { at: new Date().toISOString(), slug, outcome, detail };
+      await saveState(state);
+    }
+    if (tell && !quiet) {
+      const head = { posted: '🏠 Casa Bot posted', skipped: '⏭️ Casa Bot skipped today', failed: '⚠️ Casa Bot failed' }[outcome];
+      await notify(`${head} (${slug})\n${detail}`, { media, log });
+    }
+  }
+
+  // The daily timer passes --pull: get the newest houses first. A failed pull is reported but
+  // the run goes on with what is here (the live-site check still guards against unpushed houses).
+  let pullNote = '';
+  if (args.includes('--pull')) {
+    try {
+      const out = execFileSync('git', ['-C', REPO, 'pull', '--ff-only'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+      log(`  git pull: ${out.trim().split('\n').pop()}`);
+    } catch (e) {
+      pullNote = `\n(git pull failed: ${String(e.stderr || e.message).trim().split('\n').pop()})`;
+      log(`  git pull failed: ${String(e.stderr || e.message).trim()}`);
+    }
+  }
+
+  if (!force && state.posts.some((p) => p.slug === slug)) return end('skipped', 'Already posted this house. Nothing to do.', { tell: false });
+  if (!dayArg && !force && hoursLeft < 2) return end('skipped', `Only ${hoursLeft}h of this puzzle day left.${pullNote}`);
 
   const house = await loadHouse(REPO, slug);
-  if (!house) return log('  no house in the repo for this day. Nothing to post.');
-  if (!house.photo) return log('  this house has no photo-1. Nothing to post.');
+  if (!house) return end('skipped', `No house in the repo for this day.${pullNote}`);
+  let photo;
+  try {
+    photo = pickPhoto(house, photoArg);
+  } catch (e) {
+    return end('failed', e.message);
+  }
+  if (!photo) return end('skipped', 'Every photo of this house has Tassos in it, so there is nothing to post.');
 
   if (!args.includes('--skip-live-check')) {
     const live = await isLive(cfg.site, slug).catch((e) => {
       log(`  could not check the site: ${e.message}`);
       return false;
     });
-    if (!live) return log(`  ${slug} is not on ${cfg.site} yet (not pushed?). Not posting.`);
+    if (!live) return end('skipped', `${slug} is not on ${cfg.site} yet (not pushed?), so nothing was posted.${pullNote}`);
   }
 
-  const post = await buildPost(cfg, house, { log });
+  const post = await buildPost(cfg, house, photo.n, { log });
   const lastSkipped = state.skips.at(-1)?.slug;
   if (!post.worthPosting && !force && lastSkipped !== puzzleDay(new Date(Date.now() - 86_400_000)).slug) {
-    log('  the model thinks today is not worth a post. Skipping (it never skips two days running).');
-    if (!dryRun) {
-      state.skips.push({ slug, at: new Date().toISOString(), reason: 'model said no' });
-      await saveState(state);
-    }
-    return;
+    if (!dryRun) state.skips.push({ slug, at: new Date().toISOString(), reason: 'model said no' });
+    return end('skipped', 'The AI thought today\'s house gives it nothing to say (it never skips two days running).');
   }
 
-  const img = await photoJpeg(house.photo);
+  const img = await photoJpeg(photo.path);
   log(`\n----- post (${graphemes(post.text)}/300 characters, caption by ${post.captionSource}) -----\n${post.text}\n-----`);
   log(`  run: ${post.run.description}`);
-  log(`  image: photo 1, ${img.width}x${img.height}, ${Math.round(img.bytes.length / 1024)} KB · alt: ${post.alt}`);
+  log(`  image: ${photo.why}, ${img.width}x${img.height}, ${Math.round(img.bytes.length / 1024)} KB · alt: ${post.alt}`);
+  await mkdir(OUT, { recursive: true });
+  const jpg = join(OUT, `${slug}.jpg`);
+  await writeFile(jpg, img.bytes);
 
   if (dryRun) {
-    await mkdir(OUT, { recursive: true });
     await writeFile(join(OUT, `${slug}.txt`), post.text + '\n');
-    await writeFile(join(OUT, `${slug}.jpg`), img.bytes);
     return log(`\n  dry run: wrote bot/out/${slug}.txt and .jpg. Nothing was posted.`);
   }
 
@@ -190,18 +230,22 @@ async function cmdPost(args) {
     tags: post.tags,
     image: { blob, alt: post.alt, aspectRatio: { width: img.width, height: img.height } },
   });
+  const url = postWebUrl(session.handle, res.uri);
+  // A repost (--force) replaces the earlier record of the same day.
+  state.posts = state.posts.filter((p) => p.slug !== slug);
   state.posts.push({
     slug,
     uri: res.uri,
-    url: postWebUrl(session.handle, res.uri),
+    url,
     postedAt: new Date().toISOString(),
+    photo: Number(photo.n),
     text: post.text,
     caption: post.caption,
     captionSource: post.captionSource,
     run: post.run,
   });
-  await saveState(state);
-  log(`\n  posted: ${postWebUrl(session.handle, res.uri)}`);
+  log(`\n  posted: ${url}`);
+  await end('posted', `${post.caption}\n${post.run.description}, ${photo.why}\n${url}${pullNote}`, { media: jpg });
 }
 
 // ── check ─────────────────────────────────────────────────────────────────────────────────
@@ -271,6 +315,13 @@ async function dashboardHtml(cfg) {
     notes.push('Clicks unavailable: the analytics web app has not been updated yet (scripts/apps-script/Code.gs).');
   }
 
+  const last = state.lastRun;
+  if (last) {
+    const when = new Date(last.at).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' });
+    notes.unshift(`Last run: ${when}, ${last.outcome} (${last.slug}). ${last.detail.split('\n')[0]}`);
+  } else {
+    notes.unshift('Last run: none yet. The timer runs at 10:05 Kyiv time.');
+  }
   const sum = (k) => posts.reduce((n, p) => n + (stats[p.uri]?.[k] ?? 0), 0);
   const tiles = [
     ['Followers', prof?.followers ?? '–'],
@@ -363,7 +414,10 @@ if (!commands[cmd]) {
   console.log('Usage: node bot/casa-bot.mjs check | post [--dry-run] [--day DD_MM_YY] [--force] | dashboard [--port N]');
   process.exit(cmd ? 1 : 0);
 }
-commands[cmd](args).catch((e) => {
+commands[cmd](args).catch(async (e) => {
   console.error(`Casa Bot failed: ${e.message}`);
+  if (cmd === 'post' && !args.includes('--dry-run') && !args.includes('--no-notify')) {
+    await notify(`⚠️ Casa Bot failed\n${e.message}\nDetails: journalctl --user -u casa-bot -n 50`).catch(() => {});
+  }
   process.exit(1);
 });

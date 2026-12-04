@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Installs Casa Bot on the AI server as two systemd user services:
-#   casa-bot.timer      runs the daily post at 10:05 Kyiv time (git pull first)
+#   casa-bot.timer      runs the daily post at 10:05 Kyiv time (it git-pulls first)
 #   casa-bot-dashboard  the stats page on port 8790, always on
 # Run it from the repo checkout: bash bot/install.sh
 # Undo: systemctl --user disable --now casa-bot.timer casa-bot-dashboard
@@ -27,8 +27,8 @@ Wants=network-online.target
 [Service]
 Type=oneshot
 WorkingDirectory=$REPO
-ExecStartPre=$GIT -C $REPO pull --ff-only
-ExecStart=$NODE $BOT/casa-bot.mjs post
+# The bot pulls itself (post --pull), so a failed pull is reported on Telegram too.
+ExecStart=$NODE $BOT/casa-bot.mjs post --pull
 UNIT
 
 cat > "$UNITS/casa-bot.timer" <<UNIT
