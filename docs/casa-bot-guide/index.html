@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Casa Bot setup guide. Open this file in a browser; the two pictures sit next to it.
+     Also published at https://claude.ai/artifact/GVBo6Et4G3axEJvKpGjHAP -->
+<title>Casa Bot Setup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a setup guide for one person, friendly and exact
+   IDEA the game's own café look: navy night, terracotta awning, cream ink
+   PICTURE a real Casa Bot post (from a dry run) beside the day's timeline
+   COLOUR navy #121A26 ground, cream ink, terracotta accent, sage for "done"
+   TYPE Fraunces display + Manrope text, as on guessmy.casa
+   LAYOUT laptop: title band, post left + day timeline right; steps in one column with commands; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#FAF3E6,#121A26);--surface:light-dark(#FFFDF8,#1B2433);--raised:light-dark(#F0E4CF,#232E40);--line:light-dark(#E3D3B9,#2E3A50);--ink:light-dark(#2B2118,#F1E9DC);--muted:light-dark(#6E5A49,#A9B1BE);--accent:light-dark(#B44E28,#E8875A);--ok:light-dark(#2F7A4E,#6FCF97);--code:light-dark(#F5EBDA,#0E151F)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1080px;margin:0 auto}
+.awning{height:22px;background:repeating-linear-gradient(90deg,var(--accent) 0 44px,light-dark(#E9DFCC,#E9DFCC) 44px 88px);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px)}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(26px,3vw,34px);margin-bottom:10px}
+h3{font-size:20px;margin:22px 0 6px}
+p{margin:0 0 12px}
+.lede{font-size:clamp(17px,1.6vw,20px);max-width:60ch;margin-top:14px;color:var(--ink)}
+.facts{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;color:var(--muted);font-weight:700}
+.facts b{color:var(--ink)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start;margin-top:28px}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+.label{font-size:13px;font-weight:800;color:var(--muted);margin-bottom:8px}
+.post{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px}
+.post__head{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.avatar{width:42px;height:42px;border-radius:50%;background:var(--raised);display:grid;place-items:center;flex:none}
+.post__who b{display:block;line-height:1.2}.post__who span{color:var(--muted);font-size:14px}
+.post__text{white-space:pre-line;margin:0 0 12px;font-size:15.5px}
+.post__text a{color:var(--accent);text-decoration:none;overflow-wrap:anywhere}
+.post__text .tag{color:var(--accent)}
+.post img{width:100%;border-radius:12px;display:block;aspect-ratio:3/2;object-fit:cover}
+.post__acts{display:flex;gap:22px;margin-top:10px;color:var(--muted);font-size:14px;font-weight:700}
+.note{color:var(--muted);font-size:14px;margin-top:8px}
+.day{list-style:none;margin:0;padding:0;position:relative}
+.day::before{content:"";position:absolute;left:97px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.day li{display:grid;grid-template-columns:76px minmax(0,1fr);gap:0 46px;padding:8px 0;position:relative}
+.day time{font-weight:800;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.day li::after{content:"";position:absolute;left:92px;top:15px;width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--bg)}
+.day li.quiet::after{background:var(--muted)}
+.day b{display:block}.day span{color:var(--muted);font-size:15px}
+.steps{counter-reset:s;max-width:780px}
+.step{border-top:1px solid var(--line);padding-top:26px;margin-top:34px;position:relative}
+.step>h2::before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--accent);color:light-dark(#FFFDF8,#1A120C);font:800 18px Manrope,sans-serif;margin-right:12px;vertical-align:4px}
+.time{color:var(--muted);font-weight:700;font-size:14px;margin:-4px 0 12px}
+ol.do{padding-left:22px;margin:0 0 12px}ol.do li{margin-bottom:6px}
+pre{background:var(--code);border:1px solid var(--line);border-radius:12px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace;margin:8px 0 14px}
+code{font:14px ui-monospace,Consolas,monospace;background:var(--raised);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+pre code{background:none;padding:0}
+.ok{color:var(--ok);font-weight:800}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}
+.box b{color:var(--accent)}
+.where{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:14px}
+.where .box{margin:0}
+.where h3{margin-top:0}
+.shot{width:100%;border-radius:12px;border:1px solid var(--line);display:block;margin-top:10px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--muted)}
+td:first-child{font-weight:700}
+@media(max-width:600px){table{font-size:14px}th,td{padding:7px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0}.stack td::before{content:attr(data-l);display:block;font-size:12px;color:var(--muted);font-weight:800}}
+footer{color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+
+<div class="awning" aria-hidden="true"></div>
+
+<header class="band">
+  <div class="wrap">
+    <h1>Casa Bot setup</h1>
+    <p class="lede">Every morning, five minutes after the new house goes up, your AI server plays it, writes one line about it and posts the result on Bluesky. You set it up once; after that you only look at the numbers.</p>
+    <div class="facts"><span><b>About 30 min</b> to set up</span><span><b>Free</b>: Bluesky's API costs nothing</span><span><b>One post a day</b>, never the price</span></div>
+
+    <div class="hero">
+      <div>
+        <div class="label">A real Casa Bot post, made by a dry run on 1 December</div>
+        <article class="post" aria-label="Example post">
+          <div class="post__head">
+            <div class="avatar" aria-hidden="true"><svg width="22" height="30" viewBox="0 0 28 38"><path d="M14 38C9 31 0 22 0 14a14 14 0 0 1 28 0c0 8-9 17-14 24z" fill="var(--accent)"/><circle cx="14" cy="14" r="5" fill="var(--surface)"/></svg></div>
+            <div class="post__who"><b>Casa Bot</b><span>@casabot.bsky.social · 10:05</span></div>
+          </div>
+          <p class="post__text">Meina keeps its secrets. Casa Bot needed three tries to crack it. Can you do better?
+
+Guess My Casa 🇮🇹
+🇮🇹 🟥 🟥 🟩 ⬜ ⬜ ⬜
+🎯 I was 3% off
+<a href="https://guessmy.casa/?day=01_12_26">https://guessmy.casa/?day=01_12_26</a>
+
+<span class="tag">#GuessMyCasa</span></p>
+          <img src="sample.jpg" alt="Photo 1 of the 1 December house in Meina: a yellow villa with a tiled roof behind a big lawn">
+          <div class="post__acts" aria-hidden="true"><span>💬 reply</span><span>⟲ repost</span><span>♥ like</span></div>
+        </article>
+        <p class="note">The handle is a placeholder until you pick yours. The link opens that day's house; behind it is <code>&amp;ref=casabot</code>, so the game can count who came from the bot.</p>
+      </div>
+
+      <div>
+        <div class="label">How the bot's day goes</div>
+        <ol class="day">
+          <li><time>10:00</time><div><b>A new house goes live</b><span>Same reset as the game, Kyiv time.</span></div></li>
+          <li><time>10:05</time><div><b>The server wakes the bot</b><span>It pulls the latest code and houses from GitHub.</span></div></li>
+          <li><time>+5 s</time><div><b>It checks the live site</b><span>If today's house isn't on guessmy.casa yet (not pushed), it posts nothing.</span></div></li>
+          <li><time>+10 s</time><div><b>It plays the house</b><span>It knows the price, so it makes a few believable games: a win on try 3, a close loss and so on.</span></div></li>
+          <li><time>+40 s</time><div><b>The AI picks one and writes the line</b><span>Qwen on your server sees only the first clue and how each game went. Never the price. Its line is checked for anything money-like.</span></div></li>
+          <li><time>+45 s</time><div><b>It posts</b><span>The line, the usual red and green squares, the day's link, photo 1 and its alt text.</span></div></li>
+          <li class="quiet"><time>all day</time><div><b>The stats page fills in</b><span>Likes, reposts, replies and clicks to the game, on your server's own page.</span></div></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="band" style="padding-top:0">
+  <div class="wrap steps">
+
+    <section class="step">
+      <h2>Make the Bluesky account</h2>
+      <p class="time">5 minutes, on your phone or at bsky.app</p>
+      <ol class="do">
+        <li>Go to <a href="https://bsky.app">bsky.app</a> and sign up with a new email address that's only for the bot. Use the default hosting provider (Bluesky Social).</li>
+        <li>Pick the handle. <code>casabot.bsky.social</code> is the quick choice. If you'd rather it look official, you can later switch to your own domain, for example <code>bot.guessmy.casa</code>: Settings, then Account, then Handle, then "I have my own domain". Bluesky gives you one DNS TXT record to add at Namecheap.</li>
+        <li>Fill in the profile. Name: <b>Casa Bot</b>. Bio, something like: <i>I play Guess My Casa every morning and post how I did. Automated account, run by the game's creator. Play at guessmy.casa</i>. Saying it's automated keeps you on the right side of Bluesky's rules, and people trust it more.</li>
+        <li>For the picture, use the game's map pin (<code>public/apple-touch-icon.png</code> in the repo) or a crop of the awning.</li>
+      </ol>
+    </section>
+
+    <section class="step">
+      <h2>Make an App Password</h2>
+      <p class="time">2 minutes</p>
+      <p>The bot never uses the account's real password. It uses an App Password, which can only post and can be revoked any time without touching the account.</p>
+      <ol class="do">
+        <li>In Bluesky: Settings, then Privacy and security, then App passwords, then Add App Password.</li>
+        <li>Name it <code>casa-bot</code>. Leave "Allow access to your direct messages" off.</li>
+        <li>Copy the password it shows (four groups of four, like <code>abcd-efgh-ijkl-mnop</code>). It is shown only once. Keep it for step 4.</li>
+      </ol>
+    </section>
+
+    <section class="step">
+      <h2>Update the game's analytics script</h2>
+      <p class="time">5 minutes, in the Google Sheet</p>
+      <p>This one change does three things at once: the verdict percentages on the result card, the "clicks to the game" on the bot's stats page, and new columns (language, ref, where people shared) that appear by themselves.</p>
+      <ol class="do">
+        <li>Open the analytics Google Sheet, then Extensions, then Apps Script.</li>
+        <li>Replace everything in <code>Code.gs</code> with the file <code>scripts/apps-script/Code.gs</code> from the repo. Save.</li>
+        <li>Deploy, then Manage deployments, then the pencil on the existing deployment. Under Version choose <b>New version</b>, then Deploy. Keep the same deployment, so the address the game uses doesn't change.</li>
+        <li>Check: open the web app address with <code>?action=verdicts&amp;day=01_12_26</code> on the end. You should see something like <code>{"ok":true,"steal":0,"fair":0,"ripoff":0}</code>.</li>
+      </ol>
+      <div class="box">Row 1 of each tab must be the column names (it is, if you set the sheet up the usual way). The script adds missing columns at the end of row 1 and creates the <b>Verdicts</b> tab itself.</div>
+    </section>
+
+    <section class="step">
+      <h2>Put the bot on the AI server</h2>
+      <p class="time">10 minutes, over SSH</p>
+      <p>From your PC: <code>ssh 192.168.137.54</code>. Then clone the repo once. If the repo is private, GitHub asks for a password: use a fine-grained token with read-only access to Contents for this one repo (GitHub, Settings, Developer settings, Personal access tokens).</p>
+      <pre><code>cd ~
+git clone https://github.com/Teatree/italian_hus_gam.git guessmycasa
+cd guessmycasa
+git config credential.helper store     # remembers the token for the daily pull
+cp bot/.env.example bot/.env
+nano bot/.env                          # fill in BSKY_HANDLE and BSKY_APP_PASSWORD
+cd bot &amp;&amp; npm install &amp;&amp; cd ..</code></pre>
+      <p>Then check everything can talk to everything. Nothing is posted.</p>
+      <pre><code>node bot/casa-bot.mjs check</code></pre>
+      <pre><code>  <span class="ok">ok</span>  today's puzzle day is 02_12_26  (23h left)
+  <span class="ok">ok</span>  house found: Located in ...
+  <span class="ok">ok</span>  02_12_26 on the live site  (https://guessmy.casa/)
+  <span class="ok">ok</span>  AI server at http://127.0.0.1:11434  (model hf.co/JonathanColetti/Qwen3.8-27B-...)
+  <span class="ok">ok</span>  Bluesky sign-in as @casabot.bsky.social</code></pre>
+      <p class="note">The server needs no new software for this. Node 22 and Ollama are already there; the bot's only extra is the image library it installs with <code>npm install</code>.</p>
+    </section>
+
+    <section class="step">
+      <h2>Try a post without posting it</h2>
+      <p class="time">1 minute</p>
+      <pre><code>node bot/casa-bot.mjs post --dry-run</code></pre>
+      <p>It prints the whole post and saves it as <code>bot/out/&lt;day&gt;.txt</code> plus the photo as <code>.jpg</code>, so you can see what would go out. Run it a few times on different days with <code>--day 28_11_26</code> to get a feel for the bot's voice. The post at the top of this page came from exactly this.</p>
+      <div class="box">If the AI's line breaks a rule (a price, a big number, a hashtag, a link) it's thrown away and one of four stock lines is used instead, such as <i>"Casa Bot had a go at today's house. Can you beat it?"</i> The output says <code>caption by stock</code> when that happens.</div>
+    </section>
+
+    <section class="step">
+      <h2>Post for real, once</h2>
+      <p class="time">1 minute</p>
+      <pre><code>node bot/casa-bot.mjs post</code></pre>
+      <p>It ends with <code>posted: https://bsky.app/profile/…/post/…</code>. Open that on your phone and check the post looks right: photo, squares and a link that opens today's house. The bot remembers it posted today, so running it again does nothing. To post again on purpose, add <code>--force</code>. To remove a post, delete it in the Bluesky app like any post.</p>
+    </section>
+
+    <section class="step">
+      <h2>Make it daily</h2>
+      <p class="time">1 minute</p>
+      <pre><code>bash bot/install.sh</code></pre>
+      <p>This sets up two services under your user (they keep running after you log out, since linger is on):</p>
+      <ul>
+        <li><b>casa-bot.timer</b> runs the post every day at 10:05 Kyiv time, give or take two minutes. If the server was off at 10:05, it posts when it comes back, as long as at least 2 hours of that puzzle day are left.</li>
+        <li><b>casa-bot-dashboard</b> serves the stats page, always on.</li>
+      </ul>
+      <pre><code>systemctl --user list-timers casa-bot.timer     # when the next post goes out
+journalctl --user -u casa-bot -n 50             # what happened on the last runs
+systemctl --user disable --now casa-bot.timer   # pause the daily post</code></pre>
+    </section>
+
+    <section class="step">
+      <h2>Where you see what's happening</h2>
+      <p>There are three places to look. Most days the first one is all you need.</p>
+      <div class="where">
+        <div class="box">
+          <h3>The stats page</h3>
+          <p><a href="http://192.168.137.54:8790/">http://192.168.137.54:8790/</a> on your home network, from the PC or a phone on the same Wi-Fi.</p>
+          <p>Followers, and for every post: likes, reposts, replies, quotes, and how many visits to the game came through that day's link. Refreshes every 10 minutes.</p>
+        </div>
+        <div class="box">
+          <h3>The Bluesky app</h3>
+          <p>Sign in as Casa Bot (or follow it from your own account). The profile shows every post with its likes, reposts and replies. Notifications show new followers and replies, which are worth answering by hand.</p>
+          <p class="note">Bluesky doesn't publish how many people saw a post, so the stats page counts clicks to the game instead.</p>
+        </div>
+        <div class="box">
+          <h3>The Google Sheet</h3>
+          <p>In <b>Sessions</b>, filter the <code>ref</code> column for <code>casabot</code>: every row is a visit that came from a bot post, with its day, device and language. Join that with <b>Results</b> by day to see whether those visitors played.</p>
+        </div>
+      </div>
+      <img class="shot" src="dashboard.png" alt="The Casa Bot stats page: tiles for followers, posts, likes, reposts, replies and clicks, then one card per post with its photo, line, result and counts">
+      <p class="note">The stats page with two sample posts, before the account existed (so the counts are 0 and the clicks wait for step 3).</p>
+    </section>
+
+    <section class="step">
+      <h2>Growing the account</h2>
+      <p>The bot posts. Growing the account is still yours, and it doesn't take long:</p>
+      <ul>
+        <li><b>Follow by hand, a few a day.</b> People who post their Wordle or Connections grids, Italy and moving-abroad accounts, house and architecture accounts. Many follow back. Automated following is against Bluesky's spirit and gets accounts flagged, so the bot never does it.</li>
+        <li><b>Answer replies</b> from your own account or as Casa Bot. A reply under a post brings it back into people's feeds.</li>
+        <li><b>Repost Casa Bot from your own account</b> on good days.</li>
+        <li><b>Ask to join a starter pack</b> for daily web games, or make one with Casa Bot and similar game accounts in it.</li>
+      </ul>
+    </section>
+
+    <section class="step">
+      <h2>When something's off</h2>
+      <div class="scroll">
+        <table class="stack">
+          <thead><tr><th>The log says</th><th>What it means</th><th>What to do</th></tr></thead>
+          <tbody>
+            <tr><td data-l="The log says">not on https://guessmy.casa/ yet</td><td data-l="What it means">Today's house is in the repo but the live site doesn't have it.</td><td data-l="What to do">Push to main. Then run <code>node bot/casa-bot.mjs post</code> by hand, or wait for tomorrow.</td></tr>
+            <tr><td data-l="The log says">no house in the repo for this day</td><td data-l="What it means">No folder for today.</td><td data-l="What to do">Nothing. The game shows "No casa today" too.</td></tr>
+            <tr><td data-l="The log says">createSession failed (401)</td><td data-l="What it means">Wrong handle or App Password.</td><td data-l="What to do">Make a new App Password and put it in <code>bot/.env</code>.</td></tr>
+            <tr><td data-l="The log says">model unreachable</td><td data-l="What it means">Ollama was busy or down.</td><td data-l="What to do">Nothing urgent: it posted with a stock line. Check <code>systemctl --user status ollama</code> (or however Ollama runs).</td></tr>
+            <tr><td data-l="The log says">already posted this house</td><td data-l="What it means">It ran twice.</td><td data-l="What to do">Nothing. Add <code>--force</code> only if you really want a second post.</td></tr>
+            <tr><td data-l="The log says">Clicks unavailable (on the stats page)</td><td data-l="What it means">Step 3 hasn't been done yet.</td><td data-l="What to do">Deploy the new <code>Code.gs</code> as a new version.</td></tr>
+            <tr><td data-l="The log says">git pull: Authentication failed</td><td data-l="What it means">The GitHub token expired.</td><td data-l="What to do">Make a new token; the next <code>git pull</code> asks for it once.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="step">
+      <h2>Changing how it behaves</h2>
+      <p>Everything is in <code>bot/.env</code> on the server. Change a line, and the next run picks it up.</p>
+      <ul>
+        <li><code>HASHTAGS=GuessMyCasa Italy</code> for more tags, or leave it empty for none.</li>
+        <li><code>OLLAMA_MODEL=…</code> to try another of your models for the captions.</li>
+        <li>A different post time: edit <code>OnCalendar=</code> in <code>~/.config/systemd/user/casa-bot.timer</code>, then <code>systemctl --user daemon-reload</code>.</li>
+      </ul>
+      <p>The bot can skip a day if the AI thinks the house gives it nothing to say, but never two days running.</p>
+    </section>
+
+  </div>
+</main>
+
+<footer class="band" style="padding-top:0">
+  <div class="wrap">The code is in <code>bot/</code> in the repo; <code>bot/casa-bot.mjs</code> explains each step at the top.</div>
+</footer>
+
+</body>
+</html>
