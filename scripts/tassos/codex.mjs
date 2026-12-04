@@ -92,11 +92,17 @@ async function allGenerated() {
 
 // The instructions around the owner's prompt: call the tool once, with both pictures, in the
 // order the owner's prompt names them, and touch nothing else.
-export function wrapPrompt(ownPrompt, referenceAbs, listingAbs) {
+//
+// The pictures reach the tool as the two images attached to the message (--image), through
+// num_last_images_to_include, NOT as file paths: with paths the tool reads the files through
+// Codex's Windows sandbox, which failed from a .bat window ("windows sandbox failed: setup
+// refresh had errors", 2026-12-04). Attached images skip the disk entirely. They are only
+// downscaled above 2048 px, and our pictures are about 1500 px wide.
+export function wrapPrompt(ownPrompt) {
   return [
     'Call the image_gen.imagegen tool exactly once.',
-    `Pass referenced_image_paths = ["${referenceAbs.replace(/\\/g, '/')}", "${listingAbs.replace(/\\/g, '/')}"]:`,
-    'picture (1) is the reference image of the character Tassos, picture (2) is the real estate listing photo to edit.',
+    'Pass num_last_images_to_include = 2, so it uses the two pictures attached to this message, and do not pass referenced_image_paths.',
+    'The first attached picture (1) is the reference image of the character Tassos, the second (2) is the real estate listing photo to edit.',
     'The result must be picture (2), edited: same room, same framing, same aspect ratio.',
     'Use the brief below, word for word, as the tool\'s prompt.',
     'Do not run shell commands or Python, do not copy, move or open files, do not retry or make a second picture.',
@@ -210,6 +216,9 @@ export function explainFailure(result) {
   if (/not logged in|401|unauthori[sz]ed|login/i.test(text)) {
     return 'Codex is not signed in. In a terminal run:  codex login   and choose "Sign in with ChatGPT".';
   }
+  if (/sandbox failed|unable to read (the )?referenced image/i.test(text)) {
+    return 'Codex\'s Windows sandbox could not read the pictures. Run it again; if it keeps failing, run  codex  once in a terminal so it can finish setting up its sandbox.';
+  }
   if (/requires a newer version of Codex/i.test(text)) {
     return 'That model needs a newer Codex. Either update it:  npm i -g @openai/codex@latest , or pick an older model by setting GMC_CODEX_MODEL (for example gpt-5.6-luna).';
   }
@@ -220,7 +229,7 @@ export function explainFailure(result) {
     return 'Codex has no image tool on this sign-in. It needs a ChatGPT Plus or Pro sign-in (not an API key): run  codex login .';
   }
   if (/safety|policy|refus|not allowed|moderation/i.test(text)) {
-    return 'The image service refused this picture. Try again, or soften the prompt in tassos-prompt.txt.';
+    return 'The image service refused this picture. Tassos is shirtless in the reference, so bedrooms and bathrooms trip its filter most easily: give him a plainly ordinary task for this room in tassos-prompt.txt (not in or on the bed), or pick another photo. Retrying sometimes works too.';
   }
   return 'No picture came back. The details above (Codex\'s last message, exit code) say why; running it again often works.';
 }

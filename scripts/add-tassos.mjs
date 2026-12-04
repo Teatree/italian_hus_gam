@@ -117,7 +117,7 @@ async function generate(folder, slug, cfg, slots, work, state) {
     const listing = join(dir, `listing-photo-${job.n}.png`);
     await copyFile(REFERENCE, refCopy);
     await sharp(job.src).png().toFile(listing);
-    const prompt = wrapPrompt(ownPrompt, refCopy, listing);
+    const prompt = wrapPrompt(ownPrompt);
     await writeFile(join(dir, 'prompt.txt'), prompt);
     if (dryRun) {
       console.log(`  photo-${job.n}: would send ${basename(refCopy)} + ${basename(listing)} with ${dir}\\prompt.txt`);
