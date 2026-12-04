@@ -5,12 +5,14 @@
  * then Deploy > Manage deployments > edit the existing deployment > Version: New version >
  * Deploy. Keep the same deployment, so the /exec address the game uses stays the same.
  *
- * What it does:
- *  - POST (every event from the game): appends one row to the tab named in `sheet`
- *    (Sessions, Guesses, Results, Verdicts). Columns are matched by the header in row 1, so
- *    the order of fields never matters. A field with no column yet gets a new column at the
- *    end, so new fields (uiLang, ref, shareTarget ...) need no manual sheet work. A missing
- *    tab is created. `timestamp` is stamped here.
+ * It replaces the earlier script, and keeps what that one did:
+ *  - POST (every event from the game): appends one row to the tab named in `sheet`. Fields
+ *    go to the column with the same header in row 1, and `timestamp` is stamped here. Any
+ *    tab that exists can still be written to; a missing tab answers "no sheet: <name>".
+ *    New: the game's own tabs (Sessions, Guesses, Results, Verdicts) are created when
+ *    missing, and a field with no column yet gets a new column at the end of row 1, so new
+ *    fields (uiLang, ref, shareTarget, ...) are kept instead of dropped. Answers "ok".
+ *  - GET with no action still answers "ping".
  *  - GET ?action=verdicts&day=DD_MM_YY: how the players' price verdicts split for one house,
  *    as {"ok":true,"steal":n,"fair":n,"ripoff":n}. Each voteId counts once, with its latest
  *    vote (a cleared vote counts for nothing). Older games that voted before the Verdicts tab
@@ -19,8 +21,12 @@
  *  - GET ?action=clicks&ref=casabot: how many visits arrived through links carrying that ref,
  *    per puzzle day, as {"ok":true,"total":n,"byDay":{"02_12_26":n,...}}. Casa Bot's
  *    dashboard reads this. Cached for 5 minutes.
+ *
+ * (The old script's SECRET and ALLOWED_SHEETS were never used by it and named another
+ * project's tabs, so they are not carried over.)
  */
 
+// The game's tabs: created on the first row sent to them if they don't exist yet.
 var TABS = ['Sessions', 'Guesses', 'Results', 'Verdicts'];
 
 function doPost(e) {
@@ -28,12 +34,14 @@ function doPost(e) {
   try {
     var data = JSON.parse(e.postData.contents);
     var name = String(data.sheet || '');
-    if (TABS.indexOf(name) === -1) return json({ ok: false, error: 'unknown sheet' });
+    var book = SpreadsheetApp.getActiveSpreadsheet();
+    var sheet = book.getSheetByName(name);
+    if (!sheet && TABS.indexOf(name) === -1) return text('no sheet: ' + name);
     delete data.sheet;
     data.timestamp = new Date();
 
     lock.waitLock(10000);
-    var sheet = tab(name);
+    if (!sheet) sheet = book.getSheetByName(name) || book.insertSheet(name);
     var headers = headerRow(sheet);
     var added = false;
     Object.keys(data).forEach(function (key) {
@@ -49,9 +57,9 @@ function doPost(e) {
       return typeof v === 'object' && !(v instanceof Date) ? JSON.stringify(v) : v;
     });
     sheet.appendRow(row);
-    return json({ ok: true });
+    return text('ok');
   } catch (err) {
-    return json({ ok: false, error: String(err) });
+    return text('error: ' + err);
   } finally {
     try {
       lock.releaseLock();
@@ -68,6 +76,7 @@ function doGet(e) {
     if (p.action === 'clicks' && /^[a-z0-9_-]{1,40}$/i.test(p.ref || '')) return json(cached('c:' + p.ref, 300, function () {
       return refClicks(p.ref);
     }));
+    if (!p.action) return text('ping');
     return json({ ok: false, error: 'unknown action' });
   } catch (err) {
     return json({ ok: false, error: String(err) });
@@ -112,11 +121,6 @@ function refClicks(ref) {
 }
 
 // ── Helpers ───────────────────────────────────────────────────────────────────────────────
-
-function tab(name) {
-  var book = SpreadsheetApp.getActiveSpreadsheet();
-  return book.getSheetByName(name) || book.insertSheet(name);
-}
 
 function headerRow(sheet) {
   if (sheet.getLastColumn() === 0) return [];
@@ -163,4 +167,8 @@ function cached(key, seconds, compute) {
 
 function json(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+}
+
+function text(s) {
+  return ContentService.createTextOutput(String(s));
 }
