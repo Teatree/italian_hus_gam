@@ -33,7 +33,7 @@ import { createServer } from 'node:http';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
-import { countryOf, english, isLive, loadHouse, pickPhoto, puzzleDay } from './lib/house.mjs';
+import { countryOf, english, isLive, isLiveWithRetry, loadHouse, pickPhoto, puzzleDay } from './lib/house.mjs';
 import { notify } from './lib/notify.mjs';
 import { candidateRuns, describeRun, shareLines } from './lib/run.mjs';
 import { chooseAndCaption, stockCaption } from './lib/caption.mjs';
@@ -155,10 +155,13 @@ async function cmdPost(args) {
   log(`Casa Bot · ${slug}${dryRun ? ' · dry run' : ''}`);
   const state = await loadState();
 
-  async function end(outcome, detail, { tell = true, media = null } = {}) {
+  // retry: a skip the catch-up run should try again (the house isn't live yet).
+  async function end(outcome, detail, { tell = true, media = null, retry = false } = {}) {
     log(`  ${detail}`);
+    // A catch-up run that ends the same way as the earlier one doesn't message again.
+    if (state.lastRun?.slug === slug && state.lastRun.outcome === outcome && state.lastRun.detail === detail) tell = false;
     if (!dryRun) {
-      state.lastRun = { at: new Date().toISOString(), slug, outcome, detail };
+      state.lastRun = { at: new Date().toISOString(), slug, outcome, detail, ...(retry ? { retry } : {}) };
       await saveState(state);
     }
     if (tell && !quiet) {
@@ -181,6 +184,12 @@ async function cmdPost(args) {
   }
 
   if (!force && state.posts.some((p) => p.slug === slug)) return end('skipped', 'Already posted this house. Nothing to do.', { tell: false });
+  // The catch-up timer runs this again later in the day. It only carries on when the earlier run
+  // could not finish (site unreachable, house not live yet, an error); a decided skip stays quiet.
+  const earlier = state.lastRun;
+  if (!force && !dayArg && earlier?.slug === slug && earlier.outcome === 'skipped' && !earlier.retry) {
+    return log(`  Already decided today: ${earlier.detail}`);
+  }
   if (!dayArg && !force && hoursLeft < 2) return end('skipped', `Only ${hoursLeft}h of this puzzle day left.${pullNote}`);
 
   const house = await loadHouse(REPO, slug);
@@ -194,11 +203,13 @@ async function cmdPost(args) {
   if (!photo) return end('skipped', 'Every photo of this house has Tassos in it, so there is nothing to post.');
 
   if (!args.includes('--skip-live-check')) {
-    const live = await isLive(cfg.site, slug).catch((e) => {
-      log(`  could not check the site: ${e.message}`);
-      return false;
-    });
-    if (!live) return end('skipped', `${slug} is not on ${cfg.site} yet (not pushed?), so nothing was posted.${pullNote}`);
+    let live;
+    try {
+      live = await isLiveWithRetry(cfg.site, slug, { log });
+    } catch (e) {
+      return end('failed', `Could not reach ${cfg.site} for 5 minutes (${e.cause?.code ?? e.message}), so nothing was posted. It tries again at 12:05 and 15:05 Kyiv time.${pullNote}`);
+    }
+    if (!live) return end('skipped', `${slug} is not on ${cfg.site} yet (not pushed?), so nothing was posted. It looks again at 12:05 and 15:05.${pullNote}`, { retry: true });
   }
 
   const post = await buildPost(cfg, house, photo.n, { log });

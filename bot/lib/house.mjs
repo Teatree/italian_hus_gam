@@ -112,10 +112,33 @@ export function countryOf(cfg) {
 }
 
 // Is this house in the live site's code? The bundle keeps every config's path as a string.
+// Throws when the site can't be read (network, server error), so a hiccup is never taken for
+// "not pushed": the caller retries those and only skips on a real false.
 export async function isLive(siteUrl, slug) {
-  const html = await (await fetch(siteUrl, { cache: 'no-store' })).text();
+  const get = async (url) => {
+    const r = await fetch(url, { cache: 'no-store', signal: AbortSignal.timeout(30_000) });
+    if (!r.ok) throw new Error(`${url} answered ${r.status}`);
+    return r.text();
+  };
+  const html = await get(siteUrl);
   const script = /assets\/index-[\w-]+\.js/.exec(html)?.[0];
   if (!script) throw new Error('could not find the site script on ' + siteUrl);
-  const js = await (await fetch(new URL(script, siteUrl), { cache: 'no-store' })).text();
+  const js = await get(new URL(script, siteUrl));
   return js.includes(`/${slug}/config.json`);
+}
+
+// isLive with retries for network trouble: tries `tries` times, `gapMs` apart.
+export async function isLiveWithRetry(siteUrl, slug, { tries = 6, gapMs = 60_000, log = () => {} } = {}) {
+  let last;
+  for (let i = 1; i <= tries; i++) {
+    try {
+      return await isLive(siteUrl, slug);
+    } catch (e) {
+      last = e;
+      const why = e.cause?.code ? `${e.message} (${e.cause.code})` : e.message;
+      log(`  could not check the site (try ${i} of ${tries}): ${why}`);
+      if (i < tries) await new Promise((r) => setTimeout(r, gapMs));
+    }
+  }
+  throw last;
 }

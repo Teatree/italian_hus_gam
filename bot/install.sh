@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 # Installs Casa Bot on the AI server as two systemd user services:
 #   casa-bot.timer      runs the daily post at 10:05 Kyiv time (it git-pulls first)
+#   casa-bot-catchup.timer  runs it again at 12:05 and 15:05 if the morning run could not post
 #   casa-bot-dashboard  the stats page on port 8790, always on
 # Run it from the repo checkout: bash bot/install.sh
-# Undo: systemctl --user disable --now casa-bot.timer casa-bot-dashboard
+# Undo: systemctl --user disable --now casa-bot.timer casa-bot-catchup.timer casa-bot-dashboard
 set -euo pipefail
 BOT="$(cd "$(dirname "$0")" && pwd)"
 REPO="$(cd "$BOT/.." && pwd)"
@@ -44,6 +45,21 @@ RandomizedDelaySec=120
 WantedBy=timers.target
 UNIT
 
+# Catch-up: runs the same service again later in the day. The bot carries on only when the
+# morning run could not finish (site unreachable, house not pushed yet); otherwise it stays quiet.
+cat > "$UNITS/casa-bot-catchup.timer" <<UNIT
+[Unit]
+Description=Casa Bot: catch-up runs in case the morning run could not post
+
+[Timer]
+OnCalendar=*-*-* 12:05:00 Europe/Kyiv
+OnCalendar=*-*-* 15:05:00 Europe/Kyiv
+Unit=casa-bot.service
+
+[Install]
+WantedBy=timers.target
+UNIT
+
 cat > "$UNITS/casa-bot-dashboard.service" <<UNIT
 [Unit]
 Description=Casa Bot stats page
@@ -60,10 +76,10 @@ WantedBy=default.target
 UNIT
 
 systemctl --user daemon-reload
-systemctl --user enable --now casa-bot.timer casa-bot-dashboard.service
+systemctl --user enable --now casa-bot.timer casa-bot-catchup.timer casa-bot-dashboard.service
 echo
 echo "Installed. Next post:"
-systemctl --user list-timers casa-bot.timer --no-pager | head -3
+systemctl --user list-timers "casa-bot*" --no-pager | head -4
 IP="$(hostname -I | awk '{print $1}')"
 echo
 echo "Stats page: http://$IP:8790/"
