@@ -1,0 +1,29 @@
+{
+  "coordinates": [40.0283865, 15.2909244],
+  "mapZoom": 12,
+  "soldPrice": 500000,
+  "propertyUrl": "https://www.idealista.it/en/immobile/29100062/",
+  "prop_pictures": {
+    "1": 1,
+    "2": 11,
+    "3": 13,
+    "4": 24,
+    "5": 8,
+    "6": 16
+  },
+  "titleIcon": "italy_icon.png",
+  "titleIconUrl": "https://youtu.be/zWaymcVmJ-A",
+  "shareFlag": "🇮🇹",
+  "facts": [
+    { "en": "Located in Centola", "it": "Si trova a Centola", "es": "Se encuentra en Centola" },
+    { "en": "Private Garden", "it": "Giardino privato", "es": "Jardín privado" },
+    { "en": "300 m² of living space", "it": "300 m² commerciali", "es": "300 m² construidos" },
+    { "en": "Built in 1980", "it": "Costruito nel 1980", "es": "Construido en 1980" },
+    { "en": "4 floors", "it": "4 piani", "es": "4 plantas" },
+    { "en": "1h 55m to Potenza by Car", "it": "A 1 h 55 min da Potenza in auto", "es": "A 1 h 55 min de Potenza en coche" }
+  ],
+  "priceVerdict": true,
+  "tassos": [
+    4
+  ]
+}

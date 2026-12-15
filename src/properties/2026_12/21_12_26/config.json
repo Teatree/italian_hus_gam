@@ -1,0 +1,29 @@
+{
+  "coordinates": [41.0931314, 14.8051002],
+  "mapZoom": 12,
+  "soldPrice": 98000,
+  "propertyUrl": "https://www.idealista.it/en/immobile/37813806/",
+  "prop_pictures": {
+    "1": 1,
+    "2": 24,
+    "3": 26,
+    "4": 14,
+    "5": 19,
+    "6": 6
+  },
+  "titleIcon": "italy_icon.png",
+  "titleIconUrl": "https://youtu.be/zWaymcVmJ-A",
+  "shareFlag": "🇮🇹",
+  "facts": [
+    { "en": "Located in Sant'Angelo a Cupolo", "it": "Si trova a Sant'Angelo a Cupolo", "es": "Se encuentra en Sant'Angelo a Cupolo" },
+    { "en": "Built in 2010", "it": "Costruito nel 2010", "es": "Construido en 2010" },
+    { "en": "210 m² of living space", "it": "210 m² commerciali", "es": "210 m² construidos" },
+    { "en": "10 rooms 2 baths", "it": "10 locali, 2 bagni", "es": "10 habitaciones, 2 baños" },
+    { "en": "Private Garden", "it": "Giardino privato", "es": "Jardín privado" },
+    { "en": "Land plot of 300 m²", "it": "Terreno di 300 m²", "es": "Parcela de 300 m²" }
+  ],
+  "priceVerdict": true,
+  "tassos": [
+    2
+  ]
+}

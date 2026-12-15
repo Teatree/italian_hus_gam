@@ -1,0 +1,47 @@
+{
+  "source": "idealista",
+  "listingId": "29100062",
+  "listingUrl": "https://www.idealista.it/en/immobile/29100062/",
+  "advertiser": "MONDELLI & Co DI MONDELLI COSTABILE SAS",
+  "advertiserType": "professional",
+  "listingOnline": true,
+  "checked": "2026-12-15",
+  "photos": {
+    "1": {
+      "foto": 1,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/e7/6b/27/717132192.jpg"
+    },
+    "2": {
+      "foto": 11,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/7d/df/95/587818490.jpg",
+      "tassos": {
+        "added": "2026-12-04",
+        "codex": "codex-cli 0.148.0"
+      }
+    },
+    "3": {
+      "foto": 13,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/5f/4b/5f/587818524.jpg",
+      "tassos": {
+        "added": "2026-12-04",
+        "codex": "codex-cli 0.148.0"
+      }
+    },
+    "4": {
+      "foto": 24,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/d0/2d/1e/587818532.jpg",
+      "tassos": {
+        "added": "2026-12-15",
+        "codex": "codex-cli 0.148.0"
+      }
+    },
+    "5": {
+      "foto": 8,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/d6/35/10/587818535.jpg"
+    },
+    "6": {
+      "foto": 16,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/2a/ae/cf/587818526.jpg"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "coordinates": [40.847835, 14.2497845],
+  "mapZoom": 12,
+  "soldPrice": 1090000,
+  "propertyUrl": "https://www.idealista.it/en/immobile/21491304/",
+  "prop_pictures": {
+    "1": 12,
+    "2": 13,
+    "3": 16,
+    "4": 17,
+    "5": 26,
+    "6": 40
+  },
+  "titleIcon": "italy_icon.png",
+  "titleIconUrl": "https://youtu.be/zWaymcVmJ-A",
+  "shareFlag": "🇮🇹",
+  "facts": [
+    { "en": "It's an apartment", "it": "È un appartamento", "es": "Es un apartamento" },
+    { "en": "320 m² of living space", "it": "320 m² commerciali", "es": "320 m² construidos" },
+    { "en": "7 rooms 4 baths", "it": "7 locali, 4 bagni", "es": "7 habitaciones, 4 baños" },
+    { "en": "Built in 1900", "it": "Costruito nel 1900", "es": "Construido en 1900" },
+    { "en": "Located in Santa Chiara, Naples", "it": "Si trova a Santa Chiara, Napoli", "es": "Se encuentra en Santa Chiara, Nápoles" },
+    { "en": "Looks fancy", "it": "Sembra elegante", "es": "Parece elegante" }
+  ],
+  "priceVerdict": true,
+  "tassos": [
+    3
+  ]
+}

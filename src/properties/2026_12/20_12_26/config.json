@@ -1,0 +1,29 @@
+{
+  "coordinates": [40.2144223, 15.257019],
+  "mapZoom": 12,
+  "soldPrice": 450000,
+  "propertyUrl": "https://www.idealista.it/en/immobile/18097099/",
+  "prop_pictures": {
+    "1": 2,
+    "2": 6,
+    "3": 10,
+    "4": 13,
+    "5": 17,
+    "6": 30
+  },
+  "titleIcon": "italy_icon.png",
+  "titleIconUrl": "https://youtu.be/zWaymcVmJ-A",
+  "shareFlag": "🇮🇹",
+  "facts": [
+    { "en": "Located in Vallo della Lucania", "it": "Si trova a Vallo della Lucania", "es": "Se encuentra en Vallo della Lucania" },
+    { "en": "1h 45m to Salerno by Car", "it": "A 1 h 45 min da Salerno in auto", "es": "A 1 h 45 min de Salerno en coche" },
+    { "en": "300 m² of living space", "it": "300 m² commerciali", "es": "300 m² construidos" },
+    { "en": "Land plot of 2,000 m²", "it": "Terreno di 2.000 m²", "es": "Parcela de 2.000 m²" },
+    { "en": "Private Garden", "it": "Giardino privato", "es": "Jardín privado" },
+    { "en": "Built in 2015", "it": "Costruito nel 2015", "es": "Construido en 2015" }
+  ],
+  "priceVerdict": true,
+  "tassos": [
+    2
+  ]
+}

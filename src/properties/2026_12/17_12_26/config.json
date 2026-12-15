@@ -1,0 +1,29 @@
+{
+  "coordinates": [40.2253362, 15.0255644],
+  "mapZoom": 12,
+  "soldPrice": 650000,
+  "propertyUrl": "https://www.idealista.it/en/immobile/36629760/",
+  "prop_pictures": {
+    "1": 4,
+    "2": 6,
+    "3": 10,
+    "4": 13,
+    "5": 17,
+    "6": 24
+  },
+  "titleIcon": "italy_icon.png",
+  "titleIconUrl": "https://youtu.be/zWaymcVmJ-A",
+  "shareFlag": "🇮🇹",
+  "facts": [
+    { "en": "Located in Serramezzana", "it": "Si trova a Serramezzana", "es": "Se encuentra en Serramezzana" },
+    { "en": "10 rooms 4 baths", "it": "10 locali, 4 bagni", "es": "10 habitaciones, 4 baños" },
+    { "en": "1h 45m to Salerno by Car", "it": "A 1 h 45 min da Salerno in auto", "es": "A 1 h 45 min de Salerno en coche" },
+    { "en": "264 m² of living space", "it": "264 m² commerciali", "es": "264 m² construidos" },
+    { "en": "There are 3 bathrooms and they all feature their own tile colour theme.", "it": "Ci sono 3 bagni, ognuno con il suo tema di piastrelle.", "es": "Hay 3 baños, cada uno con su propio tema de azulejos." },
+    { "en": "It's sitting in the middle of nowhere", "it": "Si trova in mezzo al nulla", "es": "Está en medio de la nada" }
+  ],
+  "priceVerdict": true,
+  "tassos": [
+    3
+  ]
+}
