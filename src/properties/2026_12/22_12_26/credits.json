@@ -1,0 +1,43 @@
+{
+  "source": "idealista",
+  "listingId": "36629760",
+  "listingUrl": "https://www.idealista.it/en/immobile/36629760/",
+  "advertiser": "Valentina Tripodi",
+  "advertiserType": "professional",
+  "listingOnline": true,
+  "checked": "2026-12-15",
+  "photos": {
+    "1": {
+      "foto": 4,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/8b/95/d4/839052255.jpg"
+    },
+    "2": {
+      "foto": 6,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/c5/40/0f/839052249.jpg",
+      "tassos": {
+        "added": "2026-12-04",
+        "codex": "codex-cli 0.148.0"
+      }
+    },
+    "3": {
+      "foto": 10,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/a4/49/f6/839052257.jpg",
+      "tassos": {
+        "added": "2026-12-15",
+        "codex": "codex-cli 0.148.0"
+      }
+    },
+    "4": {
+      "foto": 13,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/e8/bb/67/839052260.jpg"
+    },
+    "5": {
+      "foto": 17,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/c5/46/7c/839052266.jpg"
+    },
+    "6": {
+      "foto": 24,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/9f/1a/13/839052303.jpg"
+    }
+  }
+}

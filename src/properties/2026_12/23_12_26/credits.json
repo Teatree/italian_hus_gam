@@ -1,0 +1,43 @@
+{
+  "source": "idealista",
+  "listingId": "21491304",
+  "listingUrl": "https://www.idealista.it/en/immobile/21491304/",
+  "advertiser": "Marinelli Balzerano",
+  "advertiserType": "professional",
+  "listingOnline": true,
+  "checked": "2026-12-15",
+  "photos": {
+    "1": {
+      "foto": 12,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/cc/6f/bc/303143413.jpg"
+    },
+    "2": {
+      "foto": 13,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/d7/ee/35/303143428.jpg",
+      "tassos": {
+        "added": "2026-12-04",
+        "codex": "codex-cli 0.148.0"
+      }
+    },
+    "3": {
+      "foto": 16,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/a2/be/a6/303142825.jpg",
+      "tassos": {
+        "added": "2026-12-15",
+        "codex": "codex-cli 0.148.0"
+      }
+    },
+    "4": {
+      "foto": 17,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/9e/71/6c/303143410.jpg"
+    },
+    "5": {
+      "foto": 26,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/11/02/b4/303142823.jpg"
+    },
+    "6": {
+      "foto": 40,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/57/a8/7f/303143455.jpg"
+    }
+  }
+}
