@@ -46,7 +46,9 @@ import { chromium } from 'playwright-core';
 - **`launchPersistentContext(PROFILE_DIR, …)`** — a persistent on-disk profile (gitignored,
   e.g. `scripts/.pw-chrome-profile`). The clearance cookie set after solving a challenge
   survives between runs, so the human usually solves the puzzle **once, ever**, not once per
-  run.
+  run. **If the site uses Cloudflare Turnstile, don't launch through Playwright at all**: start
+  Chrome yourself and connect over CDP (see "Cloudflare Turnstile" in section 3). idealista has
+  needed this since December 2026.
 - **`sharp`** — only in the photo script, for resize/crop of downloaded images. Orthogonal to
   the automation; swap for whatever post-processing your assets need.
 
@@ -133,6 +135,31 @@ await page.goto(targetUrl, { waitUntil: 'domcontentloaded', timeout: 60_000 });
 
 `--headless` exists for when you're confident the cookie is already warm (e.g. re-runs), but
 the first time on a new machine you want headful.
+
+### Cloudflare Turnstile ("Verify you are human"): let go of the browser while it runs
+
+In December 2026 idealista put Cloudflare's managed challenge in front of DataDome. Turnstile
+**never passes while Playwright controls the browser**, whether Playwright launched Chrome
+or attached to it over CDP. The box ticks, the check reloads, and it goes round for good (the
+likely tell is the `Runtime.enable` that Playwright sends to every frame). The automation
+switches above don't help. What works (tested on Chrome 159):
+
+1. **Start the real Chrome yourself.** `spawn(chrome.exe, ['--remote-debugging-port=<free port>',
+   '--user-data-dir=<profile>', '--no-first-run', 'about:blank'])`. Don't use `launchPersistentContext`.
+   A custom `--user-data-dir` is required: Chrome ignores the port on its default profile.
+2. **Connect with `chromium.connectOverCDP('http://127.0.0.1:<port>')`** and work as usual.
+3. **When the challenge page shows, disconnect** with `browser.close()`. On a CDP connection that
+   only disconnects; Chrome and the tab stay. Poll `http://127.0.0.1:<port>/json/list` for the
+   tab's title until it is no longer "Just a moment...". That check sends no CDP commands to the
+   page. With nothing attached, the challenge passed **by itself in about 10 s** from a profile
+   with no Cloudflare cookies. A person can tick the box if one is shown.
+4. **Reconnect** and carry on. The `cf_clearance` cookie is in the profile now, so later pages,
+   even with Playwright attached, load without a challenge.
+
+Hand the scripts a stand-in `page` (a `Proxy`) that always forwards to the current
+connection's page and replays their `page.on(...)` listeners after a reconnect. Then none of
+the scraping code needs to know about any of this. The implementation is `launchBrowser` and
+`isBlocked` in `scripts/idealista.mjs`.
 
 ---
 

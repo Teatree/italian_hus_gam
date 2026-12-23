@@ -20,15 +20,15 @@
 // Chrome via playwright-core to read each foto page's og:image tag — that tag is the
 // ground-truth URL for that exact photo. The image CDN itself is not protected, so the
 // bytes are pulled with a normal fetch. Chrome opens visibly (headful) by default so you
-// can solve a captcha if idealista ever throws one; pass --headless to hide it.
+// can solve a bot check if idealista shows one; pass --headless to hide it. Chrome is started
+// by scripts/idealista.mjs (launchBrowser), which is what lets Cloudflare's check pass.
 
-import { readFile, readdir, unlink, mkdir } from 'node:fs/promises';
+import { readFile, readdir, unlink } from 'node:fs/promises';
 import { join, dirname, resolve, basename, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { chromium } from 'playwright-core';
 import sharp from 'sharp';
 import { findDuplicateUrl } from './duplicate-url-check.mjs';
-import { readListing } from './idealista.mjs';
+import { CHECK_PROMPT, isBlocked as isBotCheck, launchBrowser, readListing } from './idealista.mjs';
 import { updateCredits } from './credits.mjs';
 
 // Required output size (px). idealista's largest native variant is ~1500x1125 (4:3); the
@@ -40,8 +40,6 @@ const OUT_HEIGHT = 1023;
 const MAX_TOKEN = 'WEB_DETAIL';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-// Persistent Chrome profile so DataDome cookies survive between runs (fewer challenges).
-const PROFILE_DIR = join(ROOT, 'scripts', '.pw-chrome-profile');
 
 const args = process.argv.slice(2);
 const headless = args.includes('--headless');
@@ -112,29 +110,9 @@ async function main() {
       `  output: ${OUT_WIDTH}x${OUT_HEIGHT} png  ·  browser: ${headless ? 'headless' : 'visible'}\n`,
   );
 
-  await mkdir(PROFILE_DIR, { recursive: true });
-  const ctx = await chromium.launchPersistentContext(PROFILE_DIR, {
-    headless,
-    channel: 'chrome', // use the installed Chrome — no separate browser download
-    viewport: { width: 1400, height: 1000 },
-    // Strip the "this browser is automated" signals that trip idealista's DataDome guard.
-    ignoreDefaultArgs: ['--enable-automation'],
-    args: ['--disable-blink-features=AutomationControlled'],
-  });
-  // Belt-and-braces: hide navigator.webdriver before any page script runs.
-  await ctx.addInitScript(() => {
-    Object.defineProperty(navigator, 'webdriver', { get: () => undefined });
-  });
-  const page = ctx.pages()[0] ?? (await ctx.newPage());
+  const { ctx, page } = await launchBrowser({ headless });
+  const isBlocked = () => isBotCheck(page);
 
-  // Is the current page idealista's DataDome verification (the slider puzzle), not real content?
-  const isBlocked = () =>
-    page.evaluate(() =>
-      !!document.querySelector('iframe[src*="captcha"], iframe[src*="geo.captcha-delivery"]') ||
-      /scorrere verso destra|slide right|protect your access|proteggere il tuo accesso|verifica/i.test(
-        document.body?.innerText || '',
-      ),
-    );
   // og:image is server-rendered into <head> and points at this exact foto.
   const readOg = () =>
     page.evaluate(() => document.querySelector('meta[property="og:image"]')?.content ?? null);
@@ -143,17 +121,14 @@ async function main() {
   const humanPause = () => page.waitForTimeout(1800 + Math.floor(Math.random() * 2200));
 
   // Wait until the current page is past any DataDome check; returns the foto's og:image (or null).
-  // If the slider is shown it prompts once and waits (up to ~3 min) for the human to solve it.
+  // If a bot check is shown it prompts once and waits (up to ~3 min) for the human to solve it.
   async function waitForFoto() {
     let prompted = false;
     for (let i = 0; i < 180; i++) {
       const og = await readOg().catch(() => null);
       if (og && /image\.master/.test(og)) return og;
       if (!prompted && (await isBlocked().catch(() => false))) {
-        console.log(
-          '    ⚠  idealista is showing its slider verification.\n' +
-            '       → Solve it in the Chrome window; downloading will continue automatically.',
-        );
+        console.log(CHECK_PROMPT);
         prompted = true;
       }
       await page.waitForTimeout(1000);
@@ -166,11 +141,11 @@ async function main() {
   const credit = { photos: {} };
   try {
     // Warm-up: load the listing once so any verification is solved up front (one slider for the
-    // whole run), and the DataDome clearance cookie is set in the profile before we fan out.
-    console.log('  opening listing (solve the slider once if it appears)...');
+    // whole run), and the clearance cookies are set in the profile before we fan out.
+    console.log('  opening listing (solve the bot check once if it appears)...');
     await page.goto(propertyUrl, { waitUntil: 'domcontentloaded', timeout: 60_000 });
     for (let i = 0; i < 180 && (await isBlocked().catch(() => false)); i++) {
-      if (i === 0) console.log('    ⚠  solve the slider verification in the Chrome window to begin...');
+      if (i === 0) console.log(CHECK_PROMPT);
       await page.waitForTimeout(1000);
     }
     const listing = await readListing(page).catch(() => null);

@@ -9,8 +9,9 @@
 //   node scripts/autofill-config.mjs src/properties/2026_06/24_06_26 --headless
 //
 // Each property folder has an autofill.bat that calls this with its own path, so the usual way
-// is to double-click that .bat. Like the photo fetcher, idealista's DataDome may show a one-time
-// slider in the (visible) Chrome window — solve it once at the start and it carries on.
+// is to double-click that .bat. Like the photo fetcher, idealista may show a bot check (DataDome's
+// slider or Cloudflare's "Verify you are human" box) in the visible Chrome window: solve it once
+// at the start and it carries on. Chrome is started by scripts/idealista.mjs (see launchBrowser).
 //
 // Facts follow the patterns used across the existing configs:
 //   Located in <area>           ·  <N> m² of living space  ·  <rooms> rooms <baths> baths
@@ -25,13 +26,12 @@
 // priority facts (living space, built-in year, drive time) whenever available plus a random
 // draw of the rest, shuffled. Losers of the draw are logged so you can swap them in by hand.
 
-import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import { join, dirname, resolve, basename, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { chromium } from 'playwright-core';
 import { findDuplicateUrl } from './duplicate-url-check.mjs';
 import { driveTimeToNearestCity, formatDriveTime } from './drive-time.mjs';
-import { listingUrlIn, openListing, readListing } from './idealista.mjs';
+import { launchBrowser, listingUrlIn, openListing, readListing } from './idealista.mjs';
 import { parseListingWords, siteWords } from './listing-words.mjs';
 import { OLLAMA_URL, TARGETS, TRANSLATE_MODEL, serializeConfig, translateFacts } from './translate.mjs';
 import { printAiServerHelp } from './ai-server-help.mjs';
@@ -50,7 +50,6 @@ const PLACEHOLDER = '<INSERT HINT HERE>';
 const IN_CITY_MINUTES = 20;
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const PROFILE_DIR = join(ROOT, 'scripts', '.pw-chrome-profile');
 
 const args = process.argv.slice(2);
 const headless = args.includes('--headless');
@@ -140,16 +139,7 @@ async function main() {
 
   console.log(`${slug}: reading ${cfg.propertyUrl}  (browser: ${headless ? 'headless' : 'visible'})\n`);
 
-  await mkdir(PROFILE_DIR, { recursive: true });
-  const ctx = await chromium.launchPersistentContext(PROFILE_DIR, {
-    headless,
-    channel: 'chrome',
-    viewport: { width: 1400, height: 1000 },
-    ignoreDefaultArgs: ['--enable-automation'],
-    args: ['--disable-blink-features=AutomationControlled'],
-  });
-  await ctx.addInitScript(() => Object.defineProperty(navigator, 'webdriver', { get: () => undefined }));
-  const page = ctx.pages()[0] ?? (await ctx.newPage());
+  const { ctx, page } = await launchBrowser({ headless });
 
   // The map is a Google static map fetched on scroll; its center=lat,lng is the property.
   let coords = null;
@@ -163,20 +153,13 @@ async function main() {
   let listingEn = null; // the English page as readListing() sees it (advertiser)
   const siteText = {}; // lang -> idealista's own words for that listing
   try {
-    await page.goto(cfg.propertyUrl, { waitUntil: 'domcontentloaded', timeout: 60_000 });
-
-    // Wait for real content; if the slider shows, prompt once and wait for the human.
-    let prompted = false;
-    for (let i = 0; i < 180; i++) {
-      if (await page.evaluate(() => !!document.querySelector('h1'))) break;
-      const blocked = await page
-        .evaluate(() => !!document.querySelector('iframe[src*="captcha"], iframe[src*="geo.captcha-delivery"]'))
-        .catch(() => false);
-      if (blocked && !prompted) {
-        console.log('  ⚠  Solve the slider verification in the Chrome window to begin...');
-        prompted = true;
-      }
-      await page.waitForTimeout(1000);
+    // Wait for real content; if a bot check shows (DataDome's slider or Cloudflare's "Verify you
+    // are human" box), say so once and wait for the human.
+    if (!(await openListing(page, cfg.propertyUrl))) {
+      throw new Error(
+        `Could not open the listing at ${cfg.propertyUrl}: the bot check was not passed within 3 minutes, or the listing is gone. ` +
+          'Open the link in your own browser to see which, then run again.',
+      );
     }
 
     // Scroll through to trigger the lazy map (sets `coords` via the request listener).
