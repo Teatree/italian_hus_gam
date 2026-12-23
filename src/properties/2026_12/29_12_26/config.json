@@ -1,0 +1,29 @@
+{
+  "coordinates": [45.6512011, 11.7858425],
+  "mapZoom": 12,
+  "soldPrice": 870000,
+  "propertyUrl": "https://www.idealista.it/en/immobile/36901020/",
+  "prop_pictures": {
+    "1": 2,
+    "2": 10,
+    "3": 12,
+    "4": 13,
+    "5": 21,
+    "6": 22
+  },
+  "titleIcon": "italy_icon.png",
+  "titleIconUrl": "https://youtu.be/zWaymcVmJ-A",
+  "shareFlag": "🇮🇹",
+  "facts": [
+    { "en": "Located in Cittadella", "it": "Si trova a Cittadella", "es": "Se encuentra en Cittadella" },
+    { "en": "16 rooms 5 baths", "it": "16 locali, 5 bagni", "es": "16 habitaciones, 5 baños" },
+    { "en": "30m to Vicenza by Car", "it": "A 30 min da Vicenza in auto", "es": "A 30 min de Vicenza en coche" },
+    { "en": "550 m² of living space", "it": "550 m² commerciali", "es": "550 m² construidos" },
+    { "en": "Built in 1975", "it": "Costruito nel 1975", "es": "Construido en 1975" },
+    { "en": "Private Garden", "it": "Giardino privato", "es": "Jardín privado" }
+  ],
+  "priceVerdict": true,
+  "tassos": [
+    2
+  ]
+}

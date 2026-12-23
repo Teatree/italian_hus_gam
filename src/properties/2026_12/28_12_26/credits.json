@@ -1,0 +1,43 @@
+{
+  "source": "idealista",
+  "listingId": "35345301",
+  "listingUrl": "https://www.idealista.it/en/immobile/35345301/",
+  "advertiser": "Stile Libero Immobiliare di Zerbinati Cristian",
+  "advertiserType": "professional",
+  "listingOnline": true,
+  "checked": "2026-12-23",
+  "photos": {
+    "1": {
+      "foto": 2,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/dd/5e/a9/788318084.jpg"
+    },
+    "2": {
+      "foto": 7,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/cd/47/ca/788318086.jpg",
+      "tassos": {
+        "added": "2026-12-15",
+        "codex": "codex-cli 0.148.0"
+      }
+    },
+    "3": {
+      "foto": 9,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/d0/c3/72/788318028.jpg",
+      "tassos": {
+        "added": "2026-12-23",
+        "codex": "codex-cli 0.148.0"
+      }
+    },
+    "4": {
+      "foto": 10,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/fe/af/0f/788318097.jpg"
+    },
+    "5": {
+      "foto": 15,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/1a/fa/02/788318090.jpg"
+    },
+    "6": {
+      "foto": 32,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/e9/e8/a9/788318137.jpg"
+    }
+  }
+}

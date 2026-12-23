@@ -1,0 +1,43 @@
+{
+  "source": "idealista",
+  "listingId": "36901020",
+  "listingUrl": "https://www.idealista.it/en/immobile/36901020/",
+  "advertiser": "L'arte di Abitare .- Filiale di Cittadella",
+  "advertiserType": "professional",
+  "listingOnline": true,
+  "checked": "2026-12-23",
+  "photos": {
+    "1": {
+      "foto": 2,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/68/da/41/843527938.jpg"
+    },
+    "2": {
+      "foto": 10,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/9a/15/2b/843527949.jpg",
+      "tassos": {
+        "added": "2026-12-23",
+        "codex": "codex-cli 0.148.0"
+      }
+    },
+    "3": {
+      "foto": 12,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/b7/ea/c6/843528013.jpg",
+      "tassos": {
+        "added": "2026-12-04",
+        "codex": "codex-cli 0.148.0"
+      }
+    },
+    "4": {
+      "foto": 13,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/56/22/75/843527910.jpg"
+    },
+    "5": {
+      "foto": 21,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/59/4c/d4/843528020.jpg"
+    },
+    "6": {
+      "foto": 22,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/b0/52/58/843528021.jpg"
+    }
+  }
+}

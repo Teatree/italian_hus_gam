@@ -1,0 +1,30 @@
+{
+  "coordinates": [44.9350481, 11.665738],
+  "mapZoom": 12,
+  "soldPrice": 75000,
+  "propertyUrl": "https://www.idealista.it/en/immobile/35345301/",
+  "prop_pictures": {
+    "1": 2,
+    "2": 7,
+    "3": 9,
+    "4": 10,
+    "5": 15,
+    "6": 32
+  },
+  "titleIcon": "italy_icon.png",
+  "titleIconUrl": "https://youtu.be/zWaymcVmJ-A",
+  "shareFlag": "🇮🇹",
+  "facts": [
+    { "en": "Located in Canaro", "it": "Si trova a Canaro", "es": "Se encuentra en Canaro" },
+    { "en": "25m to Ferrara by Car", "it": "A 25 min da Ferrara in auto", "es": "A 25 min de Ferrara en coche" },
+    { "en": "Built in 1960", "it": "Costruito nel 1960", "es": "Construido en 1960" },
+    { "en": "2 floors", "it": "2 piani", "es": "2 plantas" },
+    { "en": "Land plot of 350 m²", "it": "Terreno di 350 m²", "es": "Parcela de 350 m²" },
+    { "en": "130 m² of living space", "it": "130 m² commerciali", "es": "130 m² construidos" }
+  ],
+  "priceVerdict": true,
+  "tassos": [
+    2,
+    3
+  ]
+}

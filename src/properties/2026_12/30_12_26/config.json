@@ -1,0 +1,30 @@
+{
+  "coordinates": [45.2294055, 11.8740576],
+  "mapZoom": 12,
+  "soldPrice": 250000,
+  "propertyUrl": "https://www.idealista.it/en/immobile/37861504/",
+  "prop_pictures": {
+    "1": 1,
+    "2": 15,
+    "3": 17,
+    "4": 22,
+    "5": 27,
+    "6": 29
+  },
+  "titleIcon": "italy_icon.png",
+  "titleIconUrl": "https://youtu.be/zWaymcVmJ-A",
+  "shareFlag": "🇮🇹",
+  "facts": [
+    { "en": "Located in Conselve", "it": "Si trova a Conselve", "es": "Se encuentra en Conselve" },
+    { "en": "249 m² of living space", "it": "249 m² commerciali", "es": "249 m² construidos" },
+    { "en": "30m to Padua by Car", "it": "A 30 min da Padova in auto", "es": "A 30 min de Padua en coche" },
+    { "en": "Built in 1950", "it": "Costruito nel 1950", "es": "Construido en 1950" },
+    { "en": "9 rooms 2 baths", "it": "9 locali, 2 bagni", "es": "9 habitaciones, 2 baños" },
+    { "en": "Look old as hell", "it": "Vecchia da morire", "es": "Pare vieja del demonio" }
+  ],
+  "priceVerdict": true,
+  "tassos": [
+    2,
+    3
+  ]
+}
