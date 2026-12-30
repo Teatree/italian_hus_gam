@@ -1,0 +1,26 @@
+{
+  "coordinates": [45.6036985, 12.16736],
+  "mapZoom": 12,
+  "soldPrice": 485000,
+  "propertyUrl": "https://www.idealista.it/en/immobile/27864154/",
+  "prop_pictures": {
+    "1": 1,
+    "2": 5,
+    "3": 8,
+    "4": 12,
+    "5": 13,
+    "6": 17
+  },
+  "titleIcon": "italy_icon.png",
+  "titleIconUrl": "https://youtu.be/zWaymcVmJ-A",
+  "shareFlag": "🇮🇹",
+  "facts": [
+    { "en": "Located in Zero Branco", "it": "Si trova a Zero Branco", "es": "Se encuentra en Zero Branco" },
+    { "en": "Built in 2003", "it": "Costruito nel 2003", "es": "Construido en 2003" },
+    { "en": "35m to Venice by Car", "it": "A 35 min da Venezia in auto", "es": "A 35 min de Venecia en coche" },
+    { "en": "233 m² of living space", "it": "233 m² commerciali", "es": "233 m² construidos" },
+    { "en": "2 floors", "it": "2 piani", "es": "2 plantas" },
+    { "en": "Swimming Pool", "it": "Piscina", "es": "Piscina" }
+  ],
+  "priceVerdict": true
+}

@@ -1,0 +1,26 @@
+{
+  "coordinates": [41.6409037, 15.8715332],
+  "mapZoom": 12,
+  "soldPrice": 219000,
+  "propertyUrl": "https://www.idealista.it/en/immobile/35344696/",
+  "prop_pictures": {
+    "1": 1,
+    "2": 4,
+    "3": 6,
+    "4": 10,
+    "5": 13,
+    "6": 8
+  },
+  "titleIcon": "italy_icon.png",
+  "titleIconUrl": "https://youtu.be/zWaymcVmJ-A",
+  "shareFlag": "🇮🇹",
+  "facts": [
+    { "en": "Located in Monticchio - Scaloria - Villaggio Artigianale, Manfredonia", "it": "Si trova a Monticchio - Scaloria - Villaggio Artigianale, Manfredonia", "es": "Se encuentra en Monticchio - Scaloria - Villaggio Artigianale, Manfredonia" },
+    { "en": "40m to Foggia by Car", "it": "A 40 min da Foggia in auto", "es": "A 40 min de Foggia en coche" },
+    { "en": "272 m² of living space", "it": "272 m² commerciali", "es": "272 m² construidos" },
+    { "en": "Private Garden", "it": "Giardino privato", "es": "Jardín privado" },
+    { "en": "5 rooms 2 baths", "it": "5 locali, 2 bagni", "es": "5 habitaciones, 2 baños" },
+    { "en": "Land plot of 1,147 m²", "it": "Terreno di 1.147 m²", "es": "Parcela de 1.147 m²" }
+  ],
+  "priceVerdict": true
+}

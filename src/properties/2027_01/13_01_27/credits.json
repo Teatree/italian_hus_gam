@@ -1,0 +1,29 @@
+{
+  "source": "idealista",
+  "listingId": "34307230",
+  "listingUrl": "https://www.idealista.it/en/immobile/34307230/",
+  "advertiser": "Eurocasaimm Agenzie Immobiliari",
+  "advertiserType": "professional",
+  "listingOnline": true,
+  "checked": "2026-12-01",
+  "photos": {
+    "1": {
+      "foto": 1
+    },
+    "2": {
+      "foto": 9
+    },
+    "3": {
+      "foto": 19
+    },
+    "4": {
+      "foto": 13
+    },
+    "5": {
+      "foto": 23
+    },
+    "6": {
+      "foto": 26
+    }
+  }
+}

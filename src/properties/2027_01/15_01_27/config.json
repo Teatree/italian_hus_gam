@@ -1,0 +1,26 @@
+{
+  "coordinates": [43.8260855, 10.2926103],
+  "mapZoom": 12,
+  "soldPrice": 520000,
+  "propertyUrl": "https://www.idealista.it/en/immobile/34899701/",
+  "prop_pictures": {
+    "1": 8,
+    "2": 13,
+    "3": 16,
+    "4": 20,
+    "5": 22,
+    "6": 25
+  },
+  "titleIcon": "italy_icon.png",
+  "titleIconUrl": "https://youtu.be/zWaymcVmJ-A",
+  "shareFlag": "🇮🇹",
+  "facts": [
+    { "en": "Located in Torre del Lago, Viareggio", "it": "Si trova a Torre del Lago, Viareggio", "es": "Se encuentra en Torre del Lago, Viareggio" },
+    { "en": "Built in 1940", "it": "Costruito nel 1940", "es": "Construido en 1940" },
+    { "en": "25m to Pisa by Car", "it": "A 25 min da Pisa in auto", "es": "A 25 min de Pisa en coche" },
+    { "en": "Private Garden", "it": "Giardino privato", "es": "Jardín privado" },
+    { "en": "4 rooms 2 baths", "it": "4 locali, 2 bagni", "es": "4 habitaciones, 2 baños" },
+    { "en": "143 m² of living space", "it": "143 m² commerciali", "es": "143 m² construidos" }
+  ],
+  "priceVerdict": true
+}

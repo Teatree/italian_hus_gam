@@ -1,0 +1,30 @@
+{
+  "coordinates": [40.8437036, 14.2373783],
+  "mapZoom": 12,
+  "soldPrice": 3675000,
+  "propertyUrl": "https://www.idealista.it/en/immobile/37337958/",
+  "prop_pictures": {
+    "1": 1,
+    "2": 11,
+    "3": 6,
+    "4": 13,
+    "5": 17,
+    "6": 20
+  },
+  "titleIcon": "italy_icon.png",
+  "titleIconUrl": "https://youtu.be/zWaymcVmJ-A",
+  "shareFlag": "🇮🇹",
+  "facts": [
+    { "en": "Located in Vomero, Naples", "it": "Si trova a Vomero, Napoli", "es": "Se encuentra en Vomero, Nápoles" },
+    { "en": "8 rooms 4 baths", "it": "8 locali, 4 bagni", "es": "8 habitaciones, 4 baños" },
+    { "en": "Private Garden", "it": "Giardino privato", "es": "Jardín privado" },
+    { "en": "Built in 1900", "it": "Costruito nel 1900", "es": "Construido en 1900" },
+    { "en": "660 m² of living space", "it": "660 m² commerciali", "es": "660 m² construidos" },
+    { "en": "2 floors", "it": "2 piani", "es": "2 plantas" }
+  ],
+  "priceVerdict": true,
+  "tassos": [
+    2,
+    3
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "coordinates": [45.385337, 11.7035945],
+  "mapZoom": 12,
+  "soldPrice": 320000,
+  "propertyUrl": "https://www.idealista.it/en/immobile/37899189/",
+  "prop_pictures": {
+    "1": 1,
+    "2": 12,
+    "3": 14,
+    "4": 18,
+    "5": 16,
+    "6": 21
+  },
+  "titleIcon": "italy_icon.png",
+  "titleIconUrl": "https://youtu.be/zWaymcVmJ-A",
+  "shareFlag": "🇮🇹",
+  "facts": [
+    { "en": "Located in Cervarese Santa Croce", "it": "Si trova a Cervarese Santa Croce", "es": "Se encuentra en Cervarese Santa Croce" },
+    { "en": "Land plot of 3,500 m²", "it": "Terreno di 3.500 m²", "es": "Parcela de 3.500 m²" },
+    { "en": "Built in 1970", "it": "Costruito nel 1970", "es": "Construido en 1970" },
+    { "en": "316 m² of living space", "it": "316 m² commerciali", "es": "316 m² construidos" },
+    { "en": "Private Garden", "it": "Giardino privato", "es": "Jardín privado" },
+    { "en": "25m to Padua by Car", "it": "A 25 min da Padova in auto", "es": "A 25 min de Padua en coche" }
+  ],
+  "priceVerdict": true,
+  "tassos": [
+    2,
+    3
+  ]
+}

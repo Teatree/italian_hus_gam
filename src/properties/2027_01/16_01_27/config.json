@@ -1,0 +1,30 @@
+{
+  "coordinates": [45.4343498, 12.3211887],
+  "mapZoom": 12,
+  "soldPrice": 920000,
+  "propertyUrl": "https://www.idealista.it/en/immobile/37309659/",
+  "prop_pictures": {
+    "1": 1,
+    "2": 5,
+    "3": 10,
+    "4": 16,
+    "5": 20,
+    "6": 21
+  },
+  "titleIcon": "italy_icon.png",
+  "titleIconUrl": "https://youtu.be/zWaymcVmJ-A",
+  "shareFlag": "🇮🇹",
+  "facts": [
+    { "en": "Located in Dorsoduro, Venice", "it": "Si trova a Dorsoduro, Venezia", "es": "Se encuentra en Dorsoduro, Venecia" },
+    { "en": "140 m² of living space", "it": "140 m² commerciali", "es": "140 m² construidos" },
+    { "en": "8 rooms 2 baths", "it": "8 locali, 2 bagni", "es": "8 habitaciones, 2 baños" },
+    { "en": "Build in 1961", "it": "Costruita nel 1961", "es": "Construida en 1961" },
+    { "en": "There are some cool trees growing around the building", "it": "Ci sono degli alberi bellissimi intorno all'edificio", "es": "Hay unos árboles geniales alrededor del edificio" },
+    { "en": "Lots of white walls", "it": "Tante pareti bianche", "es": "Muchas paredes blancas" }
+  ],
+  "priceVerdict": true,
+  "tassos": [
+    2,
+    3
+  ]
+}

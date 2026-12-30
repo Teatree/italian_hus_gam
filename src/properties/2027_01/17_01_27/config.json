@@ -1,0 +1,26 @@
+{
+  "coordinates": [44.5531057, 8.4823238],
+  "mapZoom": 12,
+  "soldPrice": 115000,
+  "propertyUrl": "https://www.idealista.it/en/immobile/28544772/",
+  "prop_pictures": {
+    "1": 2,
+    "2": 8,
+    "3": 11,
+    "4": 14,
+    "5": 22,
+    "6": 23
+  },
+  "titleIcon": "italy_icon.png",
+  "titleIconUrl": "https://youtu.be/zWaymcVmJ-A",
+  "shareFlag": "🇮🇹",
+  "facts": [
+    { "en": "Located in Ponzone", "it": "Si trova a Ponzone", "es": "Se encuentra en Ponzone" },
+    { "en": "5 rooms 1 baths", "it": "5 locali, 1 bagno", "es": "5 habitaciones, 1 baño" },
+    { "en": "1 floors", "it": "1 piano", "es": "1 planta" },
+    { "en": "90 m² of living space", "it": "90 m² commerciali", "es": "90 m² construidos" },
+    { "en": "Land plot of 400 m²", "it": "Terreno di 400 m²", "es": "Parcela de 400 m²" },
+    { "en": "1h 10m to Genoa by Car", "it": "A 1 h 10 min da Genova in auto", "es": "A 1 h 10 min de Génova en coche" }
+  ],
+  "priceVerdict": true
+}

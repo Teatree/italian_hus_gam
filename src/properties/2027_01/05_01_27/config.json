@@ -1,0 +1,26 @@
+{
+  "coordinates": [43.5507823, 7.0057538],
+  "mapZoom": 12,
+  "soldPrice": 744000,
+  "propertyUrl": "https://www.idealista.it/en/immobile/35615449/",
+  "prop_pictures": {
+    "1": 2,
+    "2": 3,
+    "3": 7,
+    "4": 9,
+    "5": 6,
+    "6": 8
+  },
+  "titleIcon": "italy_icon.png",
+  "titleIconUrl": "https://youtu.be/zWaymcVmJ-A",
+  "shareFlag": "🇮🇹",
+  "facts": [
+    { "en": "Located in Cannes", "it": "Si trova a Cannes", "es": "Se encuentra en Cannes" },
+    { "en": "3 rooms 2 baths", "it": "3 locali, 2 bagni", "es": "3 habitaciones, 2 baños" },
+    { "en": "2h 50m to Genoa by Car", "it": "A 2 h 50 min da Genova in auto", "es": "A 2 h 50 min de Génova en coche" },
+    { "en": "103 m² of living space", "it": "103 m² commerciali", "es": "103 m² construidos" },
+    { "en": "Close to the sea, I guess", "it": "Vicino al mare, immagino", "es": "Cerca del mar, supongo" },
+    { "en": "Ran out of picks, sorry...", "it": "Mi sono finite le foto, scusa...", "es": "Se me acabaron las fotos, perdón..." }
+  ],
+  "priceVerdict": true
+}

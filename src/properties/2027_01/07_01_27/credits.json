@@ -1,0 +1,29 @@
+{
+  "source": "idealista",
+  "listingId": "33618284",
+  "listingUrl": "https://www.idealista.it/en/immobile/33618284/",
+  "advertiser": "Tempocasa Milazzo",
+  "advertiserType": "professional",
+  "listingOnline": true,
+  "checked": "2026-12-01",
+  "photos": {
+    "1": {
+      "foto": 1
+    },
+    "2": {
+      "foto": 2
+    },
+    "3": {
+      "foto": 4
+    },
+    "4": {
+      "foto": 12
+    },
+    "5": {
+      "foto": 15
+    },
+    "6": {
+      "foto": 18
+    }
+  }
+}

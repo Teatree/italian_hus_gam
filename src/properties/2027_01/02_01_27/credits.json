@@ -1,0 +1,43 @@
+{
+  "source": "idealista",
+  "listingId": "37904168",
+  "listingUrl": "https://www.idealista.it/en/immobile/37904168/",
+  "advertiser": "Gruppo Bortoletti Albignasego",
+  "advertiserType": "professional",
+  "listingOnline": true,
+  "checked": "2026-12-23",
+  "photos": {
+    "1": {
+      "foto": 1,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/a5/0c/57/871386729.jpg"
+    },
+    "2": {
+      "foto": 2,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/63/53/6f/871387140.jpg",
+      "tassos": {
+        "added": "2026-12-23",
+        "codex": "codex-cli 0.148.0"
+      }
+    },
+    "3": {
+      "foto": 8,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/20/37/df/871387305.jpg",
+      "tassos": {
+        "added": "2026-12-04",
+        "codex": "codex-cli 0.148.0"
+      }
+    },
+    "4": {
+      "foto": 12,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/f1/7e/86/871387314.jpg"
+    },
+    "5": {
+      "foto": 9,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/74/57/73/871387306.jpg"
+    },
+    "6": {
+      "foto": 14,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/58/81/bd/871387310.jpg"
+    }
+  }
+}

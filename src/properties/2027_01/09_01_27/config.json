@@ -1,0 +1,26 @@
+{
+  "coordinates": [44.3176564, 11.7363817],
+  "mapZoom": 12,
+  "soldPrice": 2870000,
+  "propertyUrl": "https://www.idealista.it/en/immobile/35853974/",
+  "prop_pictures": {
+    "1": 2,
+    "2": 4,
+    "3": 11,
+    "4": 14,
+    "5": 13,
+    "6": 26
+  },
+  "titleIcon": "italy_icon.png",
+  "titleIconUrl": "https://youtu.be/zWaymcVmJ-A",
+  "shareFlag": "🇮🇹",
+  "facts": [
+    { "en": "Located in Ponticelli - Tre Monti, Imola", "it": "Si trova a Ponticelli - Tre Monti, Imola", "es": "Se encuentra en Ponticelli - Tre Monti, Imola" },
+    { "en": "440 m² of living space", "it": "440 m² commerciali", "es": "440 m² construidos" },
+    { "en": "50m to Bologna by Car", "it": "A 50 min da Bologna in auto", "es": "A 50 min de Bologna en coche" },
+    { "en": "7 rooms 5 baths", "it": "7 locali, 5 bagni", "es": "7 habitaciones, 5 baños" },
+    { "en": "3 floors", "it": "3 piani", "es": "3 plantas" },
+    { "en": "Built in 2025", "it": "Costruito nel 2025", "es": "Construido en 2025" }
+  ],
+  "priceVerdict": true
+}

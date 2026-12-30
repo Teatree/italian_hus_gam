@@ -1,0 +1,26 @@
+{
+  "coordinates": [41.1234785, 9.017188],
+  "mapZoom": 12,
+  "soldPrice": 1080000,
+  "propertyUrl": "https://www.idealista.it/en/immobile/36447516/",
+  "prop_pictures": {
+    "1": 1,
+    "2": 17,
+    "3": 23,
+    "4": 39,
+    "5": 53,
+    "6": 81
+  },
+  "titleIcon": "italy_icon.png",
+  "titleIconUrl": "https://youtu.be/zWaymcVmJ-A",
+  "shareFlag": "🇮🇹",
+  "facts": [
+    { "en": "Located in Aglientu", "it": "Si trova ad Aglientu", "es": "Se encuentra en Aglientu" },
+    { "en": "5 rooms 3 baths", "it": "5 locali, 3 bagni", "es": "5 habitaciones, 3 baños" },
+    { "en": "Built in 1990", "it": "Costruito nel 1990", "es": "Construido en 1990" },
+    { "en": "204 m² of living space", "it": "204 m² commerciali", "es": "204 m² construidos" },
+    { "en": "1h 40m to Sassari by Car", "it": "A 1 h 40 min da Sassari in auto", "es": "A 1 h 40 min de Sassari en coche" },
+    { "en": "Private Garden", "it": "Giardino privato", "es": "Jardín privado" }
+  ],
+  "priceVerdict": true
+}

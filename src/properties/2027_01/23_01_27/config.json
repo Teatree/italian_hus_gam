@@ -1,0 +1,26 @@
+{
+  "coordinates": [45.6929408, 12.0893618],
+  "mapZoom": 12,
+  "soldPrice": 349000,
+  "propertyUrl": "https://www.idealista.it/en/immobile/34566099/",
+  "prop_pictures": {
+    "1": 1,
+    "2": 6,
+    "3": 8,
+    "4": 12,
+    "5": 25,
+    "6": 17
+  },
+  "titleIcon": "italy_icon.png",
+  "titleIconUrl": "https://youtu.be/zWaymcVmJ-A",
+  "shareFlag": "🇮🇹",
+  "facts": [
+    { "en": "Located in Istrana", "it": "Si trova a Istrana", "es": "Se encuentra en Istrana" },
+    { "en": "7 rooms 3 baths", "it": "7 locali, 3 bagni", "es": "7 habitaciones, 3 baños" },
+    { "en": "Built in 1980", "it": "Costruito nel 1980", "es": "Construido en 1980" },
+    { "en": "Private Garden", "it": "Giardino privato", "es": "Jardín privado" },
+    { "en": "20m to Treviso by Car", "it": "A 20 min da Treviso in auto", "es": "A 20 min de Treviso en coche" },
+    { "en": "250 m² of living space", "it": "250 m² commerciali", "es": "250 m² construidos" }
+  ],
+  "priceVerdict": true
+}

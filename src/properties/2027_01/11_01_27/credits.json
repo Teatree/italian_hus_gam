@@ -1,0 +1,43 @@
+{
+  "source": "idealista",
+  "listingId": "37899189",
+  "listingUrl": "https://www.idealista.it/en/immobile/37899189/",
+  "advertiser": "MARISTELLA BORTOLAZZI",
+  "advertiserType": "professional",
+  "listingOnline": true,
+  "checked": "2026-12-23",
+  "photos": {
+    "1": {
+      "foto": 1,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/37/43/25/871260987.jpg"
+    },
+    "2": {
+      "foto": 12,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/3d/c6/99/871261004.jpg",
+      "tassos": {
+        "added": "2026-12-23",
+        "codex": "codex-cli 0.148.0"
+      }
+    },
+    "3": {
+      "foto": 14,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/45/d2/11/871260962.jpg",
+      "tassos": {
+        "added": "2026-12-04",
+        "codex": "codex-cli 0.148.0"
+      }
+    },
+    "4": {
+      "foto": 18,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/32/c5/4f/871260958.jpg"
+    },
+    "5": {
+      "foto": 16,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/4c/f6/59/871260957.jpg"
+    },
+    "6": {
+      "foto": 21,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/f4/57/41/871260942.jpg"
+    }
+  }
+}

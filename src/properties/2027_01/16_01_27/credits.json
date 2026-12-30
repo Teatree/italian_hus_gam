@@ -1,0 +1,43 @@
+{
+  "source": "idealista",
+  "listingId": "37309659",
+  "listingUrl": "https://www.idealista.it/en/immobile/37309659/",
+  "advertiser": "IMMOBILIARE FENICE SRL Venezia e Gazzera",
+  "advertiserType": "professional",
+  "listingOnline": true,
+  "checked": "2026-12-23",
+  "photos": {
+    "1": {
+      "foto": 1,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/8f/f4/5d/854582456.jpg"
+    },
+    "2": {
+      "foto": 5,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/fa/3c/3e/854582460.jpg",
+      "tassos": {
+        "added": "2026-12-23",
+        "codex": "codex-cli 0.148.0"
+      }
+    },
+    "3": {
+      "foto": 10,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/89/ed/32/854582484.jpg",
+      "tassos": {
+        "added": "2026-12-04",
+        "codex": "codex-cli 0.148.0"
+      }
+    },
+    "4": {
+      "foto": 16,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/f2/e4/6a/854582495.jpg"
+    },
+    "5": {
+      "foto": 20,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/0b/51/ac/854582500.jpg"
+    },
+    "6": {
+      "foto": 21,
+      "image": "https://img4.idealista.it/blur/WEB_DETAIL/0/id.pro.it.image.master/68/79/26/854582502.jpg"
+    }
+  }
+}

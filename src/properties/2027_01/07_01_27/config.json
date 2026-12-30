@@ -1,0 +1,26 @@
+{
+  "coordinates": [38.2464391, 15.2521923],
+  "mapZoom": 12,
+  "soldPrice": 300000,
+  "propertyUrl": "https://www.idealista.it/en/immobile/33618284/",
+  "prop_pictures": {
+    "1": 1,
+    "2": 2,
+    "3": 4,
+    "4": 12,
+    "5": 15,
+    "6": 18
+  },
+  "titleIcon": "italy_icon.png",
+  "titleIconUrl": "https://youtu.be/zWaymcVmJ-A",
+  "shareFlag": "🇮🇹",
+  "facts": [
+    { "en": "Located in Capo - Zona Tono, Milazzo", "it": "Si trova a Capo - Zona Tono, Milazzo", "es": "Se encuentra en Capo - Zona Tono, Milazzo" },
+    { "en": "2 rooms 1 baths", "it": "2 locali, 1 bagno", "es": "2 habitaciones, 1 baño" },
+    { "en": "Private Garden", "it": "Giardino privato", "es": "Jardín privado" },
+    { "en": "Built in 1950", "it": "Costruito nel 1950", "es": "Construido en 1950" },
+    { "en": "40m to Messina by Car", "it": "A 40 min da Messina in auto", "es": "A 40 min de Messina en coche" },
+    { "en": "127 m² of living space", "it": "127 m² commerciali", "es": "127 m² construidos" }
+  ],
+  "priceVerdict": true
+}

@@ -1,0 +1,26 @@
+{
+  "coordinates": [45.602759, 8.9330898],
+  "mapZoom": 12,
+  "soldPrice": 790000,
+  "propertyUrl": "https://www.idealista.it/en/immobile/35045674/",
+  "prop_pictures": {
+    "1": 3,
+    "2": 1,
+    "3": 8,
+    "4": 12,
+    "5": 14,
+    "6": 20
+  },
+  "titleIcon": "italy_icon.png",
+  "titleIconUrl": "https://youtu.be/zWaymcVmJ-A",
+  "shareFlag": "🇮🇹",
+  "facts": [
+    { "en": "Located in Legnarello-Frati-Olmina, Legnano", "it": "Si trova a Legnarello-Frati-Olmina, Legnano", "es": "Se encuentra en Legnarello-Frati-Olmina, Legnano" },
+    { "en": "Built in 2006", "it": "Costruito nel 2006", "es": "Construido en 2006" },
+    { "en": "6 rooms 3 baths", "it": "6 locali, 3 bagni", "es": "6 habitaciones, 3 baños" },
+    { "en": "261 m² of living space", "it": "261 m² commerciali", "es": "261 m² construidos" },
+    { "en": "It's basically Milan, but not really", "it": "Praticamente è Milano, ma non del tutto", "es": "Básicamente es Milán, pero no del todo" },
+    { "en": "Duplex apartment with a terrace", "it": "Appartamento duplex con terrazza", "es": "Piso dúplex con terraza" }
+  ],
+  "priceVerdict": true
+}
