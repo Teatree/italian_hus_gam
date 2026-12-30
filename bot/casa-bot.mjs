@@ -15,7 +15,8 @@
 //
 // What `post` does, in order:
 //  1. works out today's house (the game's 10:00 Kyiv day) and stops if it already posted it,
-//     if there is no house today, or if less than 2 hours of the day are left;
+//     if there is no house today, if less than 2 hours of the day are left, or if it already
+//     posted this same house under another date (a reused house; --force posts it anyway);
 //  2. checks the live site really has that house (so an unpushed house is never advertised);
 //  3. plays a few believable games on it (it knows the price) and asks the model on the AI
 //     server to pick one and write a line above it. The model never sees the price, and its
@@ -33,7 +34,7 @@ import { createServer } from 'node:http';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
-import { countryOf, english, isLive, isLiveWithRetry, loadHouse, pickPhoto, puzzleDay } from './lib/house.mjs';
+import { countryOf, earlierPost, english, houseId, isLive, isLiveWithRetry, loadHouse, pickPhoto, puzzleDay } from './lib/house.mjs';
 import { notify } from './lib/notify.mjs';
 import { candidateRuns, describeRun, shareLines } from './lib/run.mjs';
 import { chooseAndCaption, stockCaption } from './lib/caption.mjs';
@@ -194,6 +195,11 @@ async function cmdPost(args) {
 
   const house = await loadHouse(REPO, slug);
   if (!house) return end('skipped', `No house in the repo for this day.${pullNote}`);
+  // A reused house: its folder was copied from another date, and followers have seen it already.
+  const before = force ? null : await earlierPost(REPO, house, state.posts);
+  if (before) {
+    return end('skipped', `This house was already posted before, on ${before.slug.replace(/_/g, '.')}, so it is not posted again.\n${before.url}${pullNote}`);
+  }
   let photo;
   try {
     photo = pickPhoto(house, photoArg);
@@ -246,6 +252,7 @@ async function cmdPost(args) {
   state.posts = state.posts.filter((p) => p.slug !== slug);
   state.posts.push({
     slug,
+    houseId: houseId(house.cfg),
     uri: res.uri,
     url,
     postedAt: new Date().toISOString(),

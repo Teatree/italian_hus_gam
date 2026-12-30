@@ -72,3 +72,12 @@ export function houseNumber(slug: string): number | null {
   const i = scheduled.indexOf(slug);
   return i === -1 ? null : i + 1;
 }
+
+// Which house this really is, for analytics: the listing number in its link
+// (.../immobile/34807454/ -> "34807454"). A house nobody played gets its folder copied to a
+// new date, so the slug names a date, not a house; the listing number survives the copy. A
+// link with no number in it stands for itself.
+export function houseId(property: PropertyData): string {
+  const link = (property.propertyUrl ?? '').trim();
+  return link.replace(/[?#].*$/, '').match(/\d{5,}/)?.[0] ?? link;
+}

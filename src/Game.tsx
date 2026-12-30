@@ -5,6 +5,7 @@ import type { Guess, GameStatus, PropertyConfig, Verdict } from './types';
 import { evaluateGuess, percentOff, revealedCount } from './game/logic';
 import { SHARE_TARGETS, buildShareText, copyToClipboard, shareLink, type ShareInput, type ShareTarget } from './game/share';
 import { fetchTally } from './game/verdicts';
+import { houseId } from './properties';
 import { localized, useI18n } from './i18n';
 import { dayUrl } from './game/dayLink';
 import { formatEuro } from './game/format';
@@ -322,6 +323,7 @@ export function Game({ property, country, nextResetMs, isPastDay, paused }: Game
       soldPrice,
       // 'playing' = still in the game after this guess; 'won'/'lost' = this guess ended it.
       win_status: nextStatus,
+      houseId: houseId(property),
     });
 
     if (nextStatus !== 'playing') {
@@ -338,6 +340,7 @@ export function Game({ property, country, nextResetMs, isPastDay, paused }: Game
         verdict: '',
         // Where the first share went (copy, discord, telegram, whatsapp, x, bluesky, threads, native).
         shareTarget: '',
+        houseId: houseId(property),
       };
     }
   }
@@ -370,7 +373,13 @@ export function Game({ property, country, nextResetMs, isPastDay, paused }: Game
       voteId: voteId.current,
     });
     if (pendingResultRef.current) pendingResultRef.current.verdict = next ?? '';
-    track('Verdicts', { gameId, puzzleDate: property.slug, voteId: voteId.current, verdict: next ?? '' });
+    track('Verdicts', {
+      gameId,
+      puzzleDate: property.slug,
+      voteId: voteId.current,
+      verdict: next ?? '',
+      houseId: houseId(property),
+    });
   }
 
   // ── Sharing ────────────────────────────────────────────────────────────────────────────

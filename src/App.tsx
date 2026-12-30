@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ADS_ENABLED, DEFAULT_TITLE_ICON_URL, OVERRIDE_SLUG } from './admin';
 import { track, loadGeo, isMobile } from './analytics';
-import { houseNumber, properties } from './properties';
+import { houseId, houseNumber, properties } from './properties';
 import { formatDateKeyShort, getScheduleInfo, previousDateKey } from './game/schedule';
 import { resolvePastDay } from './game/dayLink';
 import { useBooting } from './lib/motion';
@@ -91,6 +91,8 @@ export default function App() {
         // The language the page is shown in (en / it / es), and the ?ref= of the link, if any.
         uiLang: lang,
         ref,
+        // Always last: the sheet adds a new field's column at the right end (empty = no house).
+        houseId: property ? houseId(property) : '',
       });
     });
     // Only once per mount (one page load = one session).

@@ -27,6 +27,12 @@
  *    {"ok":true,"sources":{"casabot":{"visits":n,"started":n,"finished":n,"won":n,"shared":n},...}}.
  *    Rows from before every row carried a ref are matched to their visit by sessionId.
  *    Prod rows only. Cached for 5 minutes.
+ *  - GET ?action=plays: how many visits and started games (at least one guess) each house had,
+ *    as {"ok":true,"byHouse":{"34807454":{"visits":n,"played":n},...},"byDay":{"02_12_26":{...},...}}.
+ *    A row that carries a houseId (the listing number, the same on every date a house is
+ *    copied to) is counted under byHouse; an older row without one under byDay, by its date.
+ *    Every row is in exactly one of the two. unplayed-houses.bat reads this. Prod rows only.
+ *    Cached for 60 seconds.
  *
  * (The old script's SECRET and ALLOWED_SHEETS were never used by it and named another
  * project's tabs, so they are not carried over.)
@@ -83,6 +89,7 @@ function doGet(e) {
       return refClicks(p.ref);
     }));
     if (p.action === 'sources') return json(cached('s:all', 300, sourceStats));
+    if (p.action === 'plays') return json(cached('p:all', 60, playCounts));
     if (!p.action) return text('ping');
     return json({ ok: false, error: 'unknown action' });
   } catch (err) {
@@ -146,6 +153,31 @@ function sourceStats() {
     if (r.shared === true || String(r.shared).toLowerCase() === 'true') b.shared++;
   });
   return { ok: true, sources: out };
+}
+
+function playCounts() {
+  var byHouse = {};
+  var byDay = {};
+  function bucket(r) {
+    var group = r.houseId ? byHouse : byDay;
+    var key = String(r.houseId || r.puzzleDate || '');
+    if (!key) return null;
+    if (!group[key]) group[key] = { visits: 0, played: 0 };
+    return group[key];
+  }
+  rows('Sessions').forEach(function (r) {
+    var b = isProd(r) ? bucket(r) : null;
+    if (b) b.visits++;
+  });
+  // A game counts once, from its first guess on. Results is read too, in case a guess was lost.
+  var seen = {};
+  rows('Guesses').concat(rows('Results')).forEach(function (r) {
+    if (!isProd(r) || !r.gameId || seen[r.gameId]) return;
+    seen[r.gameId] = true;
+    var b = bucket(r);
+    if (b) b.played++;
+  });
+  return { ok: true, byHouse: byHouse, byDay: byDay };
 }
 
 function refClicks(ref) {

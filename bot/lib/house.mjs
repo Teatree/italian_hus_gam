@@ -89,6 +89,27 @@ export function pickPhoto(house, override = null) {
   return null;
 }
 
+// Which house this really is: the listing number in its link. A house nobody played gets its
+// folder copied to a new date, and the number is what stays the same.
+// KEEP IN SYNC with houseId in src/properties/index.ts.
+export function houseId(cfg) {
+  const link = (cfg?.propertyUrl ?? '').trim();
+  return link.replace(/[?#].*$/, '').match(/\d{5,}/)?.[0] ?? link;
+}
+
+// The earlier post of this same house under another date, or null. Posts made before they
+// carried a houseId are looked up through their date's folder.
+export async function earlierPost(repo, house, posts) {
+  const id = houseId(house.cfg);
+  if (!id) return null;
+  for (const post of [...posts].reverse()) {
+    if (post.slug === house.slug) continue;
+    const postId = post.houseId ?? houseId((await loadHouse(repo, post.slug))?.cfg);
+    if (postId === id) return post;
+  }
+  return null;
+}
+
 // A clue in English, whatever form it is stored in.
 export function english(fact) {
   if (!fact) return '';
